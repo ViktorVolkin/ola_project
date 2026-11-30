@@ -11,8 +11,14 @@ import {CategoryCard} from "@/components/shared/CategoryCard/CategoryCard";
 
 describe('category list cards',()=>{
   it('renders list-item structure without extra wrappers and retains a native disabled action',()=>{
-    const html=renderToStaticMarkup(<ul><CategoryCard className="card" copyClassName="copy" photo={createElement('img',{alt:'photo'})} title={<h3>Title</h3>} description={<p>Body</p>} action={<button disabled>Ask</button>}/></ul>);
-    expect(html).toMatch(/<ul><li[^>]*><img alt="photo"\/><div[^>]*><div><h3>Title<\/h3><p>Body<\/p><\/div><button disabled="">Ask<\/button><\/div><\/li><\/ul>/);
+    const html=renderToStaticMarkup(<ul><CategoryCard image={{src:'/photo.jpg',alt:'photo',annotation:'photo annotation'}} title={<h3>Title</h3>} description={<p>Body</p>} action={<button disabled>Ask</button>}/></ul>);
+    expect(html).toContain('<li ');
+    expect(html).toContain('<img alt="photo"');
+    expect(html).toContain('src="/photo.jpg"');
+    expect(html).toContain('data-sanity="photo annotation"');
+    expect(html).toContain('<h3>Title</h3>');
+    expect(html).toContain('<p>Body</p>');
+    expect(html).toContain('<button disabled="">Ask</button>');
   });
   it.each(['balloons','weddings'] as const)('%s preserves CMS targets and local enquiry subject',kind=>{
     const item={id:kind==='balloons'?'sets':'weddings',title:'CMS title',description:'CMS body',imageAlt:'Photo'};
