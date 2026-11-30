@@ -45,6 +45,7 @@
 }
 .cover {
   object-fit: cover;
+  border-radius: 12px;
 }
 /* CMS images use only the editor crop + browser cover, never legacy photo zoom.
    Attribute specificity deliberately beats the section's legacy img rules. */
@@ -76,4 +77,3 @@
 :where(.editorial) {
   gap: calc(20px + clamp(0px, calc(0.5952380952vw - 4.5714285714px), 4px));
 }
-

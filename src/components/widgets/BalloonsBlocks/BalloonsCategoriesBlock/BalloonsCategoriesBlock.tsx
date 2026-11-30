@@ -1,20 +1,23 @@
-import type { BalloonsContent } from "@/content/balloons";
+import { balloonsImages, type BalloonsContent } from "@/content/balloons";
 import { Container } from "@/components/shared/Container/Container";
 import { CategoryCard } from "@/components/shared/CategoryCard/CategoryCard";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
-import { BalloonsPhoto } from "../BalloonsPhoto/BalloonsPhoto";
-import type {BalloonsImages} from "@/content/sanity/balloons";
-import {BalloonsEditable, type BalloonsEditing} from "../balloonsEditing";
+import type { BalloonsImages } from "@/content/sanity/balloons";
+import { BalloonsEditable, type BalloonsEditing } from "../balloonsEditing";
 import styles from "./BalloonsCategoriesBlock.module.css";
 
 export function BalloonsCategoriesBlock({
   items,
   label,
-  images, editing, localItems,
+  images,
+  editing,
+  localItems,
 }: {
   items: BalloonsContent["categories"];
   label: string;
-  images: BalloonsImages; editing: BalloonsEditing; localItems: BalloonsContent["categories"];
+  images: BalloonsImages;
+  editing: BalloonsEditing;
+  localItems: BalloonsContent["categories"];
 }) {
   return (
     <section
@@ -25,27 +28,37 @@ export function BalloonsCategoriesBlock({
       <h2 id="balloons-categories-title" className={styles.visuallyHidden}>
         <BalloonsEditable attribute={editing("labels.categoriesLabel")}>{label}</BalloonsEditable>
       </h2>
+
       <Container>
         <ul className={styles.grid}>
           {items.map((item) => (
-            <CategoryCard key={item.id} className={styles.card} copyClassName={styles.copy} textClassName={styles.text}
-              photo={
-              <BalloonsPhoto
-                kind={item.id}
-                image={images[item.id]} annotation={editing(`categories.${item.id}.photo`, true)}
-                alt={item.imageAlt}
-                sizes="(min-width: 1280px) 124px, 136px"
-                className={styles.photo}
-              />
+            <CategoryCard
+              key={item.id}
+              image={{
+                src: images[item.id]?.src ?? balloonsImages[item.id],
+                alt: item.imageAlt,
+                position: images[item.id]?.position,
+                annotation: editing(`categories.${item.id}.photo`, true),
+              }}
+              title={
+                <h3>
+                  <BalloonsEditable attribute={editing(`categories.${item.id}.title`)}>
+                    {item.title}
+                  </BalloonsEditable>
+                </h3>
               }
-              title={<h3 className={styles.title}><BalloonsEditable attribute={editing(`categories.${item.id}.title`)}>{item.title}</BalloonsEditable></h3>}
-              description={<p className={styles.description}><BalloonsEditable attribute={editing(`categories.${item.id}.description`)}>{item.description}</BalloonsEditable></p>}
+              description={
+                <p>
+                  <BalloonsEditable attribute={editing(`categories.${item.id}.description`)}>
+                    {item.description}
+                  </BalloonsEditable>
+                </p>
+              }
               action={
                 <EnquiryLink
                   variant="text"
                   icon="arrow-up-right"
-                  subject={localItems.find(local => local.id === item.id)?.title ?? item.title}
-                  className={styles.circle}
+                  subject={localItems.find((local) => local.id === item.id)?.title ?? item.title}
                 >
                   <span className={styles.visuallyHidden}>{item.title}</span>
                 </EnquiryLink>

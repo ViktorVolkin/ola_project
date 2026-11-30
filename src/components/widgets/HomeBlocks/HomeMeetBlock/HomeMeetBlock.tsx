@@ -6,9 +6,9 @@ import { homeImages } from "@/content/home";
 import type { HomeMeetBlockProps } from "./HomeMeetBlock.types";
 import styles from "./HomeMeet.module.css";
 import common from "../HomeCommon/HomeCommon.module.css";
-import {cmsImageProps} from "../HomeCommon/cmsImageProps";
+import { cmsImageProps } from "../HomeCommon/cmsImageProps";
 import { homeHeadingIds } from "../HomeCommon/headingIds";
-import {homeEditing, HomeEditable} from "../HomeCommon/homeEditing";
+import { homeEditing, HomeEditable } from "../HomeCommon/homeEditing";
 
 export async function HomeMeetBlock({ content, aboutLabel, images }: HomeMeetBlockProps) {
   const field = await homeEditing();
@@ -16,12 +16,19 @@ export async function HomeMeetBlock({ content, aboutLabel, images }: HomeMeetBlo
     <Container as="section" className={styles.meet} aria-labelledby={homeHeadingIds.meet}>
       <div data-sanity={field("meet.photo", true)} className={styles.meetScene}>
         <div className={clsx(common.editorial, styles.meetCopy)}>
-          <p data-sanity={field("meet.eyebrow")} className={common.eyebrow}>{content.eyebrow}</p>
+          <p data-sanity={field("meet.eyebrow")} className={common.eyebrow}>
+            {content.eyebrow}
+          </p>
           <h2 data-sanity={field("meet.title")} id={homeHeadingIds.meet} className={common.heading}>
             {content.title}
           </h2>
-          <p data-sanity={field("meet.description")} className={clsx(common.body, styles.meetBody)}>{content.description}</p>
-          <p data-sanity={field("meet.handwritten")} className={clsx(common.handwritten, styles.meetMobileHandwritten)}>
+          <p data-sanity={field("meet.description")} className={clsx(common.body, styles.meetBody)}>
+            {content.description}
+          </p>
+          <p
+            data-sanity={field("meet.handwritten")}
+            className={clsx(common.handwritten, styles.meetMobileHandwritten)}
+          >
             {content.handwritten}
           </p>
           <ActionLink href="/about" variant="secondary">
@@ -39,7 +46,10 @@ export async function HomeMeetBlock({ content, aboutLabel, images }: HomeMeetBlo
             className={common.cover}
           />
           <div className={styles.meetFade} aria-hidden="true" />
-          <p data-sanity={field("meet.handwritten")} className={clsx(common.handwritten, styles.meetPhotoHandwritten)}>
+          <p
+            data-sanity={field("meet.handwritten")}
+            className={clsx(common.handwritten, styles.meetPhotoHandwritten)}
+          >
             {content.handwritten}
           </p>
         </div>

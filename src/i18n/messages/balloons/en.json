@@ -1,71 +1,71 @@
 {
   "home": "Home",
-  "exploreSets": "Explore balloon sets",
+  "exploreSets": "Choose an arrangement",
   "categoriesLabel": "Balloon and gift categories",
   "enquire": "Enquire",
   "askSets": "Ask about balloon sets",
-  "createGift": "Let OLA create your gift",
+  "createGift": "Choose a gift",
   "content": {
     "pageTitle": "Balloons & Gifts",
     "hero": {
       "title": "Balloons and gifts for special moments.",
       "titleTablet": "Balloons and gifts for\nspecial moments.",
-      "titleDesktop": "Balloons and\ngifts for special\nmoments.",
-      "body": "Thoughtful balloons and gifts for the moments worth celebrating.",
+      "titleDesktop": "Balloons and gifts with delivery across Montenegro",
+      "body": "Helium balloons, BOBO balloons and arrangements for birthdays, surprises and special occasions.\n",
       "imageAlt": "A florist holding flowers beside balloons, with the coast behind her."
     },
     "categories": [
       {
-        "title": "Balloon sets",
-        "description": "Thoughtful balloon combinations for special moments.",
+        "title": "Helium and personalised balloons",
+        "description": "Balloons with names and greetings, balloon bouquets and arrangements",
         "imageAlt": "A decorative balloon arrangement."
       },
       {
-        "title": "Balloons only",
-        "description": "Ask about balloons on their own.",
+        "title": "Surprise boxes with balloons",
+        "description": "Open the box and watch the balloons float up. A memorable surprise for someone special.",
         "imageAlt": "Pink and rose-gold balloons."
       },
       {
-        "title": "Gifts & extras",
-        "description": "Small details to complete your gift.",
+        "title": "Gender reveal parties",
+        "description": "Surprise balloons and decorations for an unforgettable gender reveal.",
         "imageAlt": "Small gifts displayed together."
       },
       {
-        "title": "Personalised balloons",
-        "description": "Ask about adding a personal message.",
+        "title": "Photo backdrops and decor",
+        "description": "Decorations for birthdays, parties and other celebrations",
         "imageAlt": "A balloon with decorative lettering."
       }
     ],
     "favourites": {
       "eyebrow": "POPULAR BALLOON SETS",
-      "title": "Our favourites",
+      "title": "Popular balloon arrangements",
       "items": [
         {
-          "title": "Blush celebration",
+          "title": "Balloon bouquet with a personalised balloon",
           "imageAlt": "A celebration arrangement with pink balloons."
         },
         {
-          "title": "Birthday celebration",
+          "title": "Birthday balloons with a number",
           "imageAlt": "Balloons arranged for a birthday setting."
         },
         {
-          "title": "Colourful celebration",
+          "title": "Personalised BOBO balloon",
           "imageAlt": "A colourful balloon arrangement."
         },
         {
-          "title": "Neutral celebration",
+          "title": "Romantic hearts",
           "imageAlt": "A balloon arrangement in neutral tones."
         }
       ]
     },
     "personalisation": {
       "eyebrow": "ADD SOMETHING SPECIAL",
-      "title": "Make it more personal.",
-      "body": "Choose a thoughtful extra to make your gift feel personal.",
+      "title": "Make the surprise even sweeter",
+      "body": "Add chocolates, a teddy bear or a greeting card with your message to the balloons. A personalised inscription will make the gift even more special.",
       "imageAlt": "Balloons and gifts with a plush teddy bear.",
       "extras": [
         {
-          "title": "Chocolates",
+          "title": "Chocolate",
           "imageAlt": "A gift box of chocolates."
         },
         {
@@ -77,14 +77,14 @@
           "imageAlt": "A greeting card with decorative details."
         },
         {
-          "title": "Personalisation",
+          "title": "Balloon inscriptions",
           "imageAlt": "Decorative lettering on a balloon."
         }
       ]
     },
     "cta": {
-      "title": "Flowers, balloons and so much more.",
-      "body": "Thoughtful details, brought together for the moments that matter.",
+      "title": "Not sure what to give? We’ll help you choose",
+      "body": "Not sure what to give? Tell us about the occasion, your wishes and your budget. We’ll help you choose balloons, flowers and thoughtful extras for a beautiful surprise.",
       "imageAlt": "Balloons and flowers arranged for a celebration."
     }
   }

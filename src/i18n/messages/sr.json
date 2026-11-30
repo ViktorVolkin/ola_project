@@ -8,6 +8,7 @@
     "signature": "nazad lepoti"
   },
   "Navigation": {
+    "catalog": "Katalog",
     "bouquets": "Buketi",
     "balloons": "Baloni i pokloni",
     "events": "Venčanja i događaji",
@@ -26,14 +27,14 @@
   },
   "Footer": {
     "description": "Cvetni studio u Crnoj Gori.\nCveće, baloni i posebni trenuci.",
-    "explore": "Istražite OLA",
+    "explore": "Usluge OLA studija",
     "studio": "Studio i upiti",
     "bouquets": "Buketi",
     "balloons": "Baloni i pokloni",
     "events": "Venčanja i događaji",
     "about": "O studiju OLA",
     "contact": "Kontakt",
-    "enquiry": "Upiti putem WhatsApp‑a",
+    "enquiry": "Pišite nam na WhatsApp",
     "language": "Jezik"
   },
   "Enquiry": {
@@ -56,5 +57,6 @@
     "fallbackSuffix": "fields show same-language published/local fallback",
     "configuration": "Preview configuration missing. No draft content loaded.",
     "unavailable": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible."
-  }
+  },
+  "Cart": { "countLabel": "Proizvoda u korpi: {count}", "title": "Korpa", "close": "Zatvori", "empty": "Vaša korpa je prazna", "quantity": "Količina", "quote": "Cena na upit", "order": "Naručite kod operatera", "unavailable": "Naručivanje još nije dostupno" }
 }

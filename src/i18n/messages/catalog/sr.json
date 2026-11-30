@@ -1,0 +1,30 @@
+{
+  "title": "Cveće, izabrano sa osećajem",
+  "description": "Buketi i baloni zajedno u jednoj kolekciji.",
+  "notice": "Samo demonstracija: artikli, slike, cene i dostupnost su primeri, ne stvarne ponude. Dostupni artikli mogu da se dodaju u lokalnu korpu; filteri, sortiranje, detalji i završetak kupovine nisu implementirani.",
+  "all": "Sve",
+  "bouquets": "Buketi",
+  "balloons": "Baloni",
+  "filter": "Filter",
+  "sort": "Sortiranje: preporučeno",
+  "count": "Primeri: {count}",
+  "details": "Detalji",
+  "quote": "Cena na upit",
+  "unavailable": "Nedostupno",
+  "pagination": "Navigacija po stranicama",
+  "previous": "Prethodna",
+  "next": "Sledeća",
+  "names": [
+    "Nežna romantika",
+    "Nežna proslava",
+    "Prirodno i lagano",
+    "Rođendanska proslava",
+    "Raspoloženje breskve",
+    "Šarena proslava",
+    "Divlja lepota",
+    "Neutralna proslava"
+  ],
+  "addToCart": "Dodaj u korpu",
+  "added": "Dodato",
+  "limit": "Dostignut maksimalni broj"
+}

@@ -1,31 +1,20 @@
-
-import type {Locale} from "next-intl";
-import {getHomeContent} from "@/content/home";
+import type { Locale } from "next-intl";
+import { getHomeContent } from "@/content/home";
 import imageUrlBuilder from "@sanity/image-url";
-import type {
-  SanityImageCrop,
-  SanityImageHotspot,
-} from "@sanity/image-url/lib/types/types";
+import type { SanityImageCrop, SanityImageHotspot } from "@sanity/image-url/lib/types/types";
 
 const locales = ["en", "ru", "sr"] as const;
 
 type Obj = Record<string, unknown>;
 
 const object = (value: unknown): Obj | null =>
-  value !== null &&
-  typeof value === "object" &&
-  !Array.isArray(value)
-    ? (value as Obj)
-    : null;
+  value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Obj) : null;
 
 const get = (value: unknown, path: readonly string[]): unknown =>
-  path.reduce<unknown>(
-    (current, key) => object(current)?.[key],
-    value,
-  );
+  path.reduce<unknown>((current, key) => object(current)?.[key], value);
 
 type CanonicalImage = {
-  asset: {_ref: string};
+  asset: { _ref: string };
   crop?: SanityImageCrop;
   hotspot?: SanityImageHotspot;
 };
@@ -40,12 +29,7 @@ function canonicalImage(value: unknown): CanonicalImage | null {
 
   const asset = object(input.asset);
 
-  if (
-    !asset ||
-    "_ref" in input ||
-    "_id" in input ||
-    "url" in asset
-  ) {
+  if (!asset || "_ref" in input || "_id" in input || "url" in asset) {
     return null;
   }
 
@@ -63,24 +47,20 @@ function canonicalImage(value: unknown): CanonicalImage | null {
 
   if (
     input.crop !== undefined &&
-    (
-      !crop ||
+    (!crop ||
       !bounded(crop, ["top", "bottom", "left", "right"]) ||
       (crop.left as number) + (crop.right as number) >= 1 ||
-      (crop.top as number) + (crop.bottom as number) >= 1
-    )
+      (crop.top as number) + (crop.bottom as number) >= 1)
   ) {
     return null;
   }
 
   if (
     input.hotspot !== undefined &&
-    (
-      !hotspot ||
+    (!hotspot ||
       !bounded(hotspot, ["x", "y", "width", "height"]) ||
       hotspot.width === 0 ||
-      hotspot.height === 0
-    )
+      hotspot.height === 0)
   ) {
     return null;
   }
@@ -89,13 +69,12 @@ function canonicalImage(value: unknown): CanonicalImage | null {
 
   if (typeof ref !== "string") return null;
 
-  const match =
-    /^image-([a-f0-9]{40})-([1-9]\d{0,4})x([1-9]\d{0,4})-(jpg|png|webp)$/.exec(ref);
+  const match = /^image-([a-f0-9]{40})-([1-9]\d{0,4})x([1-9]\d{0,4})-(jpg|png|webp)$/.exec(ref);
 
   if (!match) return null;
 
   return {
-    asset: {_ref: ref},
+    asset: { _ref: ref },
     ...(crop
       ? {
           crop: {
@@ -123,10 +102,7 @@ function canonicalImage(value: unknown): CanonicalImage | null {
  * Build a Sanity CDN URL.
  * Preserve the editor's crop and hotspot settings.
  */
-function buildImageUrl(
-  source: CanonicalImage,
-  width: number,
-): string | null {
+function buildImageUrl(source: CanonicalImage, width: number): string | null {
   try {
     const url = imageUrlBuilder({
       projectId: "zhn2ddaj",
@@ -136,11 +112,7 @@ function buildImageUrl(
       .width(width)
       .url();
 
-    const rect = new URL(url)
-      .searchParams
-      .get("rect")
-      ?.split(",")
-      .map(Number);
+    const rect = new URL(url).searchParams.get("rect")?.split(",").map(Number);
 
     if (rect && (rect[2] < 1 || rect[3] < 1)) {
       return null;
@@ -155,15 +127,10 @@ function buildImageUrl(
 /**
  * Return a validated image URL or null.
  */
-export function imageUrl(
-  value: unknown,
-  width = 1600,
-): string | null {
+export function imageUrl(value: unknown, width = 1920): string | null {
   const source = canonicalImage(value);
 
-  return source
-    ? buildImageUrl(source, width)
-    : null;
+  return source ? buildImageUrl(source, width) : null;
 }
 
 /**
@@ -196,21 +163,17 @@ export type CmsImage = {
  * Images may be missing in an incomplete Sanity document.
  * Components can fall back to their local images.
  */
-export type CmsImages = Partial<
-  Record<keyof typeof imagePaths, CmsImage>
->;
+export type CmsImages = Partial<Record<keyof typeof imagePaths, CmsImage>>;
 
 /**
  * Calculate the image focus position relative to
  * the actual editor crop.
  */
-export function imagePresentation(
-  value: unknown,
-): CmsImage | null {
+export function imagePresentation(value: unknown): CmsImage | null {
   const source = canonicalImage(value);
   if (!source) return null;
 
-  const src = buildImageUrl(source, 1600);
+  const src = buildImageUrl(source, 1920);
   if (!src) return null;
 
   const ref = source.asset._ref;
@@ -221,32 +184,20 @@ export function imagePresentation(
   const width = Number(size[1]);
   const height = Number(size[2]);
 
-  const rect =
-    new URL(src)
-      .searchParams
-      .get("rect")
-      ?.split(",")
-      .map(Number) ??
-    [0, 0, width, height];
+  const rect = new URL(src).searchParams.get("rect")?.split(",").map(Number) ?? [
+    0,
+    0,
+    width,
+    height,
+  ];
 
   const hotspot = source.hotspot;
 
-  const clamp = (value: number): number =>
-    Math.max(0, Math.min(100, value));
+  const clamp = (value: number): number => Math.max(0, Math.min(100, value));
 
-  const x = clamp(
-    (
-      (Number(hotspot?.x ?? 0.5) * width - rect[0]) /
-      rect[2]
-    ) * 100,
-  );
+  const x = clamp(((Number(hotspot?.x ?? 0.5) * width - rect[0]) / rect[2]) * 100);
 
-  const y = clamp(
-    (
-      (Number(hotspot?.y ?? 0.5) * height - rect[1]) /
-      rect[3]
-    ) * 100,
-  );
+  const y = clamp(((Number(hotspot?.y ?? 0.5) * height - rect[1]) / rect[3]) * 100);
 
   return {
     src,
@@ -269,9 +220,7 @@ const labelKeys = [
   "exploreEvents",
 ] as const;
 
-export type CmsLabels = Partial<
-  Record<(typeof labelKeys)[number], string>
->;
+export type CmsLabels = Partial<Record<(typeof labelKeys)[number], string>>;
 
 export type CmsHome = {
   content: ReturnType<typeof getHomeContent>;
@@ -291,10 +240,7 @@ export type CmsHome = {
  * - No cross-language fallback is performed.
  * - Incorrect document identity is rejected.
  */
-export function parseHome(
-  value: unknown,
-  locale: Locale,
-): CmsHome | null {
+export function parseHome(value: unknown, locale: Locale): CmsHome | null {
   const doc = object(value);
 
   if (
@@ -312,12 +258,7 @@ export function parseHome(
   const readText = (path: readonly string[]): string | null => {
     const text = get(doc, [...path, locale]);
 
-    if (
-      typeof text !== "string" ||
-      !text.trim() ||
-      text.length > 10000 ||
-      /[<>]/.test(text)
-    ) {
+    if (typeof text !== "string" || !text.trim() || text.length > 10000 || /[<>]/.test(text)) {
       return null;
     }
 
@@ -330,10 +271,7 @@ export function parseHome(
    */
   const copy = structuredClone(getHomeContent(locale));
 
-  const walk = (
-    node: unknown,
-    path: string[] = [],
-  ): void => {
+  const walk = (node: unknown, path: string[] = []): void => {
     const target = object(node);
 
     if (!target) return;
@@ -346,10 +284,7 @@ export function parseHome(
          * Local extras structure differs from Sanity:
          * extras.balloonAlt -> extras.balloons.alt.ru
          */
-        if (
-          path[0] === "extras" &&
-          !["title", "description"].includes(key)
-        ) {
+        if (path[0] === "extras" && !["title", "description"].includes(key)) {
           const map: Record<string, [string, string]> = {
             balloons: ["balloons", "title"],
             card: ["card", "title"],
@@ -385,13 +320,8 @@ export function parseHome(
    */
   const images: CmsImages = {};
 
-  for (
-    const key of Object.keys(imagePaths) as
-      (keyof typeof imagePaths)[]
-  ) {
-    const image = imagePresentation(
-      get(doc, imagePaths[key]),
-    );
+  for (const key of Object.keys(imagePaths) as (keyof typeof imagePaths)[]) {
+    const image = imagePresentation(get(doc, imagePaths[key]));
 
     if (image) {
       images[key] = image;
@@ -427,15 +357,13 @@ export function parseHome(
  * the whole document.
  */
 export async function fetchHome(locale: Locale) {
-  const query = encodeURIComponent(
-    '*[_id == "homePage" && _type == "homePage"][0]',
-  );
+  const query = encodeURIComponent('*[_id == "homePage" && _type == "homePage"][0]');
 
   try {
     const response = await fetch(
       `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
       {
-        next: {revalidate: 60},
+        next: { revalidate: 60 },
         signal: AbortSignal.timeout(3000),
       },
     );
@@ -446,24 +374,15 @@ export async function fetchHome(locale: Locale) {
 
     const data: unknown = await response.json();
 
-    const parsed = parseHome(
-      object(data)?.result,
-      locale,
-    );
+    const parsed = parseHome(object(data)?.result, locale);
 
     if (!parsed) {
-      console.warn(
-        "Home CMS document unavailable; using local content",
-        {locale},
-      );
+      console.warn("Home CMS document unavailable; using local content", { locale });
     }
 
     return parsed;
   } catch (error) {
-    console.warn(
-      "Home CMS request failed; using local content",
-      {locale, error},
-    );
+    console.warn("Home CMS request failed; using local content", { locale, error });
 
     return null;
   }

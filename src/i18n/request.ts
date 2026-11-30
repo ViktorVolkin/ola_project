@@ -46,15 +46,21 @@ const bouquetsMessages = {
   sr: () => import("./messages/bouquets/sr.json").then(module => module.default)
 };
 
+const catalogMessages = {
+  en: () => import("./messages/catalog/en.json").then(module => module.default),
+  ru: () => import("./messages/catalog/ru.json").then(module => module.default),
+  sr: () => import("./messages/catalog/sr.json").then(module => module.default)
+};
+
 export default getRequestConfig(async ({locale}) => {
   const requestedLocale = locale ?? await getRootLocale();
   if (!hasLocale(routing.locales, requestedLocale)) notFound();
-  const [common, home, about, weddings, balloons, contact, bouquets] = await Promise.all([
-    messages[requestedLocale](), homeMessages[requestedLocale](), aboutMessages[requestedLocale](), weddingsMessages[requestedLocale](), balloonsMessages[requestedLocale](), contactMessages[requestedLocale](), bouquetsMessages[requestedLocale]()
+  const [common, home, about, weddings, balloons, contact, bouquets, catalog] = await Promise.all([
+    messages[requestedLocale](), homeMessages[requestedLocale](), aboutMessages[requestedLocale](), weddingsMessages[requestedLocale](), balloonsMessages[requestedLocale](), contactMessages[requestedLocale](), bouquetsMessages[requestedLocale](), catalogMessages[requestedLocale]()
   ]);
 
   return {
     locale: requestedLocale,
-    messages: {...common, Home: home, About: about, Weddings: weddings, Balloons: balloons, Contact: contact, Bouquets: bouquets}
+    messages: {...common, Home: home, About: about, Weddings: weddings, Balloons: balloons, Contact: contact, Bouquets: bouquets, Catalog: catalog}
   };
 });

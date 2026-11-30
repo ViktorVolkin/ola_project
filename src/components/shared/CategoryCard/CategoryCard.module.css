@@ -1,16 +1,81 @@
 .card {
   display: flex;
   min-width: 0;
+  min-height: 200px;
   background: var(--color-blush);
   border-radius: 4px;
   overflow: hidden;
 }
+
+.photo {
+  position: relative;
+  flex: 0 0 136px;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
 .copy {
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  align-items: flex-start;
   min-width: 0;
   padding: 12px;
+  gap: 16px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.text > h3 {
+  margin: 0;
+  font-family: var(--font-cormorant), serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.text > p {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card .action > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff9f3;
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .card .action > :not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--color-wine);
+    color: var(--color-on-wine);
+  }
+}
+
+.card .action > :not(:disabled):not([aria-disabled="true"]):active {
+  background: var(--color-wine);
+  color: var(--color-on-wine);
 }

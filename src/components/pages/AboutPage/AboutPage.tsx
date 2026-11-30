@@ -22,7 +22,7 @@ export default async function AboutPage() {
   );
 
   return (
-    <main id="main-content" className={clsx(styles.page)} data-locale={locale}>
+    <main id="main-content" className={clsx(styles.page, "layout-full")} data-locale={locale}>
       {source === "preview" && <AboutPreviewStatus locale={locale} preview={preview} />}
       <AboutHeroBlock
         content={content.hero}

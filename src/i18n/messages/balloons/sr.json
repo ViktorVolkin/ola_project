@@ -1,71 +1,71 @@
 {
   "home": "Početna",
-  "exploreSets": "Pogledajte setove balona",
+  "exploreSets": "Izaberite aranžman",
   "categoriesLabel": "Kategorije balona i poklona",
   "enquire": "Raspitajte se",
   "askSets": "Raspitajte se o setovima balona",
-  "createGift": "Neka OLA kreira vaš poklon",
+  "createGift": "Izaberite poklon",
   "content": {
     "pageTitle": "Baloni i pokloni",
     "hero": {
       "title": "Baloni i pokloni za posebne trenutke.",
       "titleTablet": "Baloni i pokloni za posebne trenutke.",
-      "titleDesktop": "Baloni i pokloni za posebne trenutke.",
-      "body": "Pažljivo odabrani baloni i pokloni za trenutke vredne slavlja.",
+      "titleDesktop": "Baloni i pokloni sa dostavom širom Crne Gore",
+      "body": "Helijumski i BOBO baloni, kao i aranžmani za rođendane, iznenađenja i posebne prilike.\n",
       "imageAlt": "Cvećarka sa cvećem pored balona, sa obalom u pozadini."
     },
     "categories": [
       {
-        "title": "Setovi balona",
-        "description": "Pažljivo odabrane kombinacije balona za posebne trenutke.",
+        "title": "Helijumski i personalizovani baloni",
+        "description": "Baloni sa imenima i čestitkama, buketi od balona i aranžmani",
         "imageAlt": "Dekorativna kompozicija od balona."
       },
       {
-        "title": "Samo baloni",
-        "description": "Raspitajte se o balonima odvojeno od setova.",
+        "title": "Kutije iznenađenja sa balonima",
+        "description": "Otvorite kutiju i baloni polete uvis. Efektno iznenađenje za drage osobe.",
         "imageAlt": "Ružičasti baloni i baloni boje ružičastog zlata."
       },
       {
-        "title": "Pokloni i dodaci",
-        "description": "Mali detalji koji upotpunjuju vaš poklon.",
+        "title": "Otkrivanje pola bebe",
+        "description": "Baloni iznenađenja i dekoracija za nezaboravno otkrivanje pola bebe.",
         "imageAlt": "Mali pokloni prikazani zajedno."
       },
       {
-        "title": "Personalizovani baloni",
-        "description": "Raspitajte se o dodavanju lične poruke.",
+        "title": "Foto-kutci i dekoracija",
+        "description": "Dekoracija za rođendane, žurke i druge proslave",
         "imageAlt": "Balon sa ukrasnim natpisom."
       }
     ],
     "favourites": {
       "eyebrow": "POPULARNI SETOVI BALONA",
-      "title": "Naši favoriti",
+      "title": "Popularni aranžmani od balona",
       "items": [
         {
-          "title": "Proslava u ružičastim tonovima",
+          "title": "Buket balona sa personalizovanim balonom",
           "imageAlt": "Svečani aranžman sa ružičastim balonima."
         },
         {
-          "title": "Rođendanska proslava",
+          "title": "Rođendanski baloni sa brojem",
           "imageAlt": "Baloni za rođendansku proslavu."
         },
         {
-          "title": "Šarena proslava",
+          "title": "Personalizovani BOBO balon",
           "imageAlt": "Aranžman sa raznobojnim balonima."
         },
         {
-          "title": "Proslava u neutralnim tonovima",
+          "title": "Romantična srca",
           "imageAlt": "Aranžman sa balonima neutralnih boja."
         }
       ]
     },
     "personalisation": {
       "eyebrow": "DODAJTE NEŠTO POSEBNO",
-      "title": "Učinite poklon ličnijim.",
-      "body": "Odaberite poseban dodatak koji će vašem poklonu dati lični pečat.",
+      "title": "Učinite iznenađenje još lepšim",
+      "body": "Dodajte balonima čokoladu, plišanog medu ili čestitku sa svojom porukom. Personalizovani natpis učiniće poklon još posebnijim.",
       "imageAlt": "Baloni i pokloni sa plišanim medvedićem.",
       "extras": [
         {
-          "title": "Čokolade",
+          "title": "Čokolada",
           "imageAlt": "Poklon-kutija čokoladnih pralina."
         },
         {
@@ -77,14 +77,14 @@
           "imageAlt": "Čestitka sa ukrasnim detaljima."
         },
         {
-          "title": "Personalizacija",
+          "title": "Natpisi na balonima",
           "imageAlt": "Ukrasni natpis na balonu."
         }
       ]
     },
     "cta": {
-      "title": "Cveće, baloni i još mnogo toga.",
-      "body": "Pažljivo uklopljeni detalji za trenutke koji su vam važni.",
+      "title": "Ne znate šta da poklonite? Pomoći ćemo vam da izaberete",
+      "body": "Ne znate šta da poklonite? Recite nam koji je povod, šta želite i koliki je vaš budžet. Pomoći ćemo vam da izaberete balone, cveće i lepe dodatke za posebno iznenađenje.",
       "imageAlt": "Baloni i cveće aranžirani za proslavu."
     }
   }

@@ -12,10 +12,7 @@ import { detailMessages } from "./mock-data";
 
 type Locale = "en" | "ru" | "sr";
 const prefix = "/assets/images/bouquet-detail/";
-// Verified against native Figma node 107:5493/107:5494 (session id-mwjwqdxw-mtg4liy7, plugin 0.6.0):
-// exported intrinsic 960x2340 PNG hash 04c255ea..., byte-identical to the checked-in
-// assets/decorative/story_botanical_transparent.png (sha256 cebf6a5c..., 1,186,124 bytes).
-// Displayed 200x300 desktop / 146.67x220 tablet-mobile, object-fit contain, decorative.
+
 const decorative = (
   <Image
     src="/assets/decorative/story_botanical_transparent.png"

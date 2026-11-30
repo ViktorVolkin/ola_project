@@ -1,0 +1,149 @@
+.section {
+  width: min(calc(100% - 40px), clamp(704px, calc(100vw - 160px), 1440px));
+  margin: 0 auto;
+  padding: 40px 0 80px;
+  color: #241e1b;
+}
+.intro {
+  display: grid;
+  gap: 40px;
+}
+.intro h1 {
+  font:
+    500 44px/53px var(--font-cormorant),
+    serif;
+  margin: 0;
+}
+.intro p {
+  font:
+    400 16px/22px var(--font-manrope),
+    sans-serif;
+  margin: 0;
+}
+.notice {
+  font:
+    400 13px/20px var(--font-manrope),
+    sans-serif;
+  margin: 20px 0 0;
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 40px;
+  font:
+    500 14px/20px var(--font-manrope),
+    sans-serif;
+}
+.categories,
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.categories button,
+.selected {
+  border: 1px solid #641323;
+  border-radius: 24px;
+  padding: 9px 16px;
+  color: #641323;
+}
+.selected {
+  background: #641323;
+  color: #fff;
+}
+.controls button {
+  border: 1px solid #d9ccc4;
+  border-radius: 24px;
+  padding: 9px 16px;
+}
+.controls span {
+  padding: 0 8px;
+}
+.toolbar button:disabled,
+.pagination button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+.pagination button,
+.pagination span,
+.pagination a {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #641323;
+  border-radius: 22px;
+  padding: 10px 16px;
+  font:
+    500 14px/20px var(--font-manrope),
+    sans-serif;
+}
+.pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #641323;
+  text-decoration: none;
+}
+.pagination a:focus-visible {
+  outline: 2px solid #641323;
+  outline-offset: 3px;
+}
+.pagination span {
+  background: #641323;
+  color: white;
+  text-align: center;
+}
+@media (max-width: 1199px) {
+  .section {
+    width: calc(100% - 64px);
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .section {
+    width: calc(100% - 40px);
+    padding: 32px 0 56px;
+  }
+  .intro {
+    gap: 8px;
+  }
+  .intro h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .toolbar {
+    margin: 24px 0;
+  }
+  .controls {
+    width: 100%;
+    gap: 12px 8px;
+  }
+  .controls span {
+    width: 100%;
+    padding: 0;
+  }
+  .grid {
+    gap: 16px;
+  }
+}

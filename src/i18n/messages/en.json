@@ -8,6 +8,7 @@
     "signature": "back to beautiful"
   },
   "Navigation": {
+    "catalog": "Catalogue",
     "bouquets": "Bouquets",
     "balloons": "Balloons & Gifts",
     "events": "Weddings & Events",
@@ -26,14 +27,14 @@
   },
   "Footer": {
     "description": "Floral studio in Montenegro.\nFlowers, balloons and thoughtful moments.",
-    "explore": "Explore OLA",
+    "explore": "OLA services",
     "studio": "Studio and enquiries",
     "bouquets": "Bouquets",
     "balloons": "Balloons & Gifts",
     "events": "Weddings & Events",
     "about": "About OLA",
     "contact": "Contact",
-    "enquiry": "WhatsApp enquiries",
+    "enquiry": "Message us on WhatsApp",
     "language": "Language"
   },
   "Enquiry": {
@@ -56,5 +57,6 @@
     "fallbackSuffix": "fields show same-language published/local fallback",
     "configuration": "Preview configuration missing. No draft content loaded.",
     "unavailable": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible."
-  }
+  },
+  "Cart": { "countLabel": "Cart items: {count}", "title": "Cart", "close": "Close", "empty": "Your cart is empty", "quantity": "Quantity", "quote": "Price on request", "order": "Order with operator", "unavailable": "Ordering is not available yet" }
 }

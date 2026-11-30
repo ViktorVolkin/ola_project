@@ -1,0 +1,30 @@
+{
+  "title": "Flowers, chosen with feeling",
+  "description": "Explore bouquets and balloons, together in one collection.",
+  "notice": "Demo only: items, images, prices and availability are examples, not live offers. Eligible items can be added to a local cart; filters, sorting, details and checkout are not implemented.",
+  "all": "All",
+  "bouquets": "Bouquets",
+  "balloons": "Balloons",
+  "filter": "Filter",
+  "sort": "Sort: Recommended",
+  "count": "{count} demo items",
+  "details": "Details",
+  "quote": "Individual quote",
+  "unavailable": "Unavailable",
+  "pagination": "Pagination",
+  "previous": "Previous",
+  "next": "Next",
+  "names": [
+    "Soft Romance",
+    "Blush Celebration",
+    "Natural & Airy",
+    "Birthday Celebration",
+    "Peachy Mood",
+    "Colourful Celebration",
+    "Wild Beauty",
+    "Neutral Celebration"
+  ],
+  "addToCart": "Add to cart",
+  "added": "Added",
+  "limit": "Maximum quantity reached"
+}

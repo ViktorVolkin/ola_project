@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { WeddingsImages } from "@/content/sanity/weddings";
 import type { WeddingsContent } from "@/content/weddings";
@@ -29,51 +28,31 @@ export function WeddingsCategoriesBlock({
       data-weddings-section="categories"
     >
       <h2
-        data-sanity={editing("labels.categoriesLabel")}
         id={CATEGORIES_TITLE_ID}
+        data-sanity={editing("labels.categoriesLabel")}
         className={styles.hidden}
       >
         {label}
       </h2>
+
       <Container>
         <ul className={styles.grid}>
           {items.map((item) => (
-            <CategoryCard className={styles.card} key={item.id} copyClassName={styles.copy}
-              photo={
-              <div className={styles.photo}>
-                <Image
-                  data-sanity={editing(`categories.${item.id}.photo`, true)}
-                  style={
-                    images[item.id] ? { objectPosition: images[item.id]?.position } : undefined
-                  }
-                  src={images[item.id]?.src ?? weddingsImages[item.id]}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(min-width: 1280px) 124px, 136px"
-                  className={styles.cover}
-                />
-              </div>
-}
-              title={
-                <h3
-                  data-sanity={editing(`categories.${item.id}.title`)}
-                  className={styles.title}
-                >
-                  {item.title}
-                </h3>
-              }
+            <CategoryCard
+              key={item.id}
+              image={{
+                src: images[item.id]?.src ?? weddingsImages[item.id],
+                alt: item.imageAlt,
+                position: images[item.id]?.position,
+                annotation: editing(`categories.${item.id}.photo`, true),
+              }}
+              title={<h3 data-sanity={editing(`categories.${item.id}.title`)}>{item.title}</h3>}
               description={
-                <p
-                  data-sanity={editing(`categories.${item.id}.description`)}
-                  className={styles.description}
-                >
-                  {item.description}
-                </p>
+                <p data-sanity={editing(`categories.${item.id}.description`)}>{item.description}</p>
               }
               action={
                 <EnquiryLink
                   variant="text"
-                  className={styles.circle}
                   icon="arrow-up-right"
                   subject={localItems.find((local) => local.id === item.id)?.title ?? item.title}
                 >

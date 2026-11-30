@@ -15,6 +15,7 @@
     clamp(320px, calc(9.8039215686vw + 284.7058823529px), 360px) +
       clamp(0px, calc(13.0952380952vw - 100.5714285714px), 88px)
   );
+  border-radius: 12px;
 }
 .meetPhotoHandwritten {
   display: none;
@@ -51,7 +52,7 @@
     justify-content: center;
     width: min(392px, 100%);
     min-height: 448px;
-    padding-block: 40px;
+    padding: 40px;
   }
   .meetBody {
     max-width: 368px;

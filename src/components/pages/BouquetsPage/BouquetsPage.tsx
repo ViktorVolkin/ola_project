@@ -43,7 +43,7 @@ export default async function BouquetsPage() {
   const image = (key: BouquetImageKey, fallback: typeof bouquetImages.custom) =>
     images[key] ? { ...fallback, ...images[key] } : fallback;
   return (
-    <main id="main-content" data-locale={locale}>
+    <main id="main-content" data-locale={locale} className="layout-full">
       <BouquetFragmentFocus
         targetIds={["bouquet-inspiration", ...bouquetCards.map((card) => card.id)]}
       />

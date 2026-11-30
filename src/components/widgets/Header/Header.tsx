@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { CartIndicator } from "@/components/widgets/Cart/CartIndicator";
 import { Wordmark } from "@/components/widgets/Wordmark/Wordmark";
 import { LanguageSwitcher } from "@/components/widgets/LanguageSwitcher/LanguageSwitcher";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
@@ -12,7 +13,9 @@ import { HeaderCtaLabel } from "./HeaderCtaLabel";
 export async function Header() {
   const locale = await getLocale();
   const t = await getTranslations("Navigation");
+  const cart = await getTranslations("Cart");
   const items = [
+    { href: "/catalog", label: t("catalog") },
     { href: "/bouquets", label: t("bouquets") },
     { href: "/balloons", label: t("balloons") },
     { href: "/weddings-events", label: t("events"), contextLabel: t("eventsShort") },
@@ -32,6 +35,10 @@ export async function Header() {
           <div className={styles.desktopLocale}>
             <LanguageSwitcher locale={locale} label={t("language")} />
           </div>
+          <CartIndicator countLabel={cart.raw("countLabel")} locale={locale} labels={{
+            title: cart("title"), close: cart("close"), empty: cart("empty"), quantity: cart("quantity"),
+            quote: cart("quote"), order: cart("order"), unavailable: cart("unavailable"),
+          }} />
           <div className={styles.headerEnquiry}>
             <EnquiryLink>
               <HeaderCtaLabel defaultLabel={t("order")} previewLabel={t("previewEnquire")} />
