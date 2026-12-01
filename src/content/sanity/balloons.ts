@@ -1,6 +1,9 @@
 import type { Locale } from "next-intl";
-import { getBalloonsContent, type BalloonsContent } from "@/content/balloons";
-import { imagePresentation, type CmsImage } from "./home";
+import { loadPage, type CmsPreview } from "./fetch";
+import { BALLOONS_QUERY } from "./queries";
+import type { BalloonsContent } from "@/content/types/balloons";
+import {balloonsShape} from "./shapes";
+import { imagePresentation, type CmsImage } from "./image";
 
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -51,7 +54,7 @@ function parse(value: unknown, locale: Locale, published: CmsBalloons | null, dr
       : value._id !== "balloonsPage")
   )
     return null;
-  const fallback = published?.content ?? getBalloonsContent(locale);
+  const fallback = balloonsShape();
   const fallbackPaths: string[] = [];
   function text(path: string, existing: string): string {
     const source = `${path}.${locale}`,
@@ -101,20 +104,20 @@ function parse(value: unknown, locale: Locale, published: CmsBalloons | null, dr
       imageAlt: text("cta.imageAlt", fallback.cta.imageAlt),
     },
   };
-  const images: BalloonsImages = { ...published?.images };
+  const images: BalloonsImages = {};
   for (const [key, path] of Object.entries(balloonsImagePaths)) {
     const image = imagePresentation(at(value, path));
     if (image) Object.assign(images, { [key]: image });
     else fallbackPaths.push(path);
   }
-  const labels = { ...published?.labels };
+  const labels: CmsBalloons["labels"] = {};
   for (const key of balloonsLabelKeys) {
     const path = `labels.${key}.${locale}`,
       candidate = at(value, path);
     if (validText(candidate)) labels[key] = candidate;
     else fallbackPaths.push(path);
   }
-  return { content, images, labels, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths };
 }
 export function parseBalloons(value: unknown, locale: Locale): CmsBalloons | null {
   const result = parse(value, locale, null, false);
@@ -129,18 +132,7 @@ export function parsePreviewBalloons(
   if (!result) throw Error("Invalid Balloons preview document");
   return result;
 }
-export async function fetchBalloons(locale: Locale): Promise<CmsBalloons | null> {
-  const query = encodeURIComponent('*[_id == "balloonsPage" && _type == "balloonsPage"][0]');
-  try {
-    const response = await fetch(
-      `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
-      { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) },
-    );
-    if (!response.ok) throw Error("Balloons CMS unavailable");
-    const data: unknown = await response.json();
-    return parseBalloons(record(data) ? data.result : undefined, locale);
-  } catch {
-    console.warn("Balloons CMS request failed; using local content", { locale });
-    return null;
-  }
+export type BalloonsPreview = CmsPreview;
+export function resolveBalloonsContent(locale: Locale) {
+  return loadPage(BALLOONS_QUERY, (value, draft) => draft ? parsePreviewBalloons(value, locale, null) : parseBalloons(value, locale));
 }

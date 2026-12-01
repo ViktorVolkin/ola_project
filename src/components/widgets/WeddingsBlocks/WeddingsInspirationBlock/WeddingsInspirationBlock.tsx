@@ -2,7 +2,7 @@ import Image from "next/image";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { WeddingsImages } from "@/content/sanity/weddings";
 
-import { weddingsImages } from "@/content/weddings";
+import {requireCmsImage} from "@/content/sanity/image";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import type { WeddingsInspirationBlockProps } from "./WeddingsInspirationBlock.types";
@@ -34,7 +34,7 @@ export function WeddingsInspirationBlock({
                 <Image
                   data-sanity={editing(`inspiration.${item.id}.photo`, true)}
                   style={images[item.id] ? {objectPosition: images[item.id]?.position} : undefined}
-                  src={images[item.id]?.src ?? weddingsImages[item.id]}
+                  src={requireCmsImage(images[item.id]).src}
                   alt={item.imageAlt}
                   fill
                   sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"

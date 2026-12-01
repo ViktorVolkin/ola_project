@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "next-sanity";
+import { client } from "./client";
 
 /** Fixed resource identity: no environment/query override can select another project. */
 export function previewClient() {
@@ -21,10 +21,7 @@ export function previewClient() {
   } catch {
     return null;
   }
-  return createClient({
-    projectId: "zhn2ddaj",
-    dataset: "production",
-    apiVersion: "2025-02-19",
+  return client.withConfig({
     token,
     useCdn: false,
     perspective: "drafts",

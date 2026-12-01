@@ -1,9 +1,9 @@
 import { Hero } from "@/components/shared/Hero";
 import Image from "next/image";
 import { ActionLink } from "@/components/shared/ActionLink";
-import { aboutImages } from "@/content/about";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import { AboutEditable, type AboutEditing } from "../aboutEditing";
 import { wideSizes } from "../imageSizes";
 
@@ -37,7 +37,7 @@ export function AboutHeroBlock({ content, storyLabel, image, editing }: AboutHer
         <Image
           data-sanity={editing("hero.photo", true)}
           style={image ? { objectPosition: image.position } : undefined}
-          src={image?.src ?? aboutImages.hero}
+          src={requireCmsImage(image).src}
           alt={content.alt}
           fill
           priority

@@ -1,61 +1,60 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {getHomeContent} from "@/content/home";
-import {parsePreviewHome} from "@/content/sanity/preview-content";
-
 vi.mock("server-only", () => ({}));
-const state = vi.hoisted(() => ({draft: false, preview: vi.fn()}));
+const state = vi.hoisted(() => ({draft: false, configured: true, publicFetch: vi.fn(), draftFetch: vi.fn()}));
 vi.mock("next/headers", () => ({draftMode: async () => ({isEnabled: state.draft})}));
-vi.mock("@/content/sanity/preview-fetch", () => ({fetchPreviewHome: state.preview}));
-import {contentSource, resolveHomeContent} from "@/content/resolver/home";
+vi.mock("@/content/sanity/client", () => ({client: {fetch: state.publicFetch}}));
+vi.mock("@/content/sanity/preview-client", () => ({previewClient: () => state.configured ? {fetch: state.draftFetch} : null}));
+import {resolveHomeContent} from "@/content/sanity/home";
+import {resolveAboutContent} from "@/content/sanity/about";
+import {resolveWeddingsContent} from "@/content/sanity/weddings";
+import {resolveBalloonsContent} from "@/content/sanity/balloons";
+import {resolveBouquetsContent} from "@/content/sanity/bouquets";
+import {resolveContactContent} from "@/content/sanity/contact";
+import {CmsContentError} from "@/content/sanity/fetch";
+import {completeDocument, type Page} from "./cms-document.fixture";
 
-beforeEach(() => { state.draft = false; state.preview.mockReset(); vi.stubGlobal("fetch", vi.fn()); vi.stubEnv("CONTENT_SOURCE", undefined); });
-afterEach(() => {vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks();});
-
-describe("Home content selection", () => {
-  it("accepts only exact values and never logs the invalid value", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(contentSource(undefined)).toBe("default");
-    expect(contentSource("default")).toBe("default");
-    expect(contentSource("sanity")).toBe("sanity");
-    for (const value of ["", "Sanity", "sensitive-value"]) expect(contentSource(value)).toBe("default");
-    expect(warn).toHaveBeenCalledTimes(3);
-    expect(JSON.stringify(warn.mock.calls)).not.toContain("sensitive-value");
-  });
-  for (const locale of ["en", "ru", "sr"] as const) {
-    it(`${locale}: default makes no CMS or preview request`, async () => {
-      const result = await resolveHomeContent(locale);
-      expect(result).toMatchObject({source: "default", content: getHomeContent(locale), images: {}, labels: {}, preview: null});
-      expect(fetch).not.toHaveBeenCalled(); expect(state.preview).not.toHaveBeenCalled();
+// All six source boundaries replace the former default/local/per-field contract.
+const resolvers = {home: resolveHomeContent, about: resolveAboutContent, weddings: resolveWeddingsContent, balloons: resolveBalloonsContent, bouquets: resolveBouquetsContent, contact: resolveContactContent};
+beforeEach(() => {state.draft = false; state.configured = true; state.publicFetch.mockReset(); state.draftFetch.mockReset();});
+afterEach(() => {vi.unstubAllEnvs(); vi.restoreAllMocks();});
+for (const page of Object.keys(resolvers) as Page[]) describe(`${page}: native source/cache/error boundary`, () => {
+  const resolve = resolvers[page];
+  for (const env of [undefined, "default", "sanity", "invalid"]) for (const locale of ["en", "ru", "sr"] as const) {
+    it(`${locale}: CONTENT_SOURCE=${String(env)} cannot select local copy`, async () => {
+      vi.stubEnv("CONTENT_SOURCE", env);
+      state.publicFetch.mockResolvedValue(completeDocument(page));
+      const result = await resolve(locale);
+      expect(result.source).toBe("sanity"); expect(result.preview).toBeNull();
+      expect(state.publicFetch).toHaveBeenCalledExactlyOnceWith(expect.any(String), {}, expect.objectContaining({perspective: "published", stega: false, next: {revalidate: 60}, signal: expect.any(AbortSignal)}));
+      expect(state.draftFetch).not.toHaveBeenCalled();
+      expect(JSON.stringify(result)).toContain(`CMS ${page}`);
     });
-    it(`${locale}: published partial fields keep same-locale local fallbacks`, async () => {
-      vi.stubEnv("CONTENT_SOURCE", "sanity");
-      vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({result: {_id: "homePage", _type: "homePage", hero: {title: {[locale]: "Published"}, photo: {asset: {_ref: "invalid"}}}, labels: {shopBouquets: {[locale]: "<invalid>"}}}})));
-      const result = await resolveHomeContent(locale);
-      expect(result.source).toBe("sanity"); expect(result.content.hero.title).toBe("Published");
-      expect(result.content.hero.description).toBe(getHomeContent(locale).hero.description);
-      expect(result.images.hero).toBeUndefined(); expect(result.labels.shopBouquets).toBeUndefined();
-      expect(state.preview).not.toHaveBeenCalled();
-      expect(fetch).toHaveBeenCalledWith(expect.stringContaining("perspective=published"), expect.objectContaining({next: {revalidate: 60}}));
+    it(`${locale}: protected draft is complete, no-store and never merged with public or local`, async () => {
+      vi.stubEnv("CONTENT_SOURCE", env); state.draft = true;
+      state.draftFetch.mockResolvedValue({...completeDocument(page), _id: `drafts.${page}Page`});
+      const result = await resolve(locale);
+      expect(result.source).toBe("preview"); expect(result.preview).toEqual({error: null, fallbackPaths: []});
+      expect(state.draftFetch).toHaveBeenCalledExactlyOnceWith(expect.any(String), {}, expect.objectContaining({perspective: "drafts", cache: "no-store", stega: false, signal: expect.any(AbortSignal)}));
+      expect(state.publicFetch).not.toHaveBeenCalled();
+      expect(state.draftFetch.mock.calls[0][2]).not.toHaveProperty("next");
     });
   }
-  it("published API failure safely falls back", async () => {
-    vi.stubEnv("CONTENT_SOURCE", "sanity"); vi.mocked(fetch).mockRejectedValue(Error("offline")); vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(await resolveHomeContent("ru")).toMatchObject({source: "sanity", content: getHomeContent("ru"), preview: null});
-  });
-  for (const source of ["default", "sanity", "invalid"]) {
-    it(`draft overrides ${source}, published then local fallback and diagnostics`, async () => {
-      state.draft = true; vi.stubEnv("CONTENT_SOURCE", source);
-      vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({result: {_id: "homePage", _type: "homePage", hero: {description: {ru: "Published description"}}}})));
-      state.preview.mockImplementation(async (locale, published) => ({data: parsePreviewHome({_id: "drafts.homePage", _type: "homePage", hero: {title: {ru: "Draft title"}}}, locale, published), error: null}));
-      const result = await resolveHomeContent("ru");
-      expect(result.source).toBe("preview"); expect(result.content.hero.title).toBe("Draft title");
-      expect(result.content.hero.description).toBe("Published description"); expect(result.preview?.fallbackPaths).toContain("hero.description.ru");
-      expect(state.preview).toHaveBeenCalledOnce();
+  for (const draft of [false, true]) {
+    it.each([null, {}, {_id: "other", _type: `${page}Page`}, {_id: `${page}Page`, _type: "wrong"}])(`${draft ? 'draft' : 'public'} missing/partial/wrong singleton fails honestly: %j`, async doc => {
+      state.draft = draft; (draft ? state.draftFetch : state.publicFetch).mockResolvedValue(doc);
+      await expect(resolve("ru")).rejects.toBeInstanceOf(CmsContentError);
+    });
+    it(`${draft ? 'draft' : 'public'} 503/timeout/provider details never become local success or leaked diagnostics`, async () => {
+      state.draft = draft;
+      const warn = vi.spyOn(console, "warn"), log = vi.spyOn(console, "error");
+      (draft ? state.draftFetch : state.publicFetch).mockRejectedValue(Error("503 private-token https://private.example/request"));
+      await expect(resolve("sr")).rejects.toThrow("CMS content is unavailable");
+      expect(warn).not.toHaveBeenCalled(); expect(log).not.toHaveBeenCalled();
     });
   }
-  it("preview failure retains published and visible error", async () => {
-    state.draft = true; vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({result: {_id: "homePage", _type: "homePage", hero: {title: {en: "Published"}}}})));
-    state.preview.mockResolvedValue({data: null, error: "Preview unavailable"});
-    expect(await resolveHomeContent("en")).toMatchObject({source: "preview", content: {hero: {title: "Published"}}, preview: {error: "Preview unavailable"}});
+  it("missing protected configuration fails without anonymous fallback", async () => {
+    state.draft = true; state.configured = false;
+    await expect(resolve("en")).rejects.toBeInstanceOf(CmsContentError);
+    expect(state.publicFetch).not.toHaveBeenCalled(); expect(state.draftFetch).not.toHaveBeenCalled();
   });
 });

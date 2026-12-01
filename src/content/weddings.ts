@@ -2,7 +2,7 @@ import en from "@/i18n/messages/weddings/en.json";
 import ru from "@/i18n/messages/weddings/ru.json";
 import sr from "@/i18n/messages/weddings/sr.json";
 import type { Locale } from "next-intl";
-import { ReactNode } from "react";
+
 
 export const weddingsImages = {
   hero: "/assets/images/weddings-events/05_weddings_hero.jpg",
@@ -26,7 +26,7 @@ export const weddingsCopyStatus = {
 export type WeddingsContent = {
   hero: { title: string; lead: string; body: string; handwritten: string; imageAlt: string };
   categories: readonly {
-    description: ReactNode;
+    description: string;
     id: "weddings" | "private" | "corporate" | "rentals";
     title: string;
     imageAlt: string;

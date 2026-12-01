@@ -1,3 +1,3 @@
-import type {getAboutContent} from "@/content/about";
+import type { AboutContent as AboutPageContent } from "@/content/types/about";
 
-export type AboutContent = ReturnType<typeof getAboutContent>;
+export type AboutContent = AboutPageContent;

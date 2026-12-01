@@ -75,3 +75,4 @@ Thumbs.db
 **/playwright-report/
 **/coverage/
 core.*
+!scripts/content-diff/core.mjs

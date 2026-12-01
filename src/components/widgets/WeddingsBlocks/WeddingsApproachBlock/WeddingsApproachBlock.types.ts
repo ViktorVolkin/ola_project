@@ -1,4 +1,4 @@
-import type { WeddingsContent } from "@/content/weddings";
+import type { WeddingsContent } from "@/content/types/weddings";
 
 export interface WeddingsApproachBlockProps {
   content: WeddingsContent["approach"];

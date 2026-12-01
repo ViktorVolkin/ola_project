@@ -1,6 +1,6 @@
 
 import type {Locale} from "next-intl";
-import type {AboutPreview} from "@/content/resolver/about";
+import type {AboutPreview} from "@/content/sanity/about";
 import {CmsPreviewStatus} from "@/components/shared/CmsPreviewStatus";
 
 export function AboutPreviewStatus({

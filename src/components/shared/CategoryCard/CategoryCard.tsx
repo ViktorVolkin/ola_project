@@ -10,7 +10,7 @@ export function CategoryCard({ image, title, description, action }: CategoryCard
           src={image.src}
           alt={image.alt}
           fill
-          sizes="136px"
+          sizes="200px"
           className={styles.image}
           style={{
             objectPosition: image.position ?? "center",

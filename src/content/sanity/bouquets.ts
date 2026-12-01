@@ -1,5 +1,7 @@
 import type { Locale } from "next-intl";
-import { imagePresentation, type CmsImage } from "./home";
+import { loadPage } from "./fetch";
+import { BOUQUETS_QUERY } from "./queries";
+import { imagePresentation, type CmsImage } from "./image";
 
 // Only these listing fields are read, even if a document contains other data.
 export const bouquetTextKeys = [
@@ -84,8 +86,8 @@ function parse(
       : value._id !== "bouquetsPage")
   )
     return null;
-  const content = { ...(published?.content ?? local) };
-  const images = { ...published?.images };
+  const content = Object.fromEntries(bouquetTextKeys.map(key => [key, ""])) as BouquetCopy;
+  const images: CmsBouquets["images"] = {};
   const fallbackPaths: string[] = [];
   for (const key of bouquetTextKeys) {
     const field = value[key];
@@ -97,9 +99,9 @@ function parse(
   for (const key of bouquetImageKeys) {
     const image = imagePresentation(value[key]);
     if (image) images[key] = image;
-    else fallbackPaths.push(key);
+    else if (key !== "seasonal") fallbackPaths.push(key);
   }
-  return { content, images, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, fallbackPaths };
 }
 export function parseBouquets(
   value: unknown,
@@ -119,21 +121,7 @@ export function parsePreviewBouquets(
   if (!result) throw Error("Invalid Bouquets preview document");
   return result;
 }
-export async function fetchBouquets(
-  locale: Locale,
-  local: BouquetCopy,
-): Promise<CmsBouquets | null> {
-  const query = encodeURIComponent('*[_id == "bouquetsPage" && _type == "bouquetsPage"][0]');
-  try {
-    const response = await fetch(
-      `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
-      { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) },
-    );
-    if (!response.ok) throw Error("Bouquets CMS unavailable");
-    const data: unknown = await response.json();
-    return parseBouquets(object(data) ? data.result : undefined, locale, local);
-  } catch {
-    console.warn("Bouquets CMS request failed; using local content", { locale });
-    return null;
-  }
+export function resolveBouquetsContent(locale: Locale) {
+  const shape = Object.fromEntries(bouquetTextKeys.map(key => [key, ""])) as BouquetCopy;
+  return loadPage(BOUQUETS_QUERY, (value, draft) => draft ? parsePreviewBouquets(value, locale, shape, null) : parseBouquets(value, locale, shape));
 }

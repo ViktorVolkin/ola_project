@@ -42,7 +42,7 @@ test("pages compose named widget blocks instead of section markup", () => {
         const tag = node.tagName.getText(tree);
         if (/^[a-z]/.test(tag)) nativeTags.push(tag);
         // Draft-only status widgets are not public editorial sections.
-        else if (!((page === "Home" || page === "About") && tag === `${page}PreviewStatus`)) blocks.push(tag);
+        else if (!(((page === "Home" || page === "About") && tag === `${page}PreviewStatus`) || (page === "Home" && tag === "CmsPreviewStatus"))) blocks.push(tag);
       }
       ts.forEachChild(node, visit);
     }

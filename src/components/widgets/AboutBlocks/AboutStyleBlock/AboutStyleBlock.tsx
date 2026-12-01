@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ActionLink } from "@/components/shared/ActionLink";
-import { aboutImages } from "@/content/about";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
 import type { AboutImages } from "@/content/sanity/about";
 import { AboutEditable, type AboutEditing } from "../aboutEditing";
@@ -33,8 +33,8 @@ export function AboutStyleBlock({ content, exploreLabel, images, editing }: Abou
         </ActionLink>
       </div>
       <div className={styles.stylePhotos}>
-        {aboutImages.style.map((src, index) => (
-          <div className={styles.stylePhoto} key={src}>
+        {[0, 1, 2].map(index => (
+          <div className={styles.stylePhoto} key={index}>
             <Image
               data-sanity={editing(`style.photo${index + 1}`, true)}
               style={
@@ -45,7 +45,7 @@ export function AboutStyleBlock({ content, exploreLabel, images, editing }: Abou
                     }
                   : undefined
               }
-              src={images[`style${index}` as "style0" | "style1" | "style2"]?.src ?? src}
+              src={requireCmsImage(images[`style${index}` as "style0" | "style1" | "style2"]).src}
               alt={content.imageAlts[index]}
               fill
               sizes={

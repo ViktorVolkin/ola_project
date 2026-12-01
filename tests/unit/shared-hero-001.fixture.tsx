@@ -15,13 +15,13 @@ vi.mock("@/components/widgets/EnquiryLink/EnquiryLink", () => ({
   EnquiryLink: ({ children }: { children: ReactNode }) =>
     createElement("a", { href: "/enquiry" }, children),
 }));
-vi.mock("@/components/widgets/BouquetDetailGallery/BouquetDetailGallery", () => ({
+vi.mock("@/components/widgets/BouquetDetail/BouquetDetailGallery/BouquetDetailGallery", () => ({
   BouquetDetailGallery: () => createElement("button", null, "gallery control"),
 }));
-vi.mock("@/components/widgets/BouquetDetailPreferences/BouquetDetailPreferences", () => ({
+vi.mock("@/components/widgets/BouquetDetail/BouquetDetailPreferences/BouquetDetailPreferences", () => ({
   BouquetDetailPreferences: () => createElement("input", { "aria-label": "preference" }),
 }));
-vi.mock("@/components/widgets/BouquetDetailSupporting/BouquetDetailSupporting", () => ({
+vi.mock("@/components/widgets/BouquetDetail/BouquetDetailSupporting/BouquetDetailSupporting", () => ({
   BouquetDetailInformation: () => createElement("p", null, "information"),
 }));
 import { BouquetsHero } from "@/components/widgets/BouquetBlocks/BouquetsHero/BouquetsHero";
@@ -31,6 +31,11 @@ import { AboutHeroBlock } from "@/components/widgets/AboutBlocks/AboutHeroBlock/
 import { WeddingsHeroBlock } from "@/components/widgets/WeddingsBlocks/WeddingsHeroBlock/WeddingsHeroBlock";
 import heroStyles from "@/components/shared/Hero/Hero.module.css";
 import weddingsStyles from "@/components/widgets/WeddingsBlocks/WeddingsHeroBlock/WeddingsHeroBlock.module.css";
+
+const cmsImage = {
+  src: "/photo.jpg",
+  position: "50% 50%",
+};
 
 describe("shared hero migration", () => {
   it("keeps overlay and split skeleton", () => {
@@ -79,6 +84,7 @@ describe("shared hero migration", () => {
     for (const note of ["Wedding note", "Свадебная заметка", "Venčanje"]) {
       const html = renderToStaticMarkup(
         <WeddingsHeroBlock
+          image={cmsImage}
           content={{
             title: "Title",
             lead: "Lead",
@@ -105,8 +111,8 @@ describe("shared hero migration", () => {
       "WeddingsBlocks/WeddingsHeroBlock/WeddingsHeroBlock",
       "BalloonsBlocks/BalloonsHeroBlock/BalloonsHeroBlock",
       "ContactBlocks/ContactHero/ContactHero",
-      "BouquetsHero/BouquetsHero",
-      "BouquetDetailHero/BouquetDetailHero",
+      "BouquetBlocks/BouquetsHero/BouquetsHero",
+      "BouquetDetail/BouquetDetailHero/BouquetDetailHero",
     ];
     for (const path of paths) {
       const source = readFileSync(`src/components/widgets/${path}.tsx`, "utf8");
@@ -167,6 +173,7 @@ describe("shared hero migration", () => {
     const editing = (key: string) => `edit-${key}`;
     const about = renderToStaticMarkup(
       <AboutHeroBlock
+        image={cmsImage}
         content={{
           title: "About",
           eyebrow: "intro",
@@ -183,6 +190,7 @@ describe("shared hero migration", () => {
     expect(about).toContain('alt="portrait"');
     const contact = renderToStaticMarkup(
       <ContactHero
+        image={cmsImage}
         content={{
           home: "Home",
           page: "Contact",

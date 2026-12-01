@@ -1,6 +1,6 @@
 import type {Locale} from "next-intl";
-import type {BalloonsPreview} from "@/content/resolver/balloons";
-import type {BalloonsContent} from "@/content/balloons";
+import type {BalloonsPreview} from "@/content/sanity/balloons";
+import type { BalloonsContent } from "@/content/types/balloons";
 import {BalloonsEditable, type BalloonsEditing} from "./balloonsEditing";
 import { CmsPreviewStatus } from "@/components/shared/CmsPreviewStatus";
 

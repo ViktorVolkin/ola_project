@@ -2,7 +2,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import { Container } from "@/components/shared/Container/Container";
 import { ActionLink } from "@/components/shared/ActionLink";
-import { homeImages } from "@/content/home";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeEventsBlockProps } from "./HomeEventsBlock.types";
 import { fullImageSizes } from "../imageSizes";
 import styles from "./HomeEvents.module.css";
@@ -30,7 +30,7 @@ export async function HomeEventsBlock({ content, exploreLabel, images }: HomeEve
       <div className={styles.eventsPhoto}>
         <Image
           data-sanity={field("events.photo", true)}
-          src={images?.events?.src ?? homeImages.events}
+          src={requireCmsImage(images?.events).src}
           {...cmsImageProps(images?.events)}
           alt={content.alt}
           fill

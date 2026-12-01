@@ -1,3 +1,3 @@
-import type { getHomeContent } from "@/content/home";
+import type { HomeCopy as HomePageContent } from "@/content/types/home";
 
-export type HomeContent = ReturnType<typeof getHomeContent>;
+export type HomeContent = HomePageContent;

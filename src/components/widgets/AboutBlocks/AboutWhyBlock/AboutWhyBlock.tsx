@@ -1,9 +1,9 @@
 import clsx from "clsx";
 import {Container} from "@/components/shared/Container/Container";
 import Image from "next/image";
-import {aboutImages} from "@/content/about";
+import {requireCmsImage} from "@/content/sanity/image";
 import type {AboutContent} from "../types";
-import type {CmsImage} from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import type {AboutEditing} from "../aboutEditing";
 import styles from "./AboutWhyBlock.module.css";
 
@@ -21,7 +21,7 @@ export function AboutWhyBlock({content, image, editing}: AboutWhyBlockProps) {
         <Image
           data-sanity={editing("why.photo", true)}
           style={image ? {objectPosition: image.position} : undefined}
-          src={image?.src ?? aboutImages.why}
+          src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
           sizes="(min-width: 1200px) 42vw, (min-width: 600px) calc(100vw - 64px), calc(100vw - 40px)"

@@ -1,6 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { getBalloonsContent } from "@/content/balloons";
-import { resolveBalloonsContent } from "@/content/resolver/balloons";
+import { getLocale } from "next-intl/server";
+import { resolveBalloonsContent } from "@/content/sanity/balloons";
 import { balloonsEditing } from "@/components/widgets/BalloonsBlocks/balloonsEditing";
 import { BalloonsHeroBlock } from "@/components/widgets/BalloonsBlocks/BalloonsHeroBlock/BalloonsHeroBlock";
 import { BalloonsCategoriesBlock } from "@/components/widgets/BalloonsBlocks/BalloonsCategoriesBlock/BalloonsCategoriesBlock";
@@ -11,9 +10,9 @@ import styles from "./BalloonsPage.module.css";
 import clsx from "clsx";
 
 export default async function BalloonsPage() {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("Balloons")]);
+  const locale = await getLocale();
   const { content, images, labels, source, preview } = await resolveBalloonsContent(locale);
-  const local = getBalloonsContent(locale);
+
   const editing = balloonsEditing(
     locale,
     source === "preview" &&
@@ -28,36 +27,36 @@ export default async function BalloonsPage() {
         editing={editing}
         content={content.hero}
         pageTitle={content.pageTitle}
-        homeLabel={labels.home ?? t("home")}
-        exploreLabel={labels.exploreSets ?? t("exploreSets")}
+        homeLabel={labels.home!}
+        exploreLabel={labels.exploreSets!}
       />
       <BalloonsCategoriesBlock
         images={images}
         editing={editing}
-        localItems={local.categories}
+
         items={content.categories}
-        label={labels.categoriesLabel ?? t("categoriesLabel")}
+        label={labels.categoriesLabel!}
       />
       <BalloonsFavouritesBlock
         images={images}
         editing={editing}
-        localItems={local.favourites.items}
+
         content={content.favourites}
-        askLabel={labels.askSets ?? t("askSets")}
-        enquireLabel={labels.enquire ?? t("enquire")}
-        setsSubject={t("askSets")}
+        askLabel={labels.askSets!}
+        enquireLabel={labels.enquire!}
+        setsSubject={labels.askSets!}
       />
       <BalloonsPersonalisationBlock
         images={images}
         editing={editing}
-        localExtras={local.personalisation.extras}
+
         content={content.personalisation}
-        enquireLabel={labels.enquire ?? t("enquire")}
+        enquireLabel={labels.enquire!}
       />
       <BalloonsCtaBlock
         content={content.cta}
-        actionLabel={labels.createGift ?? t("createGift")}
-        subject={t("createGift")}
+        actionLabel={labels.createGift!}
+        subject={labels.createGift!}
         images={images}
         editing={editing}
       />

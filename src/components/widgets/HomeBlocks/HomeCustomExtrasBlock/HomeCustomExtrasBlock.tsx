@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
 import Image from "next/image";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
-import { homeImages } from "@/content/home";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeCustomExtrasBlockProps } from "./HomeCustomExtrasBlock.types";
 import styles from "./HomeCustomExtras.module.css";
 import common from "../HomeCommon/HomeCommon.module.css";
@@ -20,15 +20,15 @@ export async function HomeCustomExtrasBlock({
   const extras = [
     {
       id: "balloons",
-      image: images?.extraBalloons?.src ?? homeImages.balloons,
+      image: requireCmsImage(images?.extraBalloons).src,
       cms: images?.extraBalloons,
       label: extrasContent.balloons,
       alt: extrasContent.balloonAlt,
     },
-    { id: "card", image: images?.card?.src ?? homeImages.card, cms: images?.card, label: extrasContent.card, alt: extrasContent.cardAlt },
+    { id: "card", image: requireCmsImage(images?.card).src, cms: images?.card, label: extrasContent.card, alt: extrasContent.cardAlt },
     {
       id: "chocolates",
-      image: images?.chocolates?.src ?? homeImages.chocolates,
+      image: requireCmsImage(images?.chocolates).src,
       cms: images?.chocolates,
       label: extrasContent.chocolates,
       alt: extrasContent.chocolateAlt,
@@ -52,7 +52,7 @@ export async function HomeCustomExtrasBlock({
         <div className={styles.customPhoto}>
           <Image
             data-sanity={field("custom.photo", true)}
-            src={images?.custom?.src ?? homeImages.custom}
+            src={requireCmsImage(images?.custom).src}
             {...cmsImageProps(images?.custom)}
             alt={content.alt}
             fill

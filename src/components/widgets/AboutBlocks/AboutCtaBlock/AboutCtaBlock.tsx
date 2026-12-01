@@ -2,9 +2,9 @@ import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
 import Image from "next/image";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
-import { aboutImages } from "@/content/about";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import { AboutEditable, type AboutEditing } from "../aboutEditing";
 import { wideSizes } from "../imageSizes";
 import styles from "./AboutCtaBlock.module.css";
@@ -23,7 +23,7 @@ export function AboutCtaBlock({ content, messageLabel, image, editing }: AboutCt
         <Image
           data-sanity={editing("cta.photo", true)}
           style={image ? { objectPosition: image.position } : undefined}
-          src={image?.src ?? aboutImages.cta}
+          src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
           sizes={wideSizes}
@@ -42,7 +42,6 @@ export function AboutCtaBlock({ content, messageLabel, image, editing }: AboutCt
           aria-hidden="true"
           width={64}
           height={64}
-          className={styles.ctaHeart}
         />
       </div>
       <Container className={styles.content}>

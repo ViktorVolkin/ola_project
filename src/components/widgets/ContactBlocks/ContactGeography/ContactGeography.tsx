@@ -1,9 +1,9 @@
 import Image from "next/image";
 import {Container} from "@/components/shared/Container/Container";
 import {EnquiryLink} from "@/components/widgets/EnquiryLink/EnquiryLink";
-import {contactImages} from "@/content/contact";
+import {requireCmsImage} from "@/content/sanity/image";
 import type {ContactContent} from "@/content/sanity/contact";
-import type {CmsImage} from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import {ContactEditable, type ContactEditing} from "../contactEditing";
 import styles from "./ContactGeography.module.css";
 
@@ -68,7 +68,7 @@ export function ContactGeography({content, image, editing}: ContactGeographyProp
             <Image
               data-sanity={editing("geography.photo", true)}
               style={image ? {objectPosition: image.position} : undefined}
-              src={image?.src ?? contactImages.geography}
+              src={requireCmsImage(image).src}
               alt=""
               width={1600}
               height={1236}

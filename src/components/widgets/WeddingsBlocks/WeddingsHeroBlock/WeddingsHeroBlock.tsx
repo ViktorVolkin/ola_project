@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import type { Locale } from "next-intl";
-import type { WeddingsPreview } from "@/content/resolver/weddings";
-import type { WeddingsContent } from "@/content/weddings";
+import type { WeddingsPreview } from "@/content/sanity/weddings";
+import type { WeddingsContent } from "@/content/types/weddings";
 import { WeddingsPreviewStatus } from "../WeddingsCommon/WeddingsPreviewStatus";
 
 import { Link } from "@/i18n/navigation";
-import { weddingsImages } from "@/content/weddings";
+import {requireCmsImage} from "@/content/sanity/image";
 import { Hero } from "@/components/shared/Hero";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import type { WeddingsHeroBlockProps } from "./WeddingsHeroBlock.types";
@@ -63,7 +63,7 @@ export function WeddingsHeroBlock({
           <Image
             data-sanity={editing("hero.photo", true)}
             style={image ? { objectPosition: image.position } : undefined}
-            src={image?.src ?? weddingsImages.hero}
+            src={requireCmsImage(image).src}
             alt={content.imageAlt}
             fill
             sizes="100vw"

@@ -1,6 +1,9 @@
 import type { Locale } from "next-intl";
-import { getWeddingsContent, type WeddingsContent } from "@/content/weddings";
-import { imagePresentation, type CmsImage } from "./home";
+import { loadPage, type CmsPreview } from "./fetch";
+import { WEDDINGS_QUERY } from "./queries";
+import type { WeddingsContent } from "@/content/types/weddings";
+import {weddingsShape} from "./shapes";
+import { imagePresentation, type CmsImage } from "./image";
 
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -47,7 +50,7 @@ function parse(value: unknown, locale: Locale, published: CmsWeddings | null, dr
       : value._id !== "weddingsPage")
   )
     return null;
-  const fallback = published?.content ?? getWeddingsContent(locale);
+  const fallback = weddingsShape();
   const fallbackPaths: string[] = [];
   function text(path: string, existing: string): string {
     const source = `${path}.${locale}`,
@@ -67,6 +70,7 @@ function parse(value: unknown, locale: Locale, published: CmsWeddings | null, dr
     categories: fallback.categories.map((item) => ({
       ...item,
       title: text(`categories.${item.id}.title`, item.title),
+      description: text(`categories.${item.id}.description`, item.description),
       imageAlt: text(`categories.${item.id}.imageAlt`, item.imageAlt),
     })),
     approach: {
@@ -100,20 +104,20 @@ function parse(value: unknown, locale: Locale, published: CmsWeddings | null, dr
       imageAlt: text("cta.imageAlt", fallback.cta.imageAlt),
     },
   };
-  const images: WeddingsImages = { ...published?.images };
+  const images: WeddingsImages = {};
   for (const [key, path] of Object.entries(weddingsImagePaths)) {
     const image = imagePresentation(at(value, path));
     if (image) Object.assign(images, { [key]: image });
     else fallbackPaths.push(path);
   }
-  const labels = { ...published?.labels };
+  const labels: CmsWeddings["labels"] = {};
   for (const key of weddingsLabelKeys) {
     const path = `labels.${key}.${locale}`,
       candidate = at(value, path);
     if (validText(candidate)) labels[key] = candidate;
     else fallbackPaths.push(path);
   }
-  return { content, images, labels, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths };
 }
 export function parseWeddings(value: unknown, locale: Locale): CmsWeddings | null {
   const result = parse(value, locale, null, false);
@@ -128,18 +132,7 @@ export function parsePreviewWeddings(
   if (!result) throw Error("Invalid Weddings preview document");
   return result;
 }
-export async function fetchWeddings(locale: Locale): Promise<CmsWeddings | null> {
-  const query = encodeURIComponent('*[_id == "weddingsPage" && _type == "weddingsPage"][0]');
-  try {
-    const response = await fetch(
-      `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
-      { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) },
-    );
-    if (!response.ok) throw Error("Weddings CMS unavailable");
-    const data: unknown = await response.json();
-    return parseWeddings(record(data) ? data.result : undefined, locale);
-  } catch {
-    console.warn("Weddings CMS request failed; using local content", { locale });
-    return null;
-  }
+export type WeddingsPreview = CmsPreview;
+export function resolveWeddingsContent(locale: Locale) {
+  return loadPage(WEDDINGS_QUERY, (value, draft) => draft ? parsePreviewWeddings(value, locale, null) : parseWeddings(value, locale));
 }

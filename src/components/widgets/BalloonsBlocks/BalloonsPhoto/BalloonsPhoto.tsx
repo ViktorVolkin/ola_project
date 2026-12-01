@@ -1,11 +1,12 @@
 import clsx from "clsx";
 import Image from "next/image";
-import { balloonsImages } from "@/content/balloons";
-import type {CmsImage} from "@/content/sanity/home";
+import type {BalloonsImages} from "@/content/sanity/balloons";
+import {requireCmsImage} from "@/content/sanity/image";
+import type { CmsImage } from "@/content/sanity/image";
 import styles from "./BalloonsPhoto.module.css";
 
 type BalloonsPhotoProps = {
-  kind: keyof typeof balloonsImages;
+  kind: keyof BalloonsImages;
   alt: string;
   sizes: string;
   className?: string;
@@ -28,7 +29,7 @@ export function BalloonsPhoto({
     <div className={clsx(styles.frame, className)} data-balloon-photo={kind} data-sanity={annotation}>
       <div className={styles.imageFrame}>
         <Image
-          src={image?.src ?? balloonsImages[kind]}
+          src={requireCmsImage(image).src}
           alt={alt}
           fill
           sizes={sizes}

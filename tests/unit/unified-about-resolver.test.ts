@@ -1,24 +1,35 @@
-import {afterEach,beforeEach,describe,expect,it,vi} from "vitest";
-import {getAboutContent} from "@/content/about";
-vi.mock("server-only",()=>({}));
-const state=vi.hoisted(()=>({draft:false,configured:true,fetch:vi.fn()}));
-vi.mock("next/headers",()=>({draftMode:async()=>({isEnabled:state.draft})}));
-vi.mock("@/content/sanity/preview-client",()=>({previewClient:()=>state.configured?{fetch:state.fetch}:null}));
-import {resolveAboutContent} from "@/content/resolver/about";
-beforeEach(()=>{state.draft=false;state.configured=true;state.fetch.mockReset();vi.stubGlobal("fetch",vi.fn());vi.stubEnv("CONTENT_SOURCE",undefined);});
-afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();vi.restoreAllMocks();});
-describe("About unified source boundary",()=>{
-  it.each(["en","ru","sr"] as const)("%s default has zero requests and no preview",async locale=>{expect(await resolveAboutContent(locale)).toMatchObject({source:"default",content:getAboutContent(locale),preview:null});expect(fetch).not.toHaveBeenCalled();expect(state.fetch).not.toHaveBeenCalled();});
-  for(const source of ["default","sanity"])for(const locale of ["en","ru","sr"] as const){
-    it(`${locale} draft beats ${source} and falls back published then local`,async()=>{
-      vi.stubEnv("CONTENT_SOURCE",source);state.draft=true;
-      vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({result:{_id:"aboutPage",_type:"aboutPage",hero:{body:{[locale]:"Published"}}}})));
-      state.fetch.mockResolvedValue({_id:"drafts.aboutPage",_type:"aboutPage",hero:{title:{[locale]:"Draft"}}});
-      const result=await resolveAboutContent(locale);expect(result.source).toBe("preview");expect(result.content.hero.title).toBe("Draft");expect(result.content.hero.body).toBe("Published");expect(result.content.story).toEqual(getAboutContent(locale).story);expect(result.preview?.fallbackPaths).toContain(`hero.body.${locale}`);
-      expect(state.fetch).toHaveBeenCalledWith(expect.stringContaining('"aboutPage"'),{},expect.objectContaining({perspective:"drafts",cache:"no-store",stega:false}));
-    });
+import {existsSync, readFileSync} from "node:fs";
+import {dirname, resolve, relative} from "node:path";
+import ts from "typescript";
+import {expect, it} from "vitest";
+
+it("emitted runtime import graph cannot reach editorial JSON/getters or retired resolver selection", () => {
+  const seen = new Set<string>();
+  function visit(file: string) {
+    if (seen.has(file)) return; seen.add(file);
+    if (file.endsWith('.json')) return;
+    const emitted = ts.transpileModule(readFileSync(file, 'utf8'), {fileName: file, compilerOptions: {module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022}}).outputText;
+    const ast = ts.createSourceFile(file, emitted, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JS);
+    const imports: string[] = [];
+    function scan(node: ts.Node) {
+      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) imports.push(node.moduleSpecifier.text);
+      if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) imports.push(node.arguments[0].text);
+      ts.forEachChild(node, scan);
+    }
+    scan(ast);
+    for (const spec of imports) {
+      if (!spec.startsWith('@/') && !spec.startsWith('.')) continue;
+      const base = spec.startsWith('@/') ? resolve('src', spec.slice(2)) : resolve(dirname(file), spec);
+      const target = [base, ...['.ts','.tsx','.json','/index.ts','/index.tsx'].map(ext => base+ext)].find(candidate => existsSync(candidate) && /\.(tsx?|json)$/.test(candidate));
+      if (target) visit(target);
+    }
   }
-  it.each([null, {_id:"drafts.aboutPage",_type:"aboutPage",hero:{title:{en:"Leaked draft"}}}])("public never consumes draft identities %j",async doc=>{vi.stubEnv("CONTENT_SOURCE","sanity");vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({result:doc})));expect(await resolveAboutContent("en")).toMatchObject({content:getAboutContent("en"),preview:null});expect(state.fetch).not.toHaveBeenCalled();});
-  it("empty editable singleton uses full local fallback",async()=>{state.draft=true;vi.mocked(fetch).mockResolvedValue(new Response('{"result":null}'));state.fetch.mockResolvedValue(null);const result=await resolveAboutContent("sr");expect(result.content).toEqual(getAboutContent("sr"));expect(result.preview?.error).toBeNull();expect(result.preview?.fallbackPaths).toContain("hero.title.sr");});
-  it.each(["configuration","unavailable"])("safe preview %s diagnostic",async error=>{state.draft=true;vi.mocked(fetch).mockResolvedValue(new Response('{"result":null}'));state.configured=error!=="configuration";state.fetch.mockRejectedValue(Error("do not expose token"));expect(await resolveAboutContent("ru")).toMatchObject({content:getAboutContent("ru"),preview:{error}});});
+  for (const page of ['Home','About','Weddings','Balloons','Bouquets','Contact']) visit(resolve(`src/components/pages/${page}Page/${page}Page.tsx`));
+  visit(resolve('src/i18n/request.ts')); visit(resolve('src/app/[locale]/layout.tsx'));
+  const paths = [...seen].map(file => relative(process.cwd(),file));
+  expect(paths.length).toBeGreaterThan(60);
+  expect(paths.filter(path => /i18n\/messages\/(home|about|weddings|balloons|bouquets|contact)\//.test(path))).toEqual([]);
+  expect(paths.filter(path => /^src\/content\/(home|about|weddings|balloons)\.ts$/.test(path))).toEqual([]);
+  expect(paths.filter(path => path.includes('/resolver/'))).toEqual([]);
+  expect(paths).toContain('src/content/sanity/client.ts');
 });

@@ -1,6 +1,9 @@
 import type { Locale } from "next-intl";
-import { getAboutContent } from "@/content/about";
-import { imagePresentation, type CmsImage } from "./home";
+import { loadPage, type CmsPreview } from "./fetch";
+import { ABOUT_QUERY } from "./queries";
+import type { AboutContent as AboutPageContent } from "@/content/types/about";
+import {aboutShape} from "./shapes";
+import { imagePresentation, type CmsImage } from "./image";
 
 type Obj = Record<string, unknown>;
 const object = (value: unknown): Obj | null =>
@@ -34,7 +37,7 @@ export const aboutLabelKeys = [
 ] as const;
 export type AboutImages = Partial<Record<keyof typeof aboutImagePaths, CmsImage>>;
 export type CmsAbout = {
-  content: ReturnType<typeof getAboutContent>;
+  content: AboutPageContent;
   images: AboutImages;
   labels: Partial<Record<(typeof aboutLabelKeys)[number], string>>;
 };
@@ -47,7 +50,7 @@ function parse(value: unknown, locale: Locale, published: CmsAbout | null, draft
     !(draft ? ["aboutPage", "drafts.aboutPage"].includes(String(doc._id)) : doc._id === "aboutPage")
   )
     return null;
-  const content = structuredClone(published?.content ?? getAboutContent(locale));
+  const content = aboutShape();
   const fallbackPaths: string[] = [];
   function walk(node: Obj, prefix = "") {
     for (const key of Object.keys(node)) {
@@ -62,20 +65,20 @@ function parse(value: unknown, locale: Locale, published: CmsAbout | null, draft
     }
   }
   walk(content as unknown as Obj);
-  const images: AboutImages = { ...published?.images };
+  const images: AboutImages = {};
   for (const [key, path] of Object.entries(aboutImagePaths)) {
     const image = imagePresentation(at(doc, path));
     if (image) images[key as keyof AboutImages] = image;
     else fallbackPaths.push(path);
   }
-  const labels = { ...published?.labels };
+  const labels: CmsAbout["labels"] = {};
   for (const key of aboutLabelKeys) {
     const path = `labels.${key}.${locale}`,
       candidate = at(doc, path);
     if (text(candidate)) labels[key] = candidate;
     else fallbackPaths.push(path);
   }
-  return { content, images, labels, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths };
 }
 export function parseAbout(value: unknown, locale: Locale): CmsAbout | null {
   const result = parse(value, locale, null, false);
@@ -86,17 +89,7 @@ export function parsePreviewAbout(value: unknown, locale: Locale, published: Cms
   if (!result) throw Error("Invalid About preview document");
   return result;
 }
-export async function fetchAbout(locale: Locale): Promise<CmsAbout | null> {
-  const query = encodeURIComponent('*[_id == "aboutPage" && _type == "aboutPage"][0]');
-  try {
-    const response = await fetch(
-      `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
-      { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) },
-    );
-    if (!response.ok) throw Error("About CMS unavailable");
-    return parseAbout(object(await response.json())?.result, locale);
-  } catch {
-    console.warn("About CMS request failed; using local content", { locale });
-    return null;
-  }
+export type AboutPreview = CmsPreview;
+export function resolveAboutContent(locale: Locale) {
+  return loadPage(ABOUT_QUERY, (value, draft) => draft ? parsePreviewAbout(value, locale, null) : parseAbout(value, locale));
 }

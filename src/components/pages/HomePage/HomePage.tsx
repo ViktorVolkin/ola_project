@@ -1,5 +1,5 @@
 import {getLocale, getTranslations} from "next-intl/server";
-import {resolveHomeContent} from "@/content/resolver/home";
+import {resolveHomeContent} from "@/content/sanity/home";
 import {HomeHeroBlock} from "@/components/widgets/HomeBlocks/HomeHeroBlock";
 import {HomeServicesBlock} from "@/components/widgets/HomeBlocks/HomeServicesBlock";
 import {HomeMoodBlock} from "@/components/widgets/HomeBlocks/HomeMoodBlock";
@@ -9,7 +9,7 @@ import {HomeEventsBlock} from "@/components/widgets/HomeBlocks/HomeEventsBlock";
 import styles from "./HomePage.module.css";
 
 
-import {HomePreviewStatus} from "@/components/widgets/HomeBlocks/HomeCommon/HomePreviewStatus/HomePreviewStatus";
+import {CmsPreviewStatus} from "@/components/shared/CmsPreviewStatus";
 
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Home")]);
@@ -17,18 +17,18 @@ export default async function HomePage() {
 
   return (
     <main id="main-content" className={styles.page} data-locale={locale}>
-      {source === "preview" && <HomePreviewStatus locale={locale} error={preview?.error} fallbackPaths={preview?.fallbackPaths} />}
-      <HomeHeroBlock images={images} content={content.hero} shopLabel={labels?.shopBouquets ?? t("shopBouquets")} chooseLabel={labels?.letOlaChoose ?? t("letOlaChoose")} />
-      <HomeServicesBlock images={images} content={content.services} label={labels?.servicesLabel ?? t("servicesLabel")} />
+      {source === "preview" && <CmsPreviewStatus locale={locale} route="" preview={preview} testId="data-home-preview" />}
+      <HomeHeroBlock images={images} content={content.hero} shopLabel={labels.shopBouquets!} chooseLabel={labels.letOlaChoose!} />
+      <HomeServicesBlock images={images} content={content.services} label={labels.servicesLabel!} />
       <HomeMoodBlock
         images={images}
         content={content.mood}
         moods={content.moods}
         labels={{
-          shopBouquets: labels?.shopBouquets ?? t("shopBouquets"),
-          viewAllBouquets: labels?.viewAllBouquets ?? t("viewAllBouquets"),
-          viewBouquet: labels?.viewBouquet ?? t("viewBouquet"),
-          moodRailLabel: labels?.moodRailLabel ?? t("moodRailLabel"),
+          shopBouquets: labels.shopBouquets!,
+          viewAllBouquets: labels.viewAllBouquets!,
+          viewBouquet: labels.viewBouquet!,
+          moodRailLabel: labels.moodRailLabel!,
           moodNames: {
             romantic: t("viewMoodBouquet", {mood: content.moods.romantic.title}),
             bright: t("viewMoodBouquet", {mood: content.moods.bright.title}),
@@ -36,9 +36,9 @@ export default async function HomePage() {
           }
         }}
       />
-      <HomeCustomExtrasBlock images={images} content={content.custom} extrasContent={content.extras} createLabel={labels?.letOlaCreate ?? t("letOlaCreate")} />
-      <HomeMeetBlock images={images} content={content.meet} aboutLabel={labels?.aboutOla ?? t("aboutOla")} />
-      <HomeEventsBlock images={images} content={content.events} exploreLabel={labels?.exploreEvents ?? t("exploreEvents")} />
+      <HomeCustomExtrasBlock images={images} content={content.custom} extrasContent={content.extras} createLabel={labels.letOlaCreate!} />
+      <HomeMeetBlock images={images} content={content.meet} aboutLabel={labels.aboutOla!} />
+      <HomeEventsBlock images={images} content={content.events} exploreLabel={labels.exploreEvents!} />
 
     </main>
   );

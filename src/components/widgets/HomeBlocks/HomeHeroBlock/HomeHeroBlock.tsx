@@ -3,7 +3,7 @@ import { Hero } from "@/components/shared/Hero/Hero";
 import { ActionLink } from "@/components/shared/ActionLink";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 
-import { homeImages } from "@/content/home";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeHeroBlockProps } from "./HomeHeroBlock.types";
 import { fullImageSizes } from "../imageSizes";
 import { cmsImageProps } from "../HomeCommon/cmsImageProps";
@@ -36,7 +36,7 @@ export async function HomeHeroBlock({
       image={
         <Image
           data-sanity={field("hero.photo", true)}
-          src={images?.hero?.src ?? homeImages.hero}
+          src={requireCmsImage(images?.hero).src}
           {...cmsImageProps(images?.hero)}
           alt={content.alt}
           fill
