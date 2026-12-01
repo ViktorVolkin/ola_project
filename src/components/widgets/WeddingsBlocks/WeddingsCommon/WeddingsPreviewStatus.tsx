@@ -1,6 +1,6 @@
 import type {Locale} from "next-intl";
-import type {WeddingsPreview} from "@/content/resolver/weddings";
-import type {WeddingsContent} from "@/content/weddings";
+import type {WeddingsPreview} from "@/content/sanity/weddings";
+import type { WeddingsContent } from "@/content/types/weddings";
 import {WeddingsEditable, type WeddingsEditing} from "./weddingsEditing";
 import { CmsPreviewStatus } from "@/components/shared/CmsPreviewStatus";
 

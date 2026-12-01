@@ -54,17 +54,13 @@
 .extras {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: calc(
     clamp(16px, calc(1.960784vw + 8.941176px), 24px) +
       clamp(-16px, calc(-2.380952vw + 18.285714px), 0px)
   );
 }
 .extra {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  min-width: 0;
   background: #fff;
   border-radius: 4px;
 }
@@ -75,9 +71,6 @@
   );
 }
 .caption {
-  /* Phone captions and their separate 44px action occupy independent rows. */
-  display: contents;
-  overflow-wrap: anywhere;
 }
 .extraLabel {
   display: flex;
@@ -113,15 +106,18 @@
     min-height: 0;
     font-weight: 400;
   }
+  .extra {
+  }
   .caption {
-    display: flex;
-    flex-direction: column;
     align-items: flex-start;
     gap: 8px;
     padding: 12px;
   }
   .section .enquire {
     padding-inline: 0;
+  }
+  .enquire {
+    margin-top: auto;
   }
 }
 

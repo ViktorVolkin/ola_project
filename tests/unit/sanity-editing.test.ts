@@ -10,7 +10,7 @@ import {getAboutContent} from "@/content/about";
 
 const scenario = vi.hoisted(() => ({source: "default"}));
 vi.mock("next-intl/server", () => ({getLocale: async () => "en", getTranslations: async () => (key: string) => key}));
-vi.mock("@/content/resolver/about", () => ({resolveAboutContent: async () => ({content: getAboutContent("en"), images: {}, labels: {}, source: scenario.source, preview: null})}));
+vi.mock("@/content/sanity/about", async importOriginal => ({...await importOriginal<typeof import("@/content/sanity/about")>(), resolveAboutContent: async () => ({content: getAboutContent("en"), images: {}, labels: {}, source: scenario.source, preview: null})}));
 
 vi.mock("server-only", () => ({}));
 

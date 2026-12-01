@@ -1,8 +1,9 @@
 import clsx from "clsx";
 import Image from "next/image";
-import { aboutImages } from "@/content/about";
+import {aboutBotanical} from "@/content/editorial-layout";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import type { AboutEditing } from "../aboutEditing";
 import styles from "./AboutStoryBlock.module.css";
 
@@ -19,7 +20,7 @@ export function AboutStoryBlock({ content, image, editing }: AboutStoryBlockProp
         <Image
           data-sanity={editing("story.photo", true)}
           style={image ? { objectPosition: image.position } : undefined}
-          src={image?.src ?? aboutImages.story}
+          src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
           sizes="800px"
@@ -54,7 +55,7 @@ export function AboutStoryBlock({ content, image, editing }: AboutStoryBlockProp
             {content.signature}
           </p>
           <Image
-            src={aboutImages.botanical}
+            src={aboutBotanical}
             alt={content.botanicalAlt}
             width={108}
             height={264}

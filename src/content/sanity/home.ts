@@ -1,389 +1,87 @@
-import type { Locale } from "next-intl";
-import { getHomeContent } from "@/content/home";
-import imageUrlBuilder from "@sanity/image-url";
-import type { SanityImageCrop, SanityImageHotspot } from "@sanity/image-url/lib/types/types";
-
-const locales = ["en", "ru", "sr"] as const;
+import type {Locale} from "next-intl";
+import type { HomeCopy as HomePageContent } from "@/content/types/home";
+import {homeShape} from "./shapes";
+import { loadPage } from "./fetch";
+import {HOME_QUERY} from "./queries";
+import {imagePresentation, type CmsImage} from "./image";
+// Legacy import compatibility; other pages import the shared image module directly.
+export {imageUrl, imagePresentation, type CmsImage} from "./image";
 
 type Obj = Record<string, unknown>;
-
 const object = (value: unknown): Obj | null =>
-  value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Obj) : null;
+  value !== null && typeof value === "object" && !Array.isArray(value) ? value as Obj : null;
+const at = (value: unknown, path: string): unknown =>
+  path.split(".").reduce<unknown>((node, key) => object(node)?.[key], value);
+const validText = (value: unknown): value is string =>
+  typeof value === "string" && !!value.trim() && value.length <= 10000 && !/[<>]/.test(value);
 
-const get = (value: unknown, path: readonly string[]): unknown =>
-  path.reduce<unknown>((current, key) => object(current)?.[key], value);
-
-type CanonicalImage = {
-  asset: { _ref: string };
-  crop?: SanityImageCrop;
-  hotspot?: SanityImageHotspot;
-};
-
-/**
- * Accept only a validated Sanity image reference.
- * Do not forward arbitrary asset metadata to the image SDK.
- */
-function canonicalImage(value: unknown): CanonicalImage | null {
-  const input = object(value);
-  if (!input) return null;
-
-  const asset = object(input.asset);
-
-  if (!asset || "_ref" in input || "_id" in input || "url" in asset) {
-    return null;
-  }
-
-  const crop = object(input.crop);
-  const hotspot = object(input.hotspot);
-
-  const bounded = (entry: Obj, keys: string[]): boolean =>
-    keys.every(
-      (key) =>
-        typeof entry[key] === "number" &&
-        Number.isFinite(entry[key]) &&
-        (entry[key] as number) >= 0 &&
-        (entry[key] as number) <= 1,
-    );
-
-  if (
-    input.crop !== undefined &&
-    (!crop ||
-      !bounded(crop, ["top", "bottom", "left", "right"]) ||
-      (crop.left as number) + (crop.right as number) >= 1 ||
-      (crop.top as number) + (crop.bottom as number) >= 1)
-  ) {
-    return null;
-  }
-
-  if (
-    input.hotspot !== undefined &&
-    (!hotspot ||
-      !bounded(hotspot, ["x", "y", "width", "height"]) ||
-      hotspot.width === 0 ||
-      hotspot.height === 0)
-  ) {
-    return null;
-  }
-
-  const ref = get(value, ["asset", "_ref"]);
-
-  if (typeof ref !== "string") return null;
-
-  const match = /^image-([a-f0-9]{40})-([1-9]\d{0,4})x([1-9]\d{0,4})-(jpg|png|webp)$/.exec(ref);
-
-  if (!match) return null;
-
-  return {
-    asset: { _ref: ref },
-    ...(crop
-      ? {
-          crop: {
-            top: crop.top as number,
-            bottom: crop.bottom as number,
-            left: crop.left as number,
-            right: crop.right as number,
-          },
-        }
-      : {}),
-    ...(hotspot
-      ? {
-          hotspot: {
-            x: hotspot.x as number,
-            y: hotspot.y as number,
-            width: hotspot.width as number,
-            height: hotspot.height as number,
-          },
-        }
-      : {}),
-  };
-}
-
-/**
- * Build a Sanity CDN URL.
- * Preserve the editor's crop and hotspot settings.
- */
-function buildImageUrl(source: CanonicalImage, width: number): string | null {
-  try {
-    const url = imageUrlBuilder({
-      projectId: "zhn2ddaj",
-      dataset: "production",
-    })
-      .image(source)
-      .width(width)
-      .url();
-
-    const rect = new URL(url).searchParams.get("rect")?.split(",").map(Number);
-
-    if (rect && (rect[2] < 1 || rect[3] < 1)) {
-      return null;
-    }
-
-    return url;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Return a validated image URL or null.
- */
-export function imageUrl(value: unknown, width = 1920): string | null {
-  const source = canonicalImage(value);
-
-  return source ? buildImageUrl(source, width) : null;
-}
-
-/**
- * Sanity document paths for the shared images.
- * Images are not localized.
- */
 export const imagePaths = {
-  hero: ["hero", "photo"],
-  flowers: ["services", "flowers", "photo"],
-  balloons: ["services", "balloons", "photo"],
-  weddings: ["services", "weddings", "photo"],
-  weddingsMobile: ["services", "weddingsMobile"],
+  hero: ["hero", "photo"], flowers: ["services", "flowers", "photo"],
+  balloons: ["services", "balloons", "photo"], weddings: ["services", "weddings", "photo"],
   romantic: ["moods", "romantic", "photo"],
-  bright: ["moods", "bright", "photo"],
-  natural: ["moods", "natural", "photo"],
-  custom: ["custom", "photo"],
-  extraBalloons: ["extras", "balloons", "photo"],
-  card: ["extras", "card", "photo"],
-  chocolates: ["extras", "chocolates", "photo"],
-  meet: ["meet", "photo"],
-  events: ["events", "photo"],
+  bright: ["moods", "bright", "photo"], natural: ["moods", "natural", "photo"],
+  custom: ["custom", "photo"], extraBalloons: ["extras", "balloons", "photo"],
+  card: ["extras", "card", "photo"], chocolates: ["extras", "chocolates", "photo"],
+  meet: ["meet", "photo"], events: ["events", "photo"],
 } as const;
-
-export type CmsImage = {
-  src: string;
-  position: string;
-};
-
-/**
- * Images may be missing in an incomplete Sanity document.
- * Components can fall back to their local images.
- */
+const labelKeys = ["shopBouquets", "letOlaChoose", "servicesLabel", "viewAllBouquets", "viewBouquet", "moodRailLabel", "letOlaCreate", "aboutOla", "exploreEvents"] as const;
 export type CmsImages = Partial<Record<keyof typeof imagePaths, CmsImage>>;
-
-/**
- * Calculate the image focus position relative to
- * the actual editor crop.
- */
-export function imagePresentation(value: unknown): CmsImage | null {
-  const source = canonicalImage(value);
-  if (!source) return null;
-
-  const src = buildImageUrl(source, 1920);
-  if (!src) return null;
-
-  const ref = source.asset._ref;
-  const size = /-(\d+)x(\d+)-/.exec(ref);
-
-  if (!size) return null;
-
-  const width = Number(size[1]);
-  const height = Number(size[2]);
-
-  const rect = new URL(src).searchParams.get("rect")?.split(",").map(Number) ?? [
-    0,
-    0,
-    width,
-    height,
-  ];
-
-  const hotspot = source.hotspot;
-
-  const clamp = (value: number): number => Math.max(0, Math.min(100, value));
-
-  const x = clamp(((Number(hotspot?.x ?? 0.5) * width - rect[0]) / rect[2]) * 100);
-
-  const y = clamp(((Number(hotspot?.y ?? 0.5) * height - rect[1]) / rect[3]) * 100);
-
-  return {
-    src,
-    position: `${x}% ${y}%`,
-  };
+export type CmsLabels = Partial<Record<(typeof labelKeys)[number], string>>;
+export type CmsHome = {content: HomePageContent; images: CmsImages; labels: CmsLabels};
+const extrasPaths: Record<string, string> = {
+  balloons: "balloons.title", card: "card.title", chocolates: "chocolates.title",
+  balloonAlt: "balloons.alt", cardAlt: "card.alt", chocolateAlt: "chocolates.alt",
+};
+export function homeContentPath(path: string): string {
+  const [section, field] = path.split(".");
+  return section === "extras" && extrasPaths[field] ? `extras.${extrasPaths[field]}` : path;
 }
 
-/**
- * Localized labels that may be overridden in Sanity.
- */
-const labelKeys = [
-  "shopBouquets",
-  "letOlaChoose",
-  "servicesLabel",
-  "viewAllBouquets",
-  "viewBouquet",
-  "moodRailLabel",
-  "letOlaCreate",
-  "aboutOla",
-  "exploreEvents",
-] as const;
-
-export type CmsLabels = Partial<Record<(typeof labelKeys)[number], string>>;
-
-export type CmsHome = {
-  content: ReturnType<typeof getHomeContent>;
-  images: CmsImages;
-  labels: CmsLabels;
-};
-
-/**
- * Parse an optionally incomplete published Sanity document.
- *
- * Rules:
- * - Only the requested locale is read.
- * - Valid Sanity values override local content.
- * - Missing/invalid texts retain their local values.
- * - Missing/invalid images are omitted so components
- *   use their existing local image fallbacks.
- * - No cross-language fallback is performed.
- * - Incorrect document identity is rejected.
- */
-export function parseHome(value: unknown, locale: Locale): CmsHome | null {
+/** One decoder and path map for published and draft documents. */
+function parse(value: unknown, locale: Locale, published: CmsHome | null, draft: boolean) {
   const doc = object(value);
-
-  if (
-    !doc ||
-    doc._id !== "homePage" ||
-    doc._type !== "homePage" ||
-    !locales.includes(locale as (typeof locales)[number])
-  ) {
-    return null;
-  }
-
-  /**
-   * Validate only the selected language.
-   */
-  const readText = (path: readonly string[]): string | null => {
-    const text = get(doc, [...path, locale]);
-
-    if (typeof text !== "string" || !text.trim() || text.length > 10000 || /[<>]/.test(text)) {
-      return null;
-    }
-
-    return text;
-  };
-
-  /**
-   * Start from complete local content.
-   * Override only fields present and valid in Sanity.
-   */
-  const copy = structuredClone(getHomeContent(locale));
-
-  const walk = (node: unknown, path: string[] = []): void => {
-    const target = object(node);
-
-    if (!target) return;
-
-    for (const key of Object.keys(target)) {
-      if (typeof target[key] === "string") {
-        let sourcePath = [...path, key];
-
-        /**
-         * Local extras structure differs from Sanity:
-         * extras.balloonAlt -> extras.balloons.alt.ru
-         */
-        if (path[0] === "extras" && !["title", "description"].includes(key)) {
-          const map: Record<string, [string, string]> = {
-            balloons: ["balloons", "title"],
-            card: ["card", "title"],
-            chocolates: ["chocolates", "title"],
-            balloonAlt: ["balloons", "alt"],
-            cardAlt: ["card", "alt"],
-            chocolateAlt: ["chocolates", "alt"],
-          };
-
-          if (map[key]) {
-            sourcePath = ["extras", ...map[key]];
-          }
-        }
-
-        const text = readText(sourcePath);
-
-        if (text !== null) {
-          target[key] = text;
-        }
-
-        // Otherwise retain the local value.
+  if (!doc || !["en", "ru", "sr"].includes(locale) || doc._type !== "homePage" ||
+    (draft ? !["homePage", "drafts.homePage"].includes(String(doc._id)) : doc._id !== "homePage")) return null;
+  const content = homeShape();
+  const fallbackPaths: string[] = [];
+  function walk(node: Obj, prefix = "") {
+    for (const key of Object.keys(node)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (typeof node[key] === "string") {
+        const source = `${homeContentPath(path)}.${locale}`;
+        const candidate = at(doc, source);
+        if (validText(candidate)) node[key] = candidate;
+        else fallbackPaths.push(source);
       } else {
-        walk(target[key], [...path, key]);
+        const child = object(node[key]);
+        if (child) walk(child, path);
       }
     }
-  };
-
-  walk(copy);
-
-  /**
-   * Images can be added independently.
-   * Unavailable images retain component-level fallback.
-   */
+  }
+  walk(content);
   const images: CmsImages = {};
-
-  for (const key of Object.keys(imagePaths) as (keyof typeof imagePaths)[]) {
-    const image = imagePresentation(get(doc, imagePaths[key]));
-
-    if (image) {
-      images[key] = image;
-    }
+  for (const [key, path] of Object.entries(imagePaths)) {
+    const image = imagePresentation(at(doc, path.join(".")));
+    if (image) images[key as keyof CmsImages] = image;
+    else fallbackPaths.push(path.join("."));
   }
-
-  /**
-   * Labels can also be added independently.
-   * Missing labels use next-intl translations.
-   */
   const labels: CmsLabels = {};
-
   for (const key of labelKeys) {
-    const text = readText(["labels", key]);
-
-    if (text !== null) {
-      labels[key] = text;
-    }
+    const source = `labels.${key}.${locale}`, candidate = at(doc, source);
+    if (validText(candidate)) labels[key] = candidate;
+    else fallbackPaths.push(source);
   }
-
-  return {
-    content: copy,
-    images,
-    labels,
-  };
+  return fallbackPaths.length ? null : {content, images, labels, fallbackPaths};
 }
-
-/**
- * Fetch only published Sanity content.
- *
- * A missing or unavailable document returns null.
- * Individual missing fields no longer reject
- * the whole document.
- */
-export async function fetchHome(locale: Locale) {
-  const query = encodeURIComponent('*[_id == "homePage" && _type == "homePage"][0]');
-
-  try {
-    const response = await fetch(
-      `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
-      {
-        next: { revalidate: 60 },
-        signal: AbortSignal.timeout(3000),
-      },
-    );
-
-    if (!response.ok) {
-      throw new Error(`Sanity HTTP ${response.status}`);
-    }
-
-    const data: unknown = await response.json();
-
-    const parsed = parseHome(object(data)?.result, locale);
-
-    if (!parsed) {
-      console.warn("Home CMS document unavailable; using local content", { locale });
-    }
-
-    return parsed;
-  } catch (error) {
-    console.warn("Home CMS request failed; using local content", { locale, error });
-
-    return null;
-  }
+export function parseHome(value: unknown, locale: Locale): CmsHome | null {
+  const result = parse(value, locale, null, false);
+  return result && {content: result.content, images: result.images, labels: result.labels};
+}
+export function parsePreviewHome(value: unknown, locale: Locale, published: CmsHome | null) {
+  const result = parse(value, locale, published, true);
+  if (!result) throw Error("Invalid Home preview document");
+  return result;
+}
+export function resolveHomeContent(locale: Locale) {
+  return loadPage(HOME_QUERY, (value, draft) => draft ? parsePreviewHome(value, locale, null) : parseHome(value, locale));
 }

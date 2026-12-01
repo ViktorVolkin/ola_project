@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 
-import { weddingsImages } from "@/content/weddings";
+import {requireCmsImage} from "@/content/sanity/image";
 import { Container } from "@/components/shared/Container/Container";
 import { actionClassName } from "@/components/shared/ActionLink";
 import { Icon } from "@/components/shared/Icon";
@@ -33,7 +33,7 @@ export function WeddingsApproachBlock({ content, processLabel, image, editing }:
           <Image
             data-sanity={editing("approach.photo", true)}
             style={image ? {objectPosition: image.position} : undefined}
-            src={image?.src ?? weddingsImages.approach}
+            src={requireCmsImage(image).src}
             alt={content.imageAlt}
             fill
             sizes="(min-width: 1100px) 60vw, 100vw"

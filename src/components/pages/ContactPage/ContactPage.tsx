@@ -1,5 +1,5 @@
 import {getLocale} from "next-intl/server";
-import {resolveContactContent} from "@/content/resolver/contact";
+import {resolveContactContent} from "@/content/sanity/contact";
 import {contactEditing} from "@/components/widgets/ContactBlocks/contactEditing";
 import {ContactPreviewStatus} from "@/components/widgets/ContactBlocks/ContactPreviewStatus";
 import {ContactHero} from "@/components/widgets/ContactBlocks/ContactHero/ContactHero";

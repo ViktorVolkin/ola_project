@@ -1,0 +1,21 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card > :first-child {
+  flex-shrink: 0;
+}
+
+.caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.caption > :last-child {
+  margin-top: auto;
+}

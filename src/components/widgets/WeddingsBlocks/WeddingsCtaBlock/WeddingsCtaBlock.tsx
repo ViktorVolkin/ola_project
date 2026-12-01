@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 
-import { weddingsImages } from "@/content/weddings";
+import {requireCmsImage} from "@/content/sanity/image";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import type { WeddingsCtaBlockProps } from "./WeddingsCtaBlock.types";
 import { CTA_TITLE_ID } from "../WeddingsCommon/WeddingsCommon.constants";
@@ -28,7 +28,7 @@ export function WeddingsCtaBlock({ content, contactLabel, eventSubject, image, e
         <Image
           data-sanity={editing("categories.weddings.photo", true)}
           style={image ? {objectPosition: image.position} : undefined}
-          src={image?.src ?? weddingsImages.weddings}
+          src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
           sizes="(min-width: 640px) 55vw, 100vw"

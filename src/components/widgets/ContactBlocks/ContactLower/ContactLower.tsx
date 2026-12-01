@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Container } from "@/components/shared/Container/Container";
-import { contactImages } from "@/content/contact";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { ContactContent } from "@/content/sanity/contact";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import { ContactFaq } from "../ContactFaq/ContactFaq";
 import type { ContactEditing } from "../contactEditing";
 import styles from "./ContactLower.module.css";
@@ -109,7 +109,7 @@ export function ContactLower({ content, image, editing }: ContactLowerProps) {
             <Image
               data-sanity={editing("editorial.photo", true)}
               style={image ? { objectPosition: image.position } : undefined}
-              src={image?.src ?? contactImages.editorial}
+              src={requireCmsImage(image).src}
               alt=""
               fill
               sizes="(max-width: 639px) 100vw, (max-width: 1199px) 60vw, 40vw"

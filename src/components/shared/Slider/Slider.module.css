@@ -1,0 +1,9 @@
+.slider {
+  width: 100%;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+  --swiper-pagination-color: var(--color-wine);
+  --swiper-pagination-bullet-inactive-color: var(--color-wine);
+  --swiper-pagination-bullet-inactive-opacity: 0.25;
+  --swiper-pagination-bullet-size: 8px;
+}

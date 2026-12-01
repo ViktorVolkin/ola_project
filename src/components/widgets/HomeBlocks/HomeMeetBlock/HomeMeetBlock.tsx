@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
 import Image from "next/image";
 import { ActionLink } from "@/components/shared/ActionLink";
-import { homeImages } from "@/content/home";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeMeetBlockProps } from "./HomeMeetBlock.types";
 import styles from "./HomeMeet.module.css";
 import common from "../HomeCommon/HomeCommon.module.css";
@@ -38,7 +38,7 @@ export async function HomeMeetBlock({ content, aboutLabel, images }: HomeMeetBlo
         <div className={styles.meetPhoto}>
           <Image
             data-sanity={field("meet.photo", true)}
-            src={images?.meet?.src ?? homeImages.meet}
+            src={requireCmsImage(images?.meet).src}
             {...cmsImageProps(images?.meet)}
             alt={content.alt}
             fill

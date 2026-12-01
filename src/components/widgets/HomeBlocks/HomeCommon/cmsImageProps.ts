@@ -1,6 +1,6 @@
 
 import type {CSSProperties} from "react";
-import type {CmsImage} from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 
 /**
  * CMS focal data only.

@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { contactImages } from "@/content/contact";
+import {requireCmsImage} from "@/content/sanity/image";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import type { ContactContent } from "@/content/sanity/contact";
-import type { CmsImage } from "@/content/sanity/home";
+import type { CmsImage } from "@/content/sanity/image";
 import { ContactEditable, type ContactEditing } from "../contactEditing";
 import styles from "./ContactTopics.module.css";
 
@@ -32,7 +32,7 @@ export function ContactTopics({ content, images, editing }: ContactTopicsProps) 
   const items = topics.map((slot) => ({
     title: content[slot.title],
     body: content[slot.body],
-    src: images[slot.image]?.src ?? contactImages[slot.image as keyof typeof contactImages],
+    src: requireCmsImage(images[slot.image]).src,
     position: images[slot.image]?.position,
     path: slot.photoPath,
     titlePath: slot.title,

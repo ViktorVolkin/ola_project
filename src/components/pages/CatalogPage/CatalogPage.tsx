@@ -1,6 +1,6 @@
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { catalogItems } from "@/content/catalog";
-import { paginate } from "@/content/catalogPagination";
+
+import { resolveCatalogContent } from "@/content/sanity/products";
 import { CatalogCollection } from "@/components/widgets/CatalogCollection/CatalogCollection";
 
 export default async function CatalogPage({
@@ -13,40 +13,49 @@ export default async function CatalogPage({
     getMessages(),
     getTranslations("Catalog"),
   ]);
+
+  const catalog = await resolveCatalogContent(locale, requestedPage);
+
   const c = messages.Catalog;
-  const pagination = paginate(catalogItems, requestedPage);
-  const cards = pagination.items.map((item) => ({
-    id: item.id,
-    title: c.names[item.nameIndex],
-    image: item.image,
-    imageAlt: "",
-    value:
-      "price" in item
-        ? new Intl.NumberFormat(locale, {
-            style: "currency",
-            currency: "EUR",
-            maximumFractionDigits: 0,
-          }).format(item.price)
-        : item.state === "quote"
-          ? c.quote
-          : c.unavailable,
+
+  const formatter = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "EUR",
+  });
+
+  const cards = catalog.items.map((product) => ({
+    id: product.id,
+    title: product.title,
+    image: product.image.src,
+    imageAlt: product.imageAlt,
+
+    value: formatter.format(product.priceCents / 100),
+
     detailsLabel: c.details,
+
     item: {
-      productId: item.id,
+      productId: product.id,
       variantId: null,
       quantity: 1,
-      title: c.names[item.nameIndex],
-      image: item.image,
-      unitPriceCents: "price" in item ? item.price * 100 : null,
+      title: product.title,
+      image: product.image.src,
+      unitPriceCents: product.priceCents,
     },
-    available: !("state" in item && item.state === "unavailable"),
+
+    available: true,
   }));
+
   return (
     <main id="main-content" data-locale={locale}>
       <CatalogCollection
         cards={cards}
-        pagination={pagination}
-        labels={{ ...c, count: t("count", { count: catalogItems.length }) }}
+        pagination={catalog.pagination}
+        labels={{
+          ...c,
+          count: t("count", {
+            count: catalog.total,
+          }),
+        }}
       />
     </main>
   );

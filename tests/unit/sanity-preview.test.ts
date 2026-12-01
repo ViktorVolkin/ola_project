@@ -1,8 +1,9 @@
 
 import {beforeEach, describe, expect, it, vi} from "vitest";
 import {createClient} from "next-sanity";
-import {parsePreviewHome} from "@/content/sanity/preview-content";
-import {getHomeContent} from "@/content/home";
+import {parseHome, parsePreviewHome} from "@/content/sanity/home";
+import {completeDocument, set} from "./cms-document.fixture";
+import {strictParserContract} from "./strict-parser.contract";
 import {
   homePath,
   trustedStudio,
@@ -353,84 +354,34 @@ describe("official preview helper with strict homepage boundary", () => {
   });
 });
 
-describe("preview-only partial canonical data", () => {
+describe("unused Home image fields", () => {
   it.each(["en", "ru", "sr"] as const)(
-    "shows partial %s edits, never another language, and identifies every fallback",
+    "%s: does not require the legacy mobile weddings photo",
     locale => {
-      const result = parsePreviewHome(
-        {
-          _id: "homePage",
-          _type: "homePage",
-          hero: {
-            title: {
-              [locale]: "Synthetic edited title",
-            },
-          },
-          labels: {
-            shopBouquets: {
-              [locale]: "Synthetic button",
-            },
-          },
-        },
-        locale,
-        null,
-      );
+      const complete = completeDocument("home");
+      const baseline = parseHome(complete, locale);
 
-      expect(result.content.hero.title).toBe(
-        "Synthetic edited title",
-      );
-      expect(result.labels.shopBouquets).toBe(
-        "Synthetic button",
-      );
-      expect(result.content.meet).toEqual(
-        getHomeContent(locale).meet,
-      );
-      expect(result.fallbackPaths).toContain(
-        `hero.description.${locale}`,
-      );
-      expect(result.fallbackPaths).toContain(
-        "services.weddingsMobile",
-      );
-      expect(result.images).toEqual({});
-    },
-  );
+      expect(baseline).not.toBeNull();
 
-  it(
-    "rejects wrong document and malicious images without weakening canonical guard",
-    () => {
-      expect(() =>
+      const doc = structuredClone(complete);
+
+      set(doc, "services.weddingsMobile", undefined);
+
+      expect(parseHome(doc, locale)).toEqual(baseline);
+
+      expect(
         parsePreviewHome(
-          {
-            _id: "other",
-            _type: "homePage",
-          },
-          "en",
-          null,
-        ),
-      ).toThrow();
-
-      const result = parsePreviewHome(
-        {
-          _id: "homePage",
-          _type: "homePage",
-          hero: {
-            photo: {
-              _ref: "bad",
-              asset: {
-                _ref: `image-${"a".repeat(40)}-100x100-png`,
-              },
-            },
-          },
-        },
-        "en",
-        null,
-      );
-
-      expect(result.images.hero).toBeUndefined();
-      expect(result.fallbackPaths).toContain("hero.photo");
+          {...doc, _id: "drafts.homePage"},
+          locale,
+          baseline,
+        ).content
+      ).toEqual(baseline?.content);
     },
   );
+});
 
+strictParserContract("home", parseHome, (value, locale) => parsePreviewHome(value, locale, parseHome(completeDocument("home"), locale)));
+describe("preview route policy remains fail-closed", () => {
   it("strict route and origin policy excludes wildcards", () => {
     expect(homePath("/en")).toBe(true);
     expect(homePath("/en/../ru")).toBe(false);

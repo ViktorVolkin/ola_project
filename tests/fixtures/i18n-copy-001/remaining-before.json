@@ -842,7 +842,7 @@
           "medium": "Medium",
           "large": "Large"
         },
-        "extrasLegend": "Make it more personal",
+        "extrasLegend": "Make it special",
         "extraLabels": {
           "balloons": "Balloons",
           "chocolates": "Chocolates",
@@ -882,7 +882,7 @@
           "medium": "Srednja",
           "large": "Velika"
         },
-        "extrasLegend": "Učini ga posebnim",
+        "extrasLegend": "Učinite ga posebnim",
         "extraLabels": {
           "balloons": "Baloni",
           "chocolates": "Čokolade",
@@ -911,7 +911,7 @@
         "relatedHeading": "You may also like",
         "enquire": "Enquire",
         "reason": "Enquiry is not configured.",
-        "customEyebrow": "LET OLA CREATE.",
+        "customEyebrow": "LET OLA CREATE",
         "customHeading": "Something personal, made with flowers.",
         "description": "Tell us the occasion, the mood and your budget. We can discuss a bouquet direction that feels personal to you.",
         "signature": "Flowers made with love",
@@ -953,7 +953,7 @@
         "relatedHeading": "Možda će vam se dopasti",
         "enquire": "Pitajte",
         "reason": "Kontakt za upit još nije podešen.",
-        "customEyebrow": "NEKA OLA STVARA",
+        "customEyebrow": "PREPUSTITE KREIRANJE OLA STUDIJU",
         "customHeading": "Nešto lično, stvoreno od cveća.",
         "description": "Recite nam povod, raspoloženje i budžet. Možemo razgovarati o buketu koji vam odgovara.",
         "signature": "Cveće s ljubavlju",

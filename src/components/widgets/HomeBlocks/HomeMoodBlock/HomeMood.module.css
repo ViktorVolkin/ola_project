@@ -44,20 +44,10 @@
 .moodRail {
   flex: 954 1 0;
   min-width: min(100%, 700px);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 240px;
-  gap: clamp(16px, calc(1.9607843137vw + 8.9411764706px), 24px);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 4px;
-  padding: 4px 4px 27px;
-  margin: -4px -4px -27px;
+  padding: 4px 4px 32px;
 }
 .moodCard {
   min-width: 0;
-  scroll-snap-align: start;
 }
 .moodPhoto {
   position: relative;
@@ -101,11 +91,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .textLink { transition: color 160ms ease; }
 }
-/* This changes native horizontal scrolling into three fully visible columns. */
+
 @media (min-width: 600px) {
   .moodRail {
-    grid-auto-flow: initial;
-    grid-auto-columns: auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: 4px;
   }
 }

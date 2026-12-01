@@ -1,7 +1,9 @@
 import type {Locale} from "next-intl";
-import {getMessages} from "next-intl/server";
+import { loadPage, type CmsPreview } from "./fetch";
+import {CONTACT_QUERY} from "./queries";
+import {contactShape} from "./shapes";
 import type en from "@/i18n/messages/contact/en.json";
-import {imagePresentation, type CmsImage} from "./home";
+import {imagePresentation, type CmsImage} from "./image";
 
 type Obj = Record<string, unknown>;
 const object = (value: unknown): Obj | null =>
@@ -54,7 +56,7 @@ function parse(
       : doc._id === "contactPage")
   )
     return null;
-  const content = structuredClone(local);
+  const content = contactShape();
   const fallbackPaths: string[] = [];
   function walk(node: Obj, prefix = "") {
     for (const key of Object.keys(node)) {
@@ -74,7 +76,7 @@ function parse(
     if (image) images[key as keyof ContactImages] = image;
     else fallbackPaths.push(path);
   }
-  return {content, images, labels: {}, fallbackPaths};
+  return fallbackPaths.length ? null : {content, images, labels: {}, fallbackPaths};
 }
 
 export function parseContact(
@@ -92,32 +94,18 @@ export function parsePreviewContact(
   local: ContactContent,
   published: CmsContact | null,
 ) {
-  const result = parse(value,locale,published?.content ?? local,true);
+  void published; // Legacy callers cannot supply fallback content; decoding is strict.
+  const result = parse(value,locale,local,true);
   if (!result) throw Error("Invalid Contact preview document");
   return {
     content: result.content,
-    images: {...(published?.images ?? {}), ...result.images},
+    images: result.images,
     labels: {},
     fallbackPaths: result.fallbackPaths,
   };
 }
 
-export async function fetchContact(locale: Locale): Promise<CmsContact | null> {
-  const query = encodeURIComponent('*[_id == "contactPage" && _type == "contactPage"][0]');
-  try {
-    const response = await fetch(
-      `https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query=${query}`,
-      {next: {revalidate: 60}, signal: AbortSignal.timeout(3000)},
-    );
-    if (!response.ok) throw Error("Contact CMS unavailable");
-    const messages = await getMessages();
-    return parseContact(
-      object(await response.json())?.result,
-      locale,
-      messages.Contact as unknown as ContactContent,
-    );
-  } catch {
-    console.warn("Contact CMS request failed; using local content", {locale});
-    return null;
-  }
+export type ContactPreview = CmsPreview;
+export function resolveContactContent(locale: Locale) {
+  return loadPage(CONTACT_QUERY, (value, draft) => draft ? parsePreviewContact(value, locale, contactShape(), null) : parseContact(value, locale, contactShape()));
 }

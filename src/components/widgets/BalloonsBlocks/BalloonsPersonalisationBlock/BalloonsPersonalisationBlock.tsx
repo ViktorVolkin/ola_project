@@ -1,4 +1,5 @@
-import type { BalloonsContent } from "@/content/balloons";
+import { VerticalCard } from "@/components/shared/VerticalCard";
+import type { BalloonsContent } from "@/content/types/balloons";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import { BalloonsPhoto } from "../BalloonsPhoto/BalloonsPhoto";
@@ -9,11 +10,11 @@ import styles from "./BalloonsPersonalisationBlock.module.css";
 export function BalloonsPersonalisationBlock({
   content,
   enquireLabel,
-  images, editing, localExtras,
+  images, editing,
 }: {
   content: BalloonsContent["personalisation"];
   enquireLabel: string;
-  images: BalloonsImages; editing: BalloonsEditing; localExtras: BalloonsContent["personalisation"]["extras"];
+  images: BalloonsImages; editing: BalloonsEditing;
 }) {
   return (
     <section
@@ -43,32 +44,39 @@ export function BalloonsPersonalisationBlock({
             </div>
             <ul className={styles.extras}>
               {content.extras.map((item) => (
-                <li key={item.id} className={styles.extra}>
-                  <BalloonsPhoto
-                    kind={item.id}
-                    image={images[item.id]} annotation={editing(`personalisation.${item.id}.photo`, true)}
-                    alt={item.imageAlt}
-                    sizes="(min-width: 640px) 146px, 50vw"
-                    className={styles.extraPhoto}
-                  />
-                  <div className={styles.caption}>
+                <VerticalCard
+                  key={item.id}
+                  className={styles.extra}
+                  captionClassName={styles.caption}
+                  image={
+                    <BalloonsPhoto
+                                        kind={item.id}
+                                        image={images[item.id]} annotation={editing(`personalisation.${item.id}.photo`, true)}
+                                        alt={item.imageAlt}
+                                        sizes="(min-width: 640px) 146px, 50vw"
+                                        className={styles.extraPhoto}
+                                      />
+                  }
+                  title={
                     <p className={styles.extraLabel}><BalloonsEditable attribute={editing(`personalisation.${item.id}.title`)}>{item.title}</BalloonsEditable></p>
+                  }
+                  action={
                     <EnquiryLink
-                      variant="text"
-                      subject={localExtras.find(local => local.id === item.id)?.title ?? item.title}
-                      className={styles.enquire}
-                    >
-                      <span className={styles.compactAction}>
-                        <BalloonsEditable attribute={editing("labels.enquire")}>{enquireLabel}</BalloonsEditable>
-                        <span className={styles.visuallyHidden}>
-                          {" "}
-                          — {item.title}
-                        </span>
-                      </span>
-                      <span className={styles.desktopAction}><BalloonsEditable attribute={editing(`personalisation.${item.id}.title`)}>{item.title}</BalloonsEditable></span>
-                    </EnquiryLink>
-                  </div>
-                </li>
+                                          variant="text"
+                                          subject={item.title}
+                                          className={styles.enquire}
+                                        >
+                                          <span className={styles.compactAction}>
+                                            <BalloonsEditable attribute={editing("labels.enquire")}>{enquireLabel}</BalloonsEditable>
+                                            <span className={styles.visuallyHidden}>
+                                              {" "}
+                                              — {item.title}
+                                            </span>
+                                          </span>
+                                          <span className={styles.desktopAction}><BalloonsEditable attribute={editing(`personalisation.${item.id}.title`)}>{item.title}</BalloonsEditable></span>
+                                        </EnquiryLink>
+                  }
+                />
               ))}
             </ul>
           </div>

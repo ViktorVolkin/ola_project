@@ -47,9 +47,6 @@
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
   background: #fff;
   /* Native desktop cards leave 15px below the 73px caption; compact cards do not. */
   padding-bottom: clamp(0px, calc(2.232143vw - 17.142857px), 15px);
@@ -64,9 +61,6 @@
 }
 
 .caption {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;

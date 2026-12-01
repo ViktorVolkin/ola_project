@@ -1,4 +1,5 @@
-import type { BalloonsContent } from "@/content/balloons";
+import { VerticalCard } from "@/components/shared/VerticalCard";
+import type { BalloonsContent } from "@/content/types/balloons";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import { BalloonsPhoto } from "../BalloonsPhoto/BalloonsPhoto";
@@ -11,13 +12,13 @@ export function BalloonsFavouritesBlock({
   askLabel,
   enquireLabel,
   setsSubject,
-  images, editing, localItems,
+  images, editing,
 }: {
   content: BalloonsContent["favourites"];
   askLabel: string;
   enquireLabel: string;
   setsSubject: string;
-  images: BalloonsImages; editing: BalloonsEditing; localItems: BalloonsContent["favourites"]["items"];
+  images: BalloonsImages; editing: BalloonsEditing;
 }) {
   return (
     <section
@@ -44,26 +45,33 @@ export function BalloonsFavouritesBlock({
         </div>
         <ul className={styles.grid}>
           {content.items.map((item) => (
-            <li key={item.id} className={styles.card}>
-              <BalloonsPhoto
-                kind={item.id}
-                image={images[item.id]} annotation={editing(`favourites.${item.id}.photo`, true)}
-                alt={item.imageAlt}
-                sizes="(min-width: 1280px) 302px, 50vw"
-                className={styles.photo}
-              />
-              <div className={styles.caption}>
+            <VerticalCard
+              key={item.id}
+              className={styles.card}
+              captionClassName={styles.caption}
+              image={
+                <BalloonsPhoto
+                                kind={item.id}
+                                image={images[item.id]} annotation={editing(`favourites.${item.id}.photo`, true)}
+                                alt={item.imageAlt}
+                                sizes="(min-width: 1280px) 302px, 50vw"
+                                className={styles.photo}
+                              />
+              }
+              title={
                 <h3 className={styles.title}><BalloonsEditable attribute={editing(`favourites.${item.id}.title`)}>{item.title}</BalloonsEditable></h3>
+              }
+              action={
                 <EnquiryLink
-                  variant="text"
-                  className={styles.enquire}
-                  subject={localItems.find(local => local.id === item.id)?.title ?? item.title}
-                >
-                  <BalloonsEditable attribute={editing("labels.enquire")}>{enquireLabel}</BalloonsEditable>
-                  <span className={styles.visuallyHidden}> — {item.title}</span>
-                </EnquiryLink>
-              </div>
-            </li>
+                                  variant="text"
+                                  className={styles.enquire}
+                                  subject={item.title}
+                                >
+                                  <BalloonsEditable attribute={editing("labels.enquire")}>{enquireLabel}</BalloonsEditable>
+                                  <span className={styles.visuallyHidden}> — {item.title}</span>
+                                </EnquiryLink>
+              }
+            />
           ))}
         </ul>
       </Container>

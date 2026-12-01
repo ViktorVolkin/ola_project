@@ -1,19 +1,19 @@
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { bouquetCards, bouquetImages, bouquetSelectors } from "@/content/bouquets";
 import { BouquetsHero } from "@/components/widgets/BouquetBlocks/BouquetsHero/BouquetsHero";
 import { BouquetsInspiration } from "@/components/widgets/BouquetBlocks/BouquetsInspiration/BouquetsInspiration";
 import { BouquetsEditorial } from "@/components/widgets/BouquetBlocks/BouquetsEditorial/BouquetsEditorial";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import { BouquetFragmentFocus } from "./BouquetFragmentFocus";
-import { resolveBouquetsContent } from "@/content/resolver/bouquets";
+import { resolveBouquetsContent } from "@/content/sanity/bouquets";
 import { createPageEditing } from "@/content/sanity/editing";
 import { type BouquetImageKey } from "@/content/sanity/bouquets";
 import { CmsPreviewStatus } from "@/components/shared/CmsPreviewStatus";
+import {requireCmsImage} from "@/content/sanity/image";
 
 export default async function BouquetsPage() {
-  const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
-  const c = messages.Bouquets;
-  const { content, images, source, preview } = await resolveBouquetsContent(locale, c);
+  const locale = await getLocale();
+  const { content, images, source, preview } = await resolveBouquetsContent(locale);
   const editing = createPageEditing({
     documentId: "bouquetsPage",
     documentType: "bouquetsPage",
@@ -40,8 +40,8 @@ export default async function BouquetsPage() {
     ["autumn", "seasonalAutumn"],
     ["winter", "seasonalWinter"],
   ] as const;
-  const image = (key: BouquetImageKey, fallback: typeof bouquetImages.custom) =>
-    images[key] ? { ...fallback, ...images[key] } : fallback;
+  const image = (key: BouquetImageKey, geometry: typeof bouquetImages.custom) =>
+    ({...geometry, ...requireCmsImage(images[key])});
   return (
     <main id="main-content" data-locale={locale} className="layout-full">
       <BouquetFragmentFocus
@@ -118,11 +118,10 @@ export default async function BouquetsPage() {
           titleEdit: editing.text("seasonalTitle"),
           body: content.seasonalBody,
           bodyEdit: editing.text("seasonalBody"),
-          image: image("seasonal", bouquetImages.seasonal),
           items: seasons.map(([labelKey, imageKey]) => ({
             label: content[labelKey],
             labelEdit: editing.text(labelKey),
-            image: images[imageKey] ? image(imageKey, bouquetImages.seasonal) : undefined,
+            image: image(imageKey, bouquetImages.seasonal),
             imageEdit: editing.image(imageKey),
           })),
         }}

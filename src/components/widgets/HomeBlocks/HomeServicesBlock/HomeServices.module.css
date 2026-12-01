@@ -26,9 +26,6 @@
   overflow: hidden;
   border-radius: 4px;
 }
-.weddings img {
-  object-position: 86.7% center;
-}
 .serviceFade {
   position: absolute;
   inset: 35% 0 0;
@@ -92,9 +89,6 @@
 
   .weddings {
     grid-column: 1 / -1;
-  }
-  .weddings img {
-    object-position: center;
   }
 }
 

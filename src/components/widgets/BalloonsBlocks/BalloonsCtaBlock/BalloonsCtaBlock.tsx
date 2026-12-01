@@ -1,4 +1,4 @@
-import type { BalloonsContent } from "@/content/balloons";
+import type { BalloonsContent } from "@/content/types/balloons";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import { BalloonsPhoto } from "../BalloonsPhoto/BalloonsPhoto";

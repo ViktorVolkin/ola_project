@@ -8,7 +8,7 @@ type EditorialCopy = { eyebrow: string; title: string; body: string; eyebrowEdit
 
 export function BouquetsEditorial({ custom, seasonal }: {
   custom: EditorialCopy & { action: ReactNode; image: EditorialImage; actionEdit?: string };
-  seasonal: EditorialCopy & { image: EditorialImage; items: readonly {label: string; labelEdit?: string; image?: EditorialImage; imageEdit?: string}[] };
+  seasonal: EditorialCopy & { items: readonly {label: string; labelEdit?: string; image: EditorialImage; imageEdit?: string}[] };
 }) {
   return (
     <>
@@ -32,12 +32,12 @@ export function BouquetsEditorial({ custom, seasonal }: {
             <h2 className={styles.heading} id="bouquets-seasonal-title" data-sanity={seasonal.titleEdit}>{seasonal.title}</h2>
             <p className={styles.body} data-sanity={seasonal.bodyEdit}>{seasonal.body}</p>
           </div>
-          <ul className={styles.seasons} aria-label={seasonal.image.alt || undefined}>
+          <ul className={styles.seasons}>
             {seasonal.items.map((item, index) => (
               <li className={styles.season} key={index}>
                 <div className={styles.crop}>
                   <div className={styles.mask}>
-                    <Image src={(item.image ?? seasonal.image).src} width={(item.image ?? seasonal.image).width} height={(item.image ?? seasonal.image).height} alt="" data-sanity={item.imageEdit} style={(item.image ?? seasonal.image).position ? {objectPosition: (item.image ?? seasonal.image).position} : undefined} className={item.image ? styles.seasonPhoto : styles.montage} sizes="100vw" />
+                    <Image src={item.image.src} width={item.image.width} height={item.image.height} alt="" data-sanity={item.imageEdit} style={item.image.position ? {objectPosition: item.image.position} : undefined} className={styles.seasonPhoto} sizes="100vw" />
                   </div>
                 </div>
                 <span className={styles.caption} data-sanity={item.labelEdit}>{item.label}</span>

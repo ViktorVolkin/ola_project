@@ -1,5 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { resolveAboutContent } from "@/content/resolver/about";
+import { getLocale } from "next-intl/server";
+import { resolveAboutContent } from "@/content/sanity/about";
 import { aboutEditing } from "@/components/widgets/AboutBlocks/aboutEditing";
 import { AboutPreviewStatus } from "@/components/widgets/AboutBlocks/AboutPreviewStatus";
 import { AboutHeroBlock } from "@/components/widgets/AboutBlocks/AboutHeroBlock/AboutHeroBlock";
@@ -12,7 +12,7 @@ import clsx from "clsx";
 import styles from "./AboutPage.module.css";
 
 export default async function AboutPage() {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("About")]);
+  const locale = await getLocale();
   const { content, images, labels, source, preview } = await resolveAboutContent(locale);
   const editing = aboutEditing(
     locale,
@@ -28,26 +28,26 @@ export default async function AboutPage() {
         content={content.hero}
         image={images.hero}
         editing={editing}
-        storyLabel={labels.ourStory ?? t("ourStory")}
+        storyLabel={labels.ourStory!}
       />
       <AboutStoryBlock content={content.story} image={images.story} editing={editing} />
       <AboutPrinciplesBlock
         items={content.principles}
         editing={editing}
-        label={labels.principlesLabel ?? t("principlesLabel")}
+        label={labels.principlesLabel!}
       />
       <AboutStyleBlock
         content={content.style}
         images={images}
         editing={editing}
-        exploreLabel={labels.exploreBouquets ?? t("exploreBouquets")}
+        exploreLabel={labels.exploreBouquets!}
       />
       <AboutWhyBlock content={content.why} image={images.why} editing={editing} />
       <AboutCtaBlock
         content={content.cta}
         image={images.cta}
         editing={editing}
-        messageLabel={labels.messageUs ?? t("messageUs")}
+        messageLabel={labels.messageUs!}
       />
     </main>
   );

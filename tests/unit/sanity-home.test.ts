@@ -1,33 +1,27 @@
 import {describe, expect, it, vi, afterEach} from "vitest";
-import {getHomeContent} from "@/content/home";
-import {fetchHome, imageUrl, imagePresentation, parseHome} from "@/content/sanity/home";
+vi.mock("server-only", () => ({}));
+vi.mock("@/content/sanity/client", () => import("./cms-client.fixture"));
+import {completeDocument} from "./cms-document.fixture";
+import {CmsContentError} from "@/content/sanity/fetch";
+
+vi.mock("next/headers", () => ({
+  draftMode: async () => ({isEnabled: false}),
+}));
+import {resolveHomeContent, imageUrl, imagePresentation, parseHome} from "@/content/sanity/home";
 
 // Synthetic fixture: never fetched from, uploaded to, or published in Sanity.
 function fixture() {
-  const localize = (value: unknown): unknown => typeof value === "string" ? {en: value, ru: value, sr: value} : Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, localize(v)]));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately mutable synthetic document
-  const doc = localize(getHomeContent("en")) as Record<string, any>;
-  const photo = () => ({asset: {_ref: `image-${"a".repeat(40)}-1200x800-jpg`}});
-  doc._id = "homePage"; doc._type = "homePage";
-  for (const key of ["hero", "custom", "meet", "events"]) doc[key].photo = photo();
-  for (const key of ["flowers", "balloons", "weddings"]) doc.services[key].photo = photo();
-  doc.services.weddingsMobile = photo();
-  for (const key of ["romantic", "bright", "natural"]) doc.moods[key].photo = photo();
-  const extras = doc.extras;
-  doc.extras = {title: extras.title, description: extras.description,
-    balloons: {title: extras.balloons, alt: extras.balloonAlt, photo: photo()},
-    card: {title: extras.card, alt: extras.cardAlt, photo: photo()},
-    chocolates: {title: extras.chocolates, alt: extras.chocolateAlt, photo: photo()}};
-  doc.labels = Object.fromEntries(["shopBouquets", "letOlaChoose", "servicesLabel", "viewAllBouquets", "viewBouquet", "moodRailLabel", "letOlaCreate", "aboutOla", "exploreEvents"].map(key => [key, {en: key, ru: key, sr: key}]));
-  return doc;
+  return completeDocument("home") as Record<string, any>;
 }
+
 afterEach(() => vi.unstubAllGlobals());
 describe("homepage CMS validation", () => {
   it("accepts a complete published document for every locale", () => {
     const doc = fixture();
-    for (const locale of ["en", "ru", "sr"] as const) expect(parseHome(doc, locale)?.content.hero.title).toBe(getHomeContent("en").hero.title);
+    for (const locale of ["en", "ru", "sr"] as const) expect(parseHome(doc, locale)?.content.hero.title).toBe(doc.hero.title[locale]);
   });
-  it("rejects invalid document identity and locale but falls back per invalid field", () => {
+  it("rejects invalid identity, locale or any required field without editorial fallback", () => {
     const doc = fixture(); doc._id = "drafts.homePage"; expect(parseHome(doc, "en")).toBeNull();
     doc._id = "homePage"; doc._type = "other"; expect(parseHome(doc, "en")).toBeNull();
     doc._type = "homePage";
@@ -38,18 +32,13 @@ describe("homepage CMS validation", () => {
     for (const invalid of ["", "<script>"]) {
       doc.hero.title.ru = invalid;
       const ru = parseHome(doc, "ru");
-      expect(ru?.content.hero.title).toBe(getHomeContent("ru").hero.title);
-      expect(ru?.content.hero.title).not.toBe(doc.hero.title.en);
-      expect(ru?.content.hero.title).not.toBe(doc.hero.title.sr);
-      expect(ru?.content.hero.description).toBe("Соседнее поле");
+      expect(ru).toBeNull();
       expect(parseHome(doc, "en")?.content.hero.title).toBe("Valid English");
       expect(parseHome(doc, "sr")?.content.hero.title).toBe("Valid Serbian");
     }
     doc.hero.photo.asset._ref = "https://evil.test/a.jpg";
     const result = parseHome(doc, "en");
-    expect(result?.images.hero).toBeUndefined();
-    expect(result?.images.flowers).toBeDefined();
-    expect(result?.content.hero.title).toBe("Valid English");
+    expect(result).toBeNull();
     expect(imageUrl(doc.hero.photo)).toBeNull();
     expect(imagePresentation(doc.hero.photo)).toBeNull();
     expect(imageUrl({asset: {_ref: "image-bad"}})).toBeNull();
@@ -83,9 +72,7 @@ describe("homepage CMS validation", () => {
     expect(imageUrl({asset: {_ref: `image-${"a".repeat(40)}-1200x800-svg`}})).toBeNull();
     const doc = fixture(); doc.hero.photo.asset._ref = `image-${"a".repeat(40)}-1200x800-avif`;
     const result = parseHome(doc, "en");
-    expect(result?.images.hero).toBeUndefined();
-    expect(result?.images.flowers).toBeDefined();
-    expect(result?.content.hero.title).toBe(doc.hero.title.en);
+    expect(result).toBeNull();
     expect(imagePresentation(doc.hero.photo)).toBeNull();
   });
   it("keeps focus visible with one bounded cover crop across extreme frames", () => {
@@ -124,26 +111,22 @@ describe("homepage CMS validation", () => {
     ["top-level _id null ambiguity", {asset: {_ref: safeRef}, _id: null}],
     ["nested reference unsupported format", {asset: {_ref: svgRef}}],
     ["nested reference oversized metadata", {asset: {_ref: hugeRef}}],
-  ])("rejects unsafe photo only, preserving valid fields in parse and fetch: %s", async (label, photo) => {
+  ])("rejects a page with unsafe required photo in parse and fetch: %s", async (label, photo) => {
     const doc = fixture();
     doc.hero.photo = photo;
     doc.hero.title = {en: "English valid", ru: "Русский текст", sr: "Srpski tekst"};
     for (const locale of ["en", "ru", "sr"] as const) {
       const result = parseHome(doc, locale);
-      expect(result, label).not.toBeNull();
-      expect(result?.images.hero, label).toBeUndefined();
-      expect(result?.images.flowers, label).toBeDefined();
-      expect(result?.content.hero.title, label).toBe(doc.hero.title[locale]);
+      expect(result, label).toBeNull();
     }
     expect(imageUrl(photo), label).toBeNull();
     expect(imagePresentation(photo), label).toBeNull();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ok: true, json: async () => ({result: doc})}));
     for (const locale of ["en", "ru", "sr"] as const) {
-      const result = await fetchHome(locale);
-      expect(result, label).not.toBeNull();
-      expect(result?.images.hero, label).toBeUndefined();
-      expect(result?.images.flowers, label).toBeDefined();
-      expect(result?.content.hero.title, label).toBe(doc.hero.title[locale]);
+      await expect(
+        resolveHomeContent(locale),
+        label
+      ).rejects.toThrow(CmsContentError);
     }
   });
   it("accepts ordinary image metadata without changing crop, focus or localized content", () => {
@@ -153,8 +136,36 @@ describe("homepage CMS validation", () => {
     expect(imagePresentation(doc.hero.photo)).toEqual(imagePresentation(clean));
     for (const locale of ["en", "ru", "sr"] as const) expect(parseHome(doc, locale)?.images.hero).toEqual(imagePresentation(clean));
   });
-  it("falls back when the public request fails", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    expect(await fetchHome("ru")).toBeNull();
+  it("resolves complete published CMS content", async () => {
+    const doc = fixture();
+
+    const request = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({result: doc}),
+    });
+
+    vi.stubGlobal("fetch", request);
+
+    const result = await resolveHomeContent("ru");
+
+    expect(request).toHaveBeenCalled();
+    expect(result.source).toBe("sanity");
+    expect(result.preview).toBeNull();
+    expect(result.content.hero.title).toBe(doc.hero.title.ru);
+  });
+
+  it("fails closed when the public request fails", async () => {
+    const request = vi.fn().mockRejectedValue(
+      new Error("private provider details")
+    );
+
+    vi.stubGlobal("fetch", request);
+
+    await expect(resolveHomeContent("ru")).rejects.toMatchObject({
+      name: "CmsContentError",
+      message: "CMS content is unavailable",
+    });
+
+    expect(request).toHaveBeenCalled();
   });
 });

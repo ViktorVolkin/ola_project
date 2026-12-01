@@ -1,6 +1,6 @@
 
 import type {Locale} from "next-intl";
-import type {ContactPreview} from "@/content/resolver/contact";
+import type {ContactPreview} from "@/content/sanity/contact";
 import {CmsPreviewStatus} from "@/components/shared/CmsPreviewStatus";
 
 export function ContactPreviewStatus({
