@@ -9,6 +9,7 @@ import type { Locale } from "next-intl";
 export type LocalizedText = Partial<Record<Locale, string | null>>;
 type TextFields<K extends string> = { [P in K]?: LocalizedText | null };
 export type QueryImage = {
+  _key?: string;
   _type?: "image";
   asset?: { _type?: "reference"; _ref: string; _weak?: boolean } | null;
   crop?: SanityImageCrop;
@@ -276,6 +277,12 @@ export type CatalogItemQueryResult = {
   _type: "product";
 
   title: LocalizedText | null;
+  description: LocalizedText | null;
+  images: ((QueryImage & { alt?: LocalizedText | null }) | {
+    _key?: string; _type: "video"; asset?: { _ref: string } | null;
+    description?: LocalizedText | null; poster?: QueryImage | null;
+    fileAsset?: { url?: string | null; mimeType?: string | null } | null;
+  })[] | null;
 
   category: string | null;
 

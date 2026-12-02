@@ -2,6 +2,7 @@ import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
+vi.mock("@/i18n/navigation", () => ({Link: ({children, href, ...props}: {children: ReactNode; href: {pathname: string; query: Record<string, string>}}) => createElement("a", {href: `${href.pathname}?${new URLSearchParams(href.query)}`, ...props}, children)}));
 vi.mock("next/image", () => ({
   default: ({ alt, ...props }: { alt: string }) => createElement("img", { alt, ...props }),
 }));
@@ -62,6 +63,7 @@ describe("category list cards", () => {
           },
         },
         editing,
+        browseLabel: "Browse",
       };
       const element =
         kind === "balloons" ? (
@@ -77,8 +79,8 @@ describe("category list cards", () => {
       expect(html).toContain(`image:categories.${item.id}.photo`);
       expect(html).toContain(`text:categories.${item.id}.title`);
       expect(html).toContain(`text:categories.${item.id}.description`);
-      expect(html).toContain('data-subject="CMS title"');
-      expect(html).toContain('disabled=""');
+      if (kind === "weddings") { expect(html).toContain('data-subject="CMS title"'); expect(html).toContain('disabled=""'); }
+      else expect(html).toContain('collection=balloons-category-sets');
       expect(html).toContain("CMS title");
       expect(html).toContain("<li ");
     },

@@ -8,6 +8,7 @@ import type {
   ContactQueryResult,
   CatalogItemsQueryResult,
   CatalogCountQueryResult,
+  CatalogItemQueryResult,
 } from "./query-results";
 // Canonical identity and named projections. Whole sections retain localized
 // fields and raw image asset/crop/hotspot for the unchanged runtime decoders.
@@ -33,16 +34,25 @@ export const CONTACT_QUERY = defineQuery(
 export const CATALOG_ITEMS_QUERY = defineQuery(`
   *[
     _type == "product" &&
-    active == true &&
+    (active == true || $includeInactive == true) &&
     ($category == null || category == $category) &&
+    ($collection == null || $collection in coalesce(collections, [])) &&
     ($minPrice == null || priceCents >= $minPrice) &&
     ($maxPrice == null || priceCents <= $maxPrice)
   ]
-  | order(priceCents asc, _id asc)
+  | order(
+    select($sort == "price-asc" => priceCents) asc,
+    select($sort == "price-desc" => priceCents) desc,
+    select($sort == "newest" => _createdAt) desc,
+    select($sort == "name-asc" => title[$locale]) asc,
+    _id asc
+  )
   [$start...$end] {
     _id,
     _type,
     title,
+    description,
+    images[]{..., _type == "video" => {"fileAsset": asset->{url, mimeType}}},
     category,
     priceCents,
     "slug": slug.current,
@@ -53,12 +63,20 @@ export const CATALOG_ITEMS_QUERY = defineQuery(`
 export const CATALOG_COUNT_QUERY = defineQuery(`
   count(*[
     _type == "product" &&
-    active == true &&
+    (active == true || $includeInactive == true) &&
     ($category == null || category == $category) &&
+    ($collection == null || $collection in coalesce(collections, [])) &&
     ($minPrice == null || priceCents >= $minPrice) &&
     ($maxPrice == null || priceCents <= $maxPrice)
   ])
 `);
+export const PRODUCT_QUERY = defineQuery(`
+  *[_type == "product" && slug.current == $slug && (active == true || $includeInactive == true)][0]{
+    _id, _type, title, description, images[]{..., _type == "video" => {"fileAsset": asset->{url, mimeType}}}, category, priceCents,
+    "slug": slug.current, "image": images[0]
+  }
+`);
+
 export interface PageQueryResults {
   [HOME_QUERY]: HomeQueryResult;
   [ABOUT_QUERY]: AboutQueryResult;
@@ -71,6 +89,7 @@ export type PageQuery = keyof PageQueryResults;
 export type PageQueryResult<Q extends PageQuery> = PageQueryResults[Q];
 
 export interface PublishedQueryResults extends PageQueryResults {
+  [PRODUCT_QUERY]: CatalogItemQueryResult | null;
   [CATALOG_ITEMS_QUERY]: CatalogItemsQueryResult;
   [CATALOG_COUNT_QUERY]: CatalogCountQueryResult;
 }
@@ -82,6 +101,7 @@ export type PublishedQueryResult<Q extends PublishedQuery> = PublishedQueryResul
 // Official installed SDK query registry: direct and wrapped fetch share types.
 declare module "@sanity/client" {
   interface SanityQueries {
+    [PRODUCT_QUERY]: CatalogItemQueryResult | null;
     [HOME_QUERY]: PageQueryResult<typeof HOME_QUERY>;
     [ABOUT_QUERY]: PageQueryResult<typeof ABOUT_QUERY>;
     [WEDDINGS_QUERY]: PageQueryResult<typeof WEDDINGS_QUERY>;

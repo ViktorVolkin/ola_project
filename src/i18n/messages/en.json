@@ -58,5 +58,5 @@
     "configuration": "Preview configuration missing. No draft content loaded.",
     "unavailable": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible."
   },
-  "Cart": { "countLabel": "Cart items: {count}", "title": "Cart", "close": "Close", "empty": "Your cart is empty", "quantity": "Quantity", "quote": "Price on request", "order": "Order with operator", "unavailable": "Ordering is not available yet" }
+  "Cart": { "countLabel": "Cart items: {count}", "title": "Cart", "close": "Close", "empty": "Your cart is empty", "quantity": "Quantity", "increase": "Increase quantity of {item}", "decrease": "Decrease quantity of {item}", "quote": "Price on request", "order": "Order with operator", "unavailable": "Ordering is not available yet" }
 }

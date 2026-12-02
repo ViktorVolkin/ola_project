@@ -1,5 +1,5 @@
-import { getLocale } from "next-intl/server";
-import { bouquetCards, bouquetImages, bouquetSelectors } from "@/content/bouquets";
+import { getLocale, getTranslations } from "next-intl/server";
+import { bouquetCards, bouquetImages } from "@/content/bouquets";
 import { BouquetsHero } from "@/components/widgets/BouquetBlocks/BouquetsHero/BouquetsHero";
 import { BouquetsInspiration } from "@/components/widgets/BouquetBlocks/BouquetsInspiration/BouquetsInspiration";
 import { BouquetsEditorial } from "@/components/widgets/BouquetBlocks/BouquetsEditorial/BouquetsEditorial";
@@ -13,6 +13,7 @@ import {requireCmsImage} from "@/content/sanity/image";
 
 export default async function BouquetsPage() {
   const locale = await getLocale();
+  const t = await getTranslations("Catalog");
   const { content, images, source, preview } = await resolveBouquetsContent(locale);
   const editing = createPageEditing({
     documentId: "bouquetsPage",
@@ -23,7 +24,7 @@ export default async function BouquetsPage() {
       !!process.env.SANITY_API_READ_TOKEN &&
       !!process.env.SANITY_PREVIEW_ORIGIN,
   });
-  const selectorKeys = ["all", "soft", "bright", "natural", "statement"] as const;
+
   const cardKeys = [
     "cardSoft",
     "cardNatural",
@@ -79,24 +80,16 @@ export default async function BouquetsPage() {
       <BouquetsInspiration
         heading={content.heading}
         headingEdit={editing.text("heading")}
-        pendingEdit={editing.text("pending")}
-        selectors={bouquetSelectors.map((item, index) => ({
-          ...item,
-          image: image(`selector${index + 1}` as BouquetImageKey, item.image),
-          imageEdit: editing.image(`selector${index + 1}`),
-          label: content[selectorKeys[index]],
-          labelEdit: editing.text(selectorKeys[index]),
-        }))}
+
         cards={bouquetCards.map((item, index) => ({
           ...item,
           image: image(`card${index + 1}` as BouquetImageKey, item.image),
           imageEdit: editing.image(`card${index + 1}`),
           title: content[cardKeys[index]],
           titleEdit: editing.text(cardKeys[index]),
-          actionLabel: content.enquire,
-          actionEdit: editing.text("enquire"),
+          actionLabel: t("browseCollection"),
         }))}
-        cardActionPendingReason={content.pending}
+
       />
       <BouquetsEditorial
         custom={{

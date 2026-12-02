@@ -58,5 +58,5 @@
     "configuration": "Preview configuration missing. No draft content loaded.",
     "unavailable": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible."
   },
-  "Cart": { "countLabel": "Товаров в корзине: {count}", "title": "Корзина", "close": "Закрыть", "empty": "Корзина пуста", "quantity": "Количество", "quote": "Цена по запросу", "order": "Заказать у оператора", "unavailable": "Заказ пока недоступен" }
+  "Cart": { "countLabel": "Товаров в корзине: {count}", "title": "Корзина", "close": "Закрыть", "empty": "Корзина пуста", "quantity": "Количество", "increase": "Увеличить количество: {item}", "decrease": "Уменьшить количество: {item}", "quote": "Цена по запросу", "order": "Заказать у оператора", "unavailable": "Заказ пока недоступен" }
 }

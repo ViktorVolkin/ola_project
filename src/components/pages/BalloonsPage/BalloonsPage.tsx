@@ -1,4 +1,4 @@
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { resolveBalloonsContent } from "@/content/sanity/balloons";
 import { balloonsEditing } from "@/components/widgets/BalloonsBlocks/balloonsEditing";
 import { BalloonsHeroBlock } from "@/components/widgets/BalloonsBlocks/BalloonsHeroBlock/BalloonsHeroBlock";
@@ -11,6 +11,7 @@ import clsx from "clsx";
 
 export default async function BalloonsPage() {
   const locale = await getLocale();
+  const t = await getTranslations("Catalog");
   const { content, images, labels, source, preview } = await resolveBalloonsContent(locale);
 
   const editing = balloonsEditing(
@@ -36,6 +37,7 @@ export default async function BalloonsPage() {
 
         items={content.categories}
         label={labels.categoriesLabel!}
+        browseLabel={t("browseCollection")}
       />
       <BalloonsFavouritesBlock
         images={images}
@@ -43,8 +45,8 @@ export default async function BalloonsPage() {
 
         content={content.favourites}
         askLabel={labels.askSets!}
-        enquireLabel={labels.enquire!}
         setsSubject={labels.askSets!}
+        browseLabel={t("browseCollection")}
       />
       <BalloonsPersonalisationBlock
         images={images}

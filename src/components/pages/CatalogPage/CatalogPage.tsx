@@ -1,12 +1,15 @@
+import {CmsPreviewStatus} from "@/components/shared/CmsPreviewStatus";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import { resolveCatalogContent } from "@/content/sanity/products";
 import { CatalogCollection } from "@/components/widgets/CatalogCollection/CatalogCollection";
+import type { CatalogQuery } from "@/content/catalogQuery";
+import {productPath} from "@/content/productPath";
 
 export default async function CatalogPage({
-  requestedPage,
+  query,
 }: {
-  requestedPage?: string | string[];
+  query: CatalogQuery;
 }) {
   const [locale, messages, t] = await Promise.all([
     getLocale(),
@@ -14,7 +17,7 @@ export default async function CatalogPage({
     getTranslations("Catalog"),
   ]);
 
-  const catalog = await resolveCatalogContent(locale, requestedPage);
+  const catalog = await resolveCatalogContent(locale, query.page, query.filters, query.sort);
 
   const c = messages.Catalog;
 
@@ -28,10 +31,15 @@ export default async function CatalogPage({
     title: product.title,
     image: product.image.src,
     imageAlt: product.imageAlt,
+    imagePosition: product.image.position,
+    product,
 
     value: formatter.format(product.priceCents / 100),
 
     detailsLabel: c.details,
+    detailsHref: productPath(product.slug),
+    previewLabel: c.quickView,
+    editing: product.editing,
 
     item: {
       productId: product.id,
@@ -47,9 +55,19 @@ export default async function CatalogPage({
 
   return (
     <main id="main-content" data-locale={locale}>
+      {catalog.preview && (
+        <CmsPreviewStatus
+          locale={locale}
+          route="/catalog"
+          preview={null}
+          testId="data-catalog-preview"
+        />
+      )}
       <CatalogCollection
+        preview={catalog.preview}
         cards={cards}
         pagination={catalog.pagination}
+        query={query}
         labels={{
           ...c,
           count: t("count", {

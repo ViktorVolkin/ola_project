@@ -17,12 +17,11 @@ describe("actual card consumer CMS targets", () => {
     expect(html).toMatch(/<div[^>]*data-sanity="image:moods\.romantic\.photo"[^>]*><img/);
     expect(html).toContain('<h3 data-sanity="text:moods.romantic.title">R</h3>');
   });
-  it("places catalogue annotations on image, h3 and disabled native action", () => {
-    const html=renderToStaticMarkup(<BouquetsInspiration heading="H" selectors={[]} cards={[{id:'target',title:'Rose',image:{src:'/x.jpg',alt:'X',width:10,height:10},actionLabel:'Ask',imageEdit:'image-key',titleEdit:'title-key',actionEdit:'action-key'}]} cardActionPendingReason="Pending"/>);
+  it("places catalogue annotations on image and heading with linked action", () => {
+    const html=renderToStaticMarkup(<BouquetsInspiration heading="H" cards={[{id:'target',title:'Rose',image:{src:'/x.jpg',alt:'X',width:10,height:10},actionLabel:'Ask',imageEdit:'image-key',titleEdit:'title-key'}]}/>);
     expect(html).toMatch(/<img[^>]*data-sanity="image-key"/);
     expect(html).toMatch(/<h3[^>]*data-sanity="title-key"/);
-    expect(html).toMatch(/<button[^>]*disabled=""[^>]*data-sanity="action-key"/);
-    expect(html).toContain('aria-describedby="bouquet-card-action-pending"');
+    expect(html).toContain('<a');
     expect(html).toContain('id="target"');
   });
 });

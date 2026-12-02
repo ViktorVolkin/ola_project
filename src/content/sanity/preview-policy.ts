@@ -1,3 +1,6 @@
+import {parseCatalogQuery} from "@/content/catalogQuery";
+import {isProductSlug} from "@/content/productPath";
+
 export function studioUrl(): string {
   const configured = process.env.SANITY_STUDIO_URL;
   if (configured) {
@@ -24,24 +27,41 @@ const previewRoutes = [
 ] as const;
 
 export function previewPath(value: string | null): value is string {
-  if (!value) return false;
-
-  const match = /^\/(en|ru|sr)(\/.*)?$/.exec(value);
+  // No URL normalization, encoded path/query, fragments or slash aliases.
+  if (!value || /[%\\\\#\s]/.test(value)) return false;
+  const match = /^\/(en|ru|sr)(\/[^?]*)?(\?[^?]+)?$/.exec(value);
   if (!match) return false;
-
-  return previewRoutes.includes((match[2] ?? "") as (typeof previewRoutes)[number]);
+  const path = match[2] ?? "";
+  const search = match[3];
+  if (previewRoutes.includes(path as (typeof previewRoutes)[number])) return !search;
+  if (path.startsWith("/catalog/")) return !search && isProductSlug(path.slice(9));
+  if (path !== "/catalog") return false;
+  if (!search) return true;
+  if (!/^\?[a-zA-Z]+=[a-z0-9.-]+(?:&[a-zA-Z]+=[a-z0-9.-]+)*$/.test(search)) return false;
+  const params = new URLSearchParams(search);
+  const raw: Record<string, string> = {};
+  const allowed = new Set(["category", "collection", "minPrice", "maxPrice", "sort", "page"]);
+  for (const [key, val] of params) {
+    if (!allowed.has(key) || params.getAll(key).length !== 1 || !val || !/^[a-z0-9.-]+$/.test(val)) return false;
+    raw[key] = val;
+  }
+  const parsed = parseCatalogQuery(raw);
+  return (!raw.category || parsed.filters.category === raw.category) &&
+    (!raw.collection || parsed.filters.collection === raw.collection) &&
+    (!raw.minPrice || parsed.filters.minPrice !== undefined) &&
+    (!raw.maxPrice || parsed.filters.maxPrice !== undefined) &&
+    (!raw.sort || parsed.sort === raw.sort) &&
+    (!raw.page || parsed.page === raw.page);
 }
-/** Compatibility for the existing disable route and Home integrations. */
+/** Compatibility for existing enable/disable routes and editorial integrations. */
 export const homePath = previewPath;
-/** Reject normalization, encoding, credentials, query/hash and foreign-origin bypasses. */
+/** Exact same-origin, allowlisted destination; reject normalization/credential bypasses. */
 export function previewNavigationPath(value: string, origin: string): string | null {
   try {
     const url = new URL(value, origin);
-    return url.origin === origin &&
-      previewPath(url.pathname) &&
-      (value === url.pathname || value === origin + url.pathname)
-      ? url.pathname
-      : null;
+    const path = url.pathname + url.search;
+    return url.origin === origin && previewPath(path) && !url.hash &&
+      (value === path || value === origin + path) ? path : null;
   } catch {
     return null;
   }

@@ -3,6 +3,10 @@ import type {NextConfig} from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverComponentsHmrCache: false,
+  },
+
   images: {
     remotePatterns: [
       {
@@ -41,6 +45,14 @@ const nextConfig: NextConfig = {
       {
         source:
           "/:locale(en|ru|sr)/:page(about|balloons|bouquets|contact|weddings-events)",
+        headers: previewHeaders,
+      },
+      {
+        source: "/:locale(en|ru|sr)/catalog",
+        headers: previewHeaders,
+      },
+      {
+        source: "/:locale(en|ru|sr)/catalog/:slug([a-z0-9][a-z0-9-]{0,95})",
         headers: previewHeaders,
       },
       {

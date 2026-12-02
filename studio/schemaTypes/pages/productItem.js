@@ -2,6 +2,25 @@ import { defineType, defineField, defineArrayMember } from "sanity";
 import { localized } from "../shared/fields.js";
 import { PriceInput } from "../../components/PriceInput.js";
 
+const collectionOptions = [
+  { title: "Bouquet — Soft Romance", value: "bouquet-soft-romance" },
+  { title: "Bouquet — Natural & Airy", value: "bouquet-natural-airy" },
+  { title: "Bouquet — Peachy Mood", value: "bouquet-peachy-mood" },
+  { title: "Bouquet — Wild Beauty", value: "bouquet-wild-beauty" },
+  { title: "Bouquet — Sunset", value: "bouquet-sunset" },
+  { title: "Bouquet — Lavender Haze", value: "bouquet-lavender-haze" },
+  { title: "Bouquet — Garden Style", value: "bouquet-garden-style" },
+  { title: "Bouquet — Natural Beauty", value: "bouquet-natural-beauty" },
+  { title: "Balloons category — Sets", value: "balloons-category-sets" },
+  { title: "Balloons category — Balloons", value: "balloons-category-balloons" },
+  { title: "Balloons category — Gifts", value: "balloons-category-gifts" },
+  { title: "Balloons category — Personalised", value: "balloons-category-personalised" },
+  { title: "Balloons favourite — Blush", value: "balloons-favourite-blush" },
+  { title: "Balloons favourite — Birthday", value: "balloons-favourite-birthday" },
+  { title: "Balloons favourite — Colourful", value: "balloons-favourite-colourful" },
+  { title: "Balloons favourite — Neutral", value: "balloons-favourite-neutral" },
+];
+
 export const product = defineType({
   name: "product",
   title: "Product",
@@ -19,7 +38,15 @@ export const product = defineType({
         source: "title.en",
         maxLength: 96,
       },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) =>
+        Rule.required().custom((value) => {
+          if (!value) return true;
+
+          return typeof value.current === "string" &&
+            /^[a-z0-9][a-z0-9-]{0,95}$/.test(value.current)
+            ? true
+            : "Use 1-96 lowercase Latin letters, digits and hyphens. No spaces or tabs.";
+        }),
     }),
 
     defineField({
@@ -34,6 +61,18 @@ export const product = defineType({
         ],
       },
       validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: "collections",
+      title: "Collections",
+      description: "A product may appear in multiple editorial collections.",
+      type: "array",
+      of: [defineArrayMember({ type: "string", options: { list: collectionOptions } })],
+      validation: (Rule) => Rule.unique().custom((value) =>
+        value === undefined || (Array.isArray(value) && value.every((item) => collectionOptions.some((option) => option.value === item)))
+          ? true : "Choose only known collections.",
+      ),
     }),
 
     defineField({
@@ -83,9 +122,33 @@ export const product = defineType({
                 : "Add an image asset to this gallery item.",
             ),
         }),
+        defineArrayMember({
+          name: "video",
+          title: "Video",
+          type: "file",
+          options: { accept: "video/mp4,video/webm" },
+          fields: [
+            localized("description", "Accessible video description", false, true),
+            defineField({ name: "poster", title: "Poster", type: "image", options: { hotspot: true, accept: "image/jpeg,image/png,image/webp" } }),
+          ],
+          validation: (Rule) => Rule.required().custom(async (value, context) => {
+            const ref = value && typeof value === "object" ? value.asset?._ref : undefined;
+            const match = typeof ref === "string" && /^file-[a-f0-9]{40}-(mp4|webm)$/.exec(ref);
+            if (!match) return "Add an MP4 or WebM file asset.";
+            const asset = await context.getClient({ apiVersion: "2025-02-19" }).fetch(
+              '*[_id == $id][0]{_id, _type, mimeType, extension}', { id: ref },
+            );
+            return asset?._id === ref && asset._type === "sanity.fileAsset" &&
+              asset.extension === match[1] && asset.mimeType === `video/${match[1]}`
+              ? true : "The video asset must match its MP4 or WebM file type.";
+          }),
+        }),
       ],
 
-      validation: (Rule) => Rule.required().min(1).max(10),
+      validation: (Rule) => Rule.required().min(1).max(10).custom((value) =>
+        !value || (Array.isArray(value) && value[0] && typeof value[0] === "object" && "_type" in value[0] && value[0]._type === "image")
+          ? true : "The first gallery item must be an image for the product cover.",
+      ),
     }),
 
     defineField({
@@ -93,7 +156,7 @@ export const product = defineType({
       title: "Visible in catalog",
       description: "Enable to display this product in the public catalog after publication.",
       type: "boolean",
-      initialValue: false,
+      initialValue: true,
       validation: (Rule) => Rule.required(),
     }),
     localized("description", "Product description", true, true),

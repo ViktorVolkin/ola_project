@@ -1,5 +1,6 @@
 
 import clsx from "clsx";
+import {Suspense} from "react";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
@@ -75,7 +76,7 @@ export default async function LocaleLayout({
           {enquiry("unavailable")}
         </p>
 
-        {visualEditingEnabled && <HomeVisualEditing />}
+        {visualEditingEnabled && <Suspense fallback={null}><HomeVisualEditing /></Suspense>}
       </body>
     </html>
   );

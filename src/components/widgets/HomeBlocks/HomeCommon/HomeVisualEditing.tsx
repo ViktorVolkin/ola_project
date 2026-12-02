@@ -2,7 +2,7 @@
 "use client";
 
 import {useEffect, useRef} from "react";
-import {usePathname, useRouter} from "next/navigation";
+import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import {enableVisualEditing} from "@sanity/visual-editing";
 import type {VisualEditingOptions} from "@sanity/visual-editing";
 import {previewPath, previewNavigationPath, trustedStudio} from "@/content/sanity/preview-policy";
@@ -14,10 +14,12 @@ type Navigate = Parameters<
 export function HomeVisualEditing() {
   const router = useRouter();
   const pathname = usePathname();
+  const routeAllowed = previewPath(pathname);
+  const search = useSearchParams().toString();
   const navigate = useRef<Navigate | undefined>(undefined);
 
   useEffect(() => {
-    if (!previewPath(pathname)) return;
+    if (!routeAllowed) return;
 
     const guard = (event: MessageEvent) => {
       if (!trustedStudio(event.origin)) {
@@ -51,11 +53,15 @@ export function HomeVisualEditing() {
       subtree: true,
     });
 
+    // Installed next-sanity VisualEditing forbids a history override and uses
+    // router.back() for pop. Keep the small SDK adapter to enforce exact trusted
+    // destinations on every event; SDK still owns overlays and native refresh.
     const disable = enableVisualEditing({
       history: {
         subscribe(listener) {
           navigate.current = listener;
-          listener({type: "push", url: location.href});
+          if (previewNavigationPath(location.href, location.origin))
+            listener({type: "push", url: location.href});
 
           return () => {
             navigate.current = undefined;
@@ -91,14 +97,12 @@ export function HomeVisualEditing() {
       media.removeEventListener("change", update);
       observer.disconnect();
     };
-  }, [router, pathname]);
+  }, [router, routeAllowed]);
 
   useEffect(() => {
-    navigate.current?.({
-      type: "push",
-      url: location.href,
-    });
-  }, [pathname]);
+    if (previewNavigationPath(location.href, location.origin))
+      navigate.current?.({type: "push", url: location.href});
+  }, [pathname, search]);
 
   return null;
 }

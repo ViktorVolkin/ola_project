@@ -1,8 +1,11 @@
 "use client";
 import Image from "next/image";
+import { useRef } from "react";
 import { Popup } from "@/components/shared/Popup";
-import { selectCartCount } from "@/components/shared/CartState/cartStore";
+import { QuantityStepper } from "@/components/shared/QuantityStepper/QuantityStepper";
+import { MAX_CART_QUANTITY, selectCartCount } from "@/components/shared/CartState/cartStore";
 import { useCart, useCartHydration } from "@/components/shared/CartState/useCart";
+import { isSafeCartImage } from "./cartImage";
 import styles from "./Cart.module.css";
 import { motion } from "motion/react";
 
@@ -11,6 +14,8 @@ type Labels = {
   close: string;
   empty: string;
   quantity: string;
+  increase: string;
+  decrease: string;
   quote: string;
   order: string;
   unavailable: string;
@@ -28,6 +33,8 @@ export function CartIndicator({
   const hydrated = useCartHydration();
   const count = useCart(selectCartCount);
   const items = useCart((state) => state.items);
+  const setQuantity = useCart((state) => state.setQuantity);
+  const listRef = useRef<HTMLDivElement>(null);
   const visibleCount = hydrated ? count : 0;
   const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" });
   return (
@@ -49,7 +56,7 @@ export function CartIndicator({
         </motion.button>
       }
     >
-      <div className={styles.list}>
+      <div className={styles.list} ref={listRef} tabIndex={-1}>
         {!hydrated || items.length === 0 ? (
           <p>{labels.empty}</p>
         ) : (
@@ -57,8 +64,7 @@ export function CartIndicator({
             {items.map((item) => (
               <li className={styles.row} key={JSON.stringify([item.productId, item.variantId])}>
                 <div className={styles.image}>
-                  {/^\/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(item.image) &&
-                    !item.image.includes("..") && (
+                  {isSafeCartImage(item.image) && (
                       <Image src={item.image} alt="" width={64} height={64} sizes="64px" />
                     )}
                 </div>
@@ -67,7 +73,10 @@ export function CartIndicator({
                     {item.title}
                   </div>
                   <div className={styles.quantity}>
-                    {labels.quantity}: {item.quantity}
+                    <QuantityStepper value={item.quantity} min={0} max={MAX_CART_QUANTITY} labels={{quantity: `${labels.quantity}: ${item.title}`, decrease: labels.decrease.replace("{item}", item.title), increase: labels.increase.replace("{item}", item.title)}} onChange={(next) => {
+                      if (next === 0) listRef.current?.focus();
+                      setQuantity(item.productId, item.variantId, next);
+                    }} />
                   </div>
                   <div className={styles.price}>
                     {item.unitPriceCents === null

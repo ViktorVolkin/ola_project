@@ -20,6 +20,7 @@ vi.mock("react", () => ({
 
 vi.mock("next/navigation", () => ({
   usePathname: () => state.path,
+  useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({
     push: state.push,
     replace: state.replace,

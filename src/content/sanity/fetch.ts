@@ -1,4 +1,10 @@
 import "server-only";
+
+import {
+  CATALOG_ITEMS_QUERY,
+  CATALOG_COUNT_QUERY,
+  PRODUCT_QUERY,
+} from "./queries";
 import { draftMode } from "next/headers";
 import { client } from "./client";
 import { previewClient } from "./preview-client";
@@ -46,23 +52,28 @@ export async function fetchPublished<Q extends PublishedQuery>(
   return client.fetch<PublishedQueryResult<Q>>(query, params, {
     perspective: "published",
     stega: false,
-    next: { revalidate: 60 },
+    ...(query === CATALOG_ITEMS_QUERY ||
+    query === CATALOG_COUNT_QUERY ||
+    query === PRODUCT_QUERY
+      ? { cache: "no-store" as const }
+      : { next: { revalidate: 60 } }),
     signal: AbortSignal.timeout(3000),
   });
 }
 
-export async function fetchDraft<Q extends PageQuery>(
+export async function fetchDraft<Q extends PublishedQuery>(
   query: Q,
+  params: Record<string, string | number | boolean | null> = {},
 ): Promise<
-  | { value: PageQueryResult<Q>; error: null }
+  | { value: PublishedQueryResult<Q>; error: null }
   | { value: null; error: "configuration" | "unavailable" }
 > {
   const reader = previewClient();
   if (!reader) return { value: null, error: "configuration" };
   try {
-    const value = await reader.fetch<PageQueryResult<Q>>(
+    const value = await reader.fetch<PublishedQueryResult<Q>>(
       query,
-      {},
+      params,
       {
         perspective: "drafts",
         cache: "no-store",

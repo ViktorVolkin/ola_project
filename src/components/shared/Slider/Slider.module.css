@@ -2,8 +2,45 @@
   width: 100%;
   min-width: 0;
   touch-action: pan-y pinch-zoom;
-  --swiper-pagination-color: var(--color-wine);
-  --swiper-pagination-bullet-inactive-color: var(--color-wine);
+  --swiper-pagination-color: var(--color-secondary);
+  --swiper-pagination-bullet-inactive-color: var(--color-secondary);
   --swiper-pagination-bullet-inactive-opacity: 0.25;
-  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-size: 12px;
+}
+
+.navigation {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+  padding: 0 12px;
+}
+.navigation button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.navigation button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.navigation button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.navigation svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }

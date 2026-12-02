@@ -55,7 +55,7 @@ it("renders a deterministic zero cart button on the server", async () => {
   const { createElement } = await import("react");
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { CartIndicator } = await import("@/components/widgets/Cart/CartIndicator");
-  const html = renderToStaticMarkup(createElement(CartIndicator, { countLabel: "Cart items: {count}", locale: "en", labels: {title:"Cart", close:"Close", empty:"Empty", quantity:"Quantity", quote:"On request", order:"Order", unavailable:"Unavailable"} }));
+  const html = renderToStaticMarkup(createElement(CartIndicator, { countLabel: "Cart items: {count}", locale: "en", labels: {title:"Cart", close:"Close", empty:"Empty", quantity:"Quantity", increase:"Increase {item}", decrease:"Decrease {item}", quote:"On request", order:"Order", unavailable:"Unavailable"} }));
   expect(html).toContain('aria-label="Cart items: 0"');
   expect(html).toContain('/assets/icons/cart.svg');
   expect(html).toContain('<button');
@@ -65,8 +65,8 @@ it("renders a deterministic zero cart button on the server", async () => {
 it("keeps each localized preview notice aligned with local-cart scope", async () => {
   const notices = await Promise.all([import("@/i18n/messages/catalog/en.json"), import("@/i18n/messages/catalog/ru.json"), import("@/i18n/messages/catalog/sr.json")]);
   expect(notices.map(({ notice }) => notice)).toEqual([
-    "Demo only: items, images, prices and availability are examples, not live offers. Eligible items can be added to a local cart; filters, sorting, details and checkout are not implemented.",
-    "Демонстрация: товары, изображения, цены и наличие приведены для примера, это не реальные предложения. Доступные товары можно добавить в локальную корзину; фильтры, сортировка, подробности и оформление заказа не реализованы.",
-    "Samo demonstracija: artikli, slike, cene i dostupnost su primeri, ne stvarne ponude. Dostupni artikli mogu da se dodaju u lokalnu korpu; filteri, sortiranje, detalji i završetak kupovine nisu implementirani.",
+    "The cart is stored locally; checkout is not yet available. Price ranges can be specified in the URL in euros.",
+    "Корзина хранится локально; оформление заказа пока недоступно. Диапазон цен можно задать в URL в евро.",
+    "Korpa se čuva lokalno; završetak kupovine još nije dostupan. Raspon cena može se navesti u URL-u u evrima.",
   ]);
 });

@@ -44,14 +44,15 @@
   flex-wrap: wrap;
   align-items: center;
 }
-.categories button,
+.categories a,
 .selected {
   border: 1px solid #641323;
   border-radius: 24px;
   padding: 9px 16px;
   color: #641323;
+  text-decoration: none;
 }
-.selected {
+.categories .selected {
   background: #641323;
   color: #fff;
 }

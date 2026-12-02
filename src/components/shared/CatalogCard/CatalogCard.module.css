@@ -12,6 +12,8 @@
 .media img {
   object-fit: cover;
 }
+.imageButton { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.textButton, button.details { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .caption {
   padding: 10px 14px 14px;
   display: grid;

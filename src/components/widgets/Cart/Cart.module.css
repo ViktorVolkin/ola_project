@@ -100,6 +100,9 @@
 }
 .quantity {
   margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 .price {
   margin-top: 4px;

@@ -2,7 +2,7 @@ import {afterEach, beforeEach, expect, it, vi} from "vitest";
 import type {VisualEditingOptions} from "@sanity/visual-editing";
 const state = vi.hoisted(() => ({path: "/en", effects: [] as (() => unknown)[], options: null as VisualEditingOptions | null, push: vi.fn(), replace: vi.fn(), disable: vi.fn()}));
 vi.mock("react", () => ({useEffect: (fn: () => unknown) => state.effects.push(fn), useRef: () => ({current: undefined})}));
-vi.mock("next/navigation", () => ({usePathname: () => state.path, useRouter: () => ({push: state.push, replace: state.replace, back: vi.fn(), refresh: vi.fn()})}));
+vi.mock("next/navigation", () => ({usePathname: () => state.path, useSearchParams: () => new URLSearchParams(), useRouter: () => ({push: state.push, replace: state.replace, back: vi.fn(), refresh: vi.fn()})}));
 vi.mock("@sanity/visual-editing", () => ({enableVisualEditing: (options: VisualEditingOptions) => {state.options = options; return state.disable;}}));
 import {HomeVisualEditing} from "@/components/widgets/HomeBlocks/HomeCommon/HomeVisualEditing";
 beforeEach(() => {

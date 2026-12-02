@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Sanity schema definitions and the isolated StructureBuilder test double are runtime DSLs. */
 import { describe, expect, it } from "vitest";
 import { studioConfig } from "./studio-config.fixture";
+import {collectionCategories} from "@/content/catalogCollections";
 
 type Validator = (value: unknown) => unknown;
 function validations(field: { validation?: (rule: any) => unknown }): {
@@ -18,6 +19,7 @@ function validations(field: { validation?: (rule: any) => unknown }): {
       result.required = true;
       return this;
     },
+    unique() { result.limits.push(["unique", 1]); return this; },
     integer() {
       result.limits.push(["integer", 1]);
       return this;
@@ -104,6 +106,7 @@ describe("catalog product Studio schema", () => {
       "title",
       "slug",
       "category",
+      "collections",
       "priceCents",
       "images",
       "active",
@@ -116,6 +119,13 @@ describe("catalog product Studio schema", () => {
       "gifts",
     ]);
     expect(field(fields, "active").initialValue).toBe(false);
+    const collections = field(fields, "collections");
+    expect(collections.of[0].options.list.map((item: {value: string}) => item.value).sort()).toEqual(Object.keys(collectionCategories).sort());
+    expect(validations(collections).required).toBe(false);
+    expect(validations(collections).limits).toContainEqual(["unique", 1]);
+    expect(validations(collections).custom[0](undefined)).toBe(true);
+    expect(validations(collections).custom[0](["bouquet-soft-romance", "bouquet-sunset"])).toBe(true);
+    expect(validations(collections).custom[0](["unknown"])).toEqual(expect.any(String));
     for (const name of ["title", "description"]) {
       const localized = field(fields, name);
       const localesFound = localized.fields.map((item: any) => item.name);

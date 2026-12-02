@@ -5,10 +5,12 @@ import {expect, it} from "vitest";
 import {CartIndicator} from "@/components/widgets/Cart/CartIndicator";
 import {cartStore} from "@/components/shared/CartState/cartStore";
 
-const labels = {title:"Cart", close:"Close", empty:"Empty", quantity:"Quantity", quote:"On request", order:"Order with operator", unavailable:"Not available yet"};
+const labels = {title:"Cart", close:"Close", empty:"Empty", quantity:"Quantity", increase:"Increase {item}", decrease:"Decrease {item}", quote:"On request", order:"Order with operator", unavailable:"Not available yet"};
 it("opens the shared cart dialog, reflects live items and never submits", async () => {
   (globalThis as typeof globalThis & {IS_REACT_ACT_ENVIRONMENT:boolean}).IS_REACT_ACT_ENVIRONMENT = true;
   localStorage.clear();
+  cartStore.getState().clearCart();
+  await cartStore.persist.rehydrate();
   const host = document.createElement("div"); document.body.append(host);
   const root = createRoot(host);
   await act(async () => root.render(createElement(CartIndicator, {countLabel:"Cart items: {count}", locale:"en", labels})));
@@ -22,7 +24,13 @@ it("opens the shared cart dialog, reflects live items and never submits", async 
   expect(trigger.getAttribute("aria-label")).toBe("Cart items: 5");
   dialog = document.querySelector('[role="dialog"]')!;
   expect(dialog.textContent).toContain("A long product title");
-  expect(dialog.textContent).toContain("Quantity: 2");
+  expect(dialog.querySelector(
+    'input[aria-label="Quantity: A long product title"]'
+  )).not.toBeNull();
+  expect(dialog.querySelector('[aria-label="Decrease A long product title"]')).not.toBeNull();
+  expect(dialog.querySelector<HTMLInputElement>(
+    'input[aria-label="Quantity: A long product title"]'
+  )?.value).toBe("2");
   expect(dialog.textContent).toContain("€0.00");
   expect(dialog.textContent).toContain("On request");
   expect(dialog.querySelectorAll("img")).toHaveLength(1);
@@ -40,6 +48,20 @@ it("opens the shared cart dialog, reflects live items and never submits", async 
 
 
 it("provides localized labels and EUR formatting for each supported locale", async () => {
+  Object.assign(globalThis, {IS_REACT_ACT_ENVIRONMENT: true});
+  localStorage.clear();
+  cartStore.getState().clearCart();
+  await cartStore.persist.rehydrate();
+
+  cartStore.getState().addItem({
+    productId: "localized-test",
+    variantId: null,
+    title: "Test product",
+    image: "/assets/example.jpg",
+    quantity: 1,
+    unitPriceCents: 0,
+  });
+
   const messages = await Promise.all([import("@/i18n/messages/en.json"), import("@/i18n/messages/ru.json"), import("@/i18n/messages/sr.json")]);
   for (const [index, locale] of ["en", "ru", "sr"].entries()) {
     const cart = messages[index].Cart;

@@ -17,6 +17,7 @@ export function strictParserContract(page: Page, parse: (value: unknown, locale:
         expect(preview({...doc, _id: `drafts.${page}Page`}, locale).content).toEqual(decoded?.content);
       });
       for (const cms of Object.values(mapping[page])) {
+        if (page === "bouquets" && ["all", "soft", "bright", "natural", "statement", "pending"].includes(cms)) continue;
         it(`${locale}: missing, blank or unsafe ${cms} cannot use local, another locale or published copy`, () => {
           for (const bad of [undefined, "", " ", "<script>", "x".repeat(10001), 42]) {
             const doc = completeDocument(page);
@@ -38,7 +39,7 @@ export function strictParserContract(page: Page, parse: (value: unknown, locale:
         for (const field of fields ?? []) {
           const path = prefix ? `${prefix}.${field.name}` : field.name;
           const unusedImage =
-            (page === "bouquets" && path === "seasonal") ||
+            (page === "bouquets" && (path === "seasonal" || /^selector[1-5]$/.test(path))) ||
             (page === "home" && path === "services.weddingsMobile");
 
           if (field.type === "image" && !unusedImage) {

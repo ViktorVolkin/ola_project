@@ -5,6 +5,7 @@ import sr from "@/i18n/messages/sr.json";
 import type {ReactNode} from "react";
 import type {Locale} from "next-intl";
 import Link from "next/link";
+import {CmsPreviewExitGuard} from "./CmsPreviewExitGuard";
 import styles from "./CmsPreviewStatus.module.css";
 
 const labels = {en: en.CmsPreview, ru: ru.CmsPreview, sr: sr.CmsPreview};
@@ -18,7 +19,7 @@ type PreviewData = {
 
 type CmsPreviewStatusProps = {
   locale: Locale;
-  route: "" | "/about" | "/balloons" | "/bouquets" | "/contact" | "/weddings-events";
+  route: "" | "/about" | "/balloons" | "/bouquets" | "/contact" | "/weddings-events" | "/catalog" | `/catalog/${string}`;
   preview: PreviewData;
   testId: string;
   children?: ReactNode;
@@ -42,11 +43,13 @@ export function CmsPreviewStatus({
       {...{[testId]: "true"}}
     >
       <strong>{t.title}</strong>{" "}
-      <a
-        href={`/api/draft-mode/disable?returnTo=${encodeURIComponent(currentPath)}`}
-      >
-        {t.exit}
-      </a>{" "}
+      <CmsPreviewExitGuard>
+        <a
+          href={`/api/draft-mode/disable?returnTo=${encodeURIComponent(currentPath)}`}
+        >
+          {t.exit}
+        </a>{" "}
+      </CmsPreviewExitGuard>
 
       {(["en", "ru", "sr"] as const).map(lang => (
         <Link

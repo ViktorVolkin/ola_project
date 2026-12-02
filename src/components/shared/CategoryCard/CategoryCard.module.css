@@ -7,6 +7,7 @@
   overflow: hidden;
 }
 
+.photo a { position: absolute; inset: 0; }
 .photo {
   position: relative;
   flex: 0 0 136px;
@@ -33,7 +34,8 @@
   gap: 4px;
 }
 
-.text > h3 {
+.text > h3,
+.text > a > h3 {
   margin: 0;
   font-family: var(--font-cormorant), serif;
   font-size: 22px;

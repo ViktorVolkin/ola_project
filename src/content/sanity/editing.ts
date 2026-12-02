@@ -23,5 +23,6 @@ export function createPageEditing({documentId, documentType, locale, enabled, co
   return {
     text: (path: string) => enabled ? attribute(`${contentPath ? contentPath(path) : path}.${locale}`) : undefined,
     image: (path: string) => attribute(path),
+    field: (path: string) => attribute(path),
   };
 }

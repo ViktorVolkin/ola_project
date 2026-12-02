@@ -58,5 +58,5 @@
     "configuration": "Preview configuration missing. No draft content loaded.",
     "unavailable": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible."
   },
-  "Cart": { "countLabel": "Proizvoda u korpi: {count}", "title": "Korpa", "close": "Zatvori", "empty": "Vaša korpa je prazna", "quantity": "Količina", "quote": "Cena na upit", "order": "Naručite kod operatera", "unavailable": "Naručivanje još nije dostupno" }
+  "Cart": { "countLabel": "Proizvoda u korpi: {count}", "title": "Korpa", "close": "Zatvori", "empty": "Vaša korpa je prazna", "quantity": "Količina", "increase": "Povećaj količinu: {item}", "decrease": "Smanji količinu: {item}", "quote": "Cena na upit", "order": "Naručite kod operatera", "unavailable": "Naručivanje još nije dostupno" }
 }

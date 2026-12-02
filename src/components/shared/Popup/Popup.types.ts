@@ -10,6 +10,8 @@ export type PopupProps = {
   trigger?: ReactElement;
   className?: string;
   overlayClassName?: string;
+  fullscreen?: boolean;
+  size?: "default" | "wide";
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;

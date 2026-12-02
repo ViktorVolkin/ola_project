@@ -7,7 +7,9 @@ import {Icon} from "../Icon";
 import type {PopupProps} from "./Popup.types";
 import styles from "./Popup.module.css";
 
-export function Popup({title, children, closeLabel, description, trigger, className, overlayClassName, open, defaultOpen, onOpenChange}: PopupProps) {
+export function Popup({title, children, closeLabel, description, trigger, className, overlayClassName, fullscreen = false, size = "default", open, defaultOpen, onOpenChange}: PopupProps) {
+  const wide = !fullscreen && size === "wide";
+  const compactHeading = fullscreen || wide;
   const hasDescription = description !== undefined && description !== null;
   const returnFocus = useRef<HTMLElement | null>(null);
   return (
@@ -16,7 +18,7 @@ export function Popup({title, children, closeLabel, description, trigger, classN
       <Dialog.Portal>
         <Dialog.Overlay className={clsx(styles.overlay, overlayClassName)} />
         <Dialog.Content
-          className={clsx(styles.content, className)}
+          className={clsx(styles.content, fullscreen && styles.fullscreen, wide && styles.wide, className)}
           {...(!hasDescription && {"aria-describedby": undefined})}
           data-lenis-prevent
           onOpenAutoFocus={() => {
@@ -32,8 +34,8 @@ export function Popup({title, children, closeLabel, description, trigger, classN
             }
           }}
         >
-          <div className={styles.heading}>
-            <Dialog.Title className={styles.title}>{title}</Dialog.Title>
+          <div className={clsx(styles.heading, compactHeading && styles.fullscreenHeading)}>
+            <Dialog.Title className={clsx(styles.title, compactHeading && styles.hiddenTitle)}>{title}</Dialog.Title>
             <Dialog.Close className={styles.close} type="button" aria-label={closeLabel}>
               <Icon name="close" width="24" height="24" />
             </Dialog.Close>

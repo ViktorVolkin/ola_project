@@ -63,7 +63,10 @@ export const bouquetImageKeys = [
 ] as const;
 export type BouquetTextKey = (typeof bouquetTextKeys)[number];
 export type BouquetImageKey = (typeof bouquetImageKeys)[number];
-export type BouquetCopy = Record<BouquetTextKey, string>;
+type UnusedTextKey = "all" | "soft" | "bright" | "natural" | "statement" | "pending";
+export type BouquetCopy = Record<Exclude<BouquetTextKey, UnusedTextKey>, string> & Partial<Record<UnusedTextKey, string>>;
+const unusedTextKeys: readonly string[] = ["all", "soft", "bright", "natural", "statement", "pending"];
+const unusedImageKeys: readonly string[] = ["selector1", "selector2", "selector3", "selector4", "selector5"];
 export type CmsBouquets = {
   content: BouquetCopy;
   images: Partial<Record<BouquetImageKey, CmsImage>>;
@@ -86,7 +89,7 @@ function parse(
       : value._id !== "bouquetsPage")
   )
     return null;
-  const content = Object.fromEntries(bouquetTextKeys.map(key => [key, ""])) as BouquetCopy;
+  const content = {} as BouquetCopy;
   const images: CmsBouquets["images"] = {};
   const fallbackPaths: string[] = [];
   for (const key of bouquetTextKeys) {
@@ -94,12 +97,12 @@ function parse(
     const text = object(field) ? field[locale] : undefined;
     if (typeof text === "string" && text.trim() && text.length <= 10000 && !/[<>]/.test(text))
       content[key] = text;
-    else fallbackPaths.push(`${key}.${locale}`);
+    else if (!unusedTextKeys.includes(key)) fallbackPaths.push(`${key}.${locale}`);
   }
   for (const key of bouquetImageKeys) {
     const image = imagePresentation(value[key]);
     if (image) images[key] = image;
-    else if (key !== "seasonal") fallbackPaths.push(key);
+    else if (key !== "seasonal" && !unusedImageKeys.includes(key)) fallbackPaths.push(key);
   }
   return fallbackPaths.length ? null : { content, images, fallbackPaths };
 }

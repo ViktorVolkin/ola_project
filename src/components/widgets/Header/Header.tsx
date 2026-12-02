@@ -36,7 +36,7 @@ export async function Header() {
             <LanguageSwitcher locale={locale} label={t("language")} />
           </div>
           <CartIndicator countLabel={cart.raw("countLabel")} locale={locale} labels={{
-            title: cart("title"), close: cart("close"), empty: cart("empty"), quantity: cart("quantity"),
+            title: cart("title"), close: cart("close"), empty: cart("empty"), quantity: cart("quantity"), increase: cart.raw("increase"), decrease: cart.raw("decrease"),
             quote: cart("quote"), order: cart("order"), unavailable: cart("unavailable"),
           }} />
           <div className={styles.headerEnquiry}>
