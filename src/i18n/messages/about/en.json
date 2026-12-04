@@ -1,0 +1,81 @@
+{
+  "ourStory": "Our story",
+  "exploreBouquets": "Explore bouquets",
+  "messageUs": "Discuss your order",
+  "principlesLabel": "Our principles",
+  "content": {
+    "hero": {
+      "eyebrow": "ABOUT OLA",
+      "title": "Meet OLA Floral Studio",
+      "body": "A floral studio in Budva creating bespoke bouquets, balloons and decorations for special occasions.\n\nWe love the natural beauty of flowers, harmonious combinations and the details that make every order unique.",
+      "handwritten": "More than just\nflowers",
+      "alt": "A floral scene with a bouquet and soft natural light."
+    },
+    "story": {
+      "eyebrow": "OUR STORY",
+      "title": "There’s a person behind every bouquet",
+      "paragraphs": [
+        "My name is Olga, and I create floral arrangements at OLA Floral Studio in Montenegro.\n\nFor me, it’s not just about arranging beautiful flowers. It’s about understanding who they’re for, the feeling you want to convey and the details that will make the gift truly special.",
+        "At OLA, you can order a bespoke bouquet, a floral arrangement, balloons or floral decorations for an event.\n\nWe discuss every order individually, taking your wishes, the occasion and your budget into account."
+      ],
+      "signature": "Montenegro\nin every\nbouquet",
+      "imageAlt": "A natural floral arrangement in a light-filled setting."
+    },
+    "principles": [
+      {
+        "label": "Seasonal flowers"
+      },
+      {
+        "label": "Attention to detail"
+      },
+      {
+        "label": "Bespoke design"
+      },
+      {
+        "label": "Personal approach"
+      }
+    ],
+    "style": {
+      "eyebrow": "OUR STYLE",
+      "title": "Natural. Modern.\nWith heart.",
+      "body": "Our bouquets bring together soft shades, natural textures and modern wrapping. We love arrangements in which every flower looks natural and all the details complement one another.",
+      "imageAlts": [
+        "Expressive seasonal flowers in the OLA style.",
+        "Thoughtful floral wrapping and packaging details.",
+        "Light, airy flowers arranged with a natural feel."
+      ]
+    },
+    "why": {
+      "eyebrow": "WHY CHOOSE OLA",
+      "title": "Why choose OLA",
+      "body": "Colour, form and texture come together in arrangements designed to feel considered and personal.",
+      "imageOverlay": "Flowers for\nbeautiful\nplaces",
+      "imageAlt": "A floral arrangement for a special place.",
+      "reasons": [
+        {
+          "title": "Personal approach",
+          "description": "We tailor each arrangement to the occasion, your preferences and your budget."
+        },
+        {
+          "title": "Thoughtful styling",
+          "description": "We bring flowers, colours and wrapping together in one harmonious arrangement."
+        },
+        {
+          "title": "Delivery along the coast",
+          "description": "We work in Budva and arrange delivery to the agreed destination."
+        },
+        {
+          "title": "Flowers and gifts",
+          "description": "Add balloons, a greeting card or a sweet treat to your bouquet."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "LET’S CREATE TOGETHER",
+      "title": "Let’s create something special together",
+      "body": "Tell us who the flowers are for, what you’re celebrating and which colours you love. We’ll suggest arrangements based on your wishes and budget.",
+      "imageOverlay": "Special moments\nstart here",
+      "imageAlt": "A collection of flowers for a special moment."
+    }
+  }
+}

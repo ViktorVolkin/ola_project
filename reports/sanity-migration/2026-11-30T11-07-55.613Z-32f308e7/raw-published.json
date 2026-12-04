@@ -1,0 +1,4803 @@
+{
+  "published": [
+    {
+      "_createdAt": "2026-11-23T13:59:01Z",
+      "_id": "aboutPage",
+      "_rev": "6MSFNqwZTzE18m14nfWicS",
+      "_type": "aboutPage",
+      "_updatedAt": "2026-11-30T09:39:36Z",
+      "cta": {
+        "body": {
+          "ru": "Расскажите, для кого вы выбираете цветы, какой повод и какие оттенки вам нравятся. Мы предложим варианты оформления с учётом ваших пожеланий и бюджета."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-b58fd58e7fa684d1ed79e5b73e2ed1f67b4de979-2500x1667-jpg",
+            "_type": "reference"
+          }
+        },
+        "title": {
+          "ru": "Создадим что-то особенное вместе"
+        }
+      },
+      "hero": {
+        "body": {
+          "en": "A floral studio in Budva creating signature bouquets, balloon arrangements, and décor for special occasions.\n\nWe love the natural beauty of flowers, harmonious combinations, and thoughtful details that make every order unique.",
+          "ru": "Цветочная студия в Будве, где создают авторские букеты, воздушные шары и оформление для особенных событий.\n\nМы любим естественную красоту цветов, гармоничные сочетания и детали, которые делают каждый заказ индивидуальным.",
+          "sr": "Cvetni studio u Budvi u kojem nastaju autorski buketi, aranžmani od balona i dekoracije za posebne prilike.\n\nVolimo prirodnu lepotu cveća, skladne kombinacije i pažljivo odabrane detalje koji svaku porudžbinu čine jedinstvenom."
+        },
+        "eyebrow": {
+          "ru": "Про OLA"
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-4cf8153eddf458059e4091e266261ac50a019a29-1881x1254-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.2691766332976599,
+            "left": 0,
+            "right": 0.1429622907665078,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.6123858123437484,
+            "width": 0.8570377092334922,
+            "x": 0.4285188546167461,
+            "y": 0.4246304605304658
+          }
+        },
+        "title": {
+          "en": "Meet OLA Floral Studio",
+          "ru": "Знакомьтесь, OLA Floral Studio",
+          "sr": "Meet OLA Floral Studio"
+        }
+      },
+      "labels": {
+        "messageUs": {
+          "ru": "Обсудить заказ"
+        }
+      },
+      "story": {
+        "paragraph1": {
+          "en": "My name is Olga, and I create floral arrangements at OLA Floral Studio in Montenegro.\n\nFor me, it’s not just about arranging beautiful flowers. It’s about understanding who they’re for, the emotions you want to express, and the little details that make a gift truly special.",
+          "ru": "Меня зовут Ольга, и я создаю цветочные композиции в OLA Floral Studio в Черногории.\n\nДля меня важно не просто собрать красивые цветы, а понять, кому они предназначены, какое настроение хочется передать и какие детали сделают подарок особенным.",
+          "sr": "Zovem se Olga i kreiram cvetne aranžmane u OLA Floral Studio u Crnoj Gori.\n\nZa mene nije važno samo napraviti lep buket, već i razumeti kome je namenjen, koje emocije želite da prenesete i koji detalji će poklon učiniti zaista posebnim."
+        },
+        "paragraph2": {
+          "en": "At OLA, you can order a signature bouquet, a floral arrangement, balloons, or floral décor for your event.\n\nWe discuss every order individually, taking into account your preferences, the occasion, and your budget.",
+          "ru": "В OLA можно заказать авторский букет, композицию, воздушные шары или цветочное оформление мероприятия.\n\nКаждый заказ мы обсуждаем индивидуально, учитывая ваши пожелания, повод и бюджет.",
+          "sr": "U OLA studiju možete naručiti autorski buket, cvetni aranžman, balone ili cvetnu dekoraciju za vaš događaj.\n\nSvaku porudžbinu dogovaramo individualno, uzimajući u obzir vaše želje, povod i budžet."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-e29df9da69514d53175eef79836ea18de9157126-1086x1448-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.08724446348276538,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.7197424835113247,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.3598712417556624
+          }
+        },
+        "title": {
+          "en": "Behind Every Bouquet Is a Person",
+          "ru": "За каждым букетом стоит человек",
+          "sr": "Iza svakog buketa stoji čovek"
+        }
+      },
+      "style": {
+        "body": {
+          "en": "Our bouquets combine delicate shades, natural textures, and modern wrapping. We love arrangements where every flower looks natural and every detail complements the others.",
+          "ru": "В наших букетах сочетаются нежные оттенки, живые фактуры и современная упаковка. Мы любим композиции, в которых каждый цветок выглядит естественно, а все детали дополняют друг друга.",
+          "sr": "Naši buketi kombinuju nežne nijanse, prirodne teksture i moderno pakovanje. Volimo aranžmane u kojima svaki cvet izgleda prirodno, a svi detalji se skladno dopunjuju."
+        },
+        "photo1": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-4e318e4473f30a2cbe6c7925cb09422515aa40d6-1122x1402-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.11215842322137588,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.8878415767786241,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.44392078838931204
+          }
+        },
+        "photo2": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-cdf99d0d23acb5e1c8d95ab6442d30e1e85f145c-1800x1800-jpg",
+            "_type": "reference"
+          }
+        },
+        "photo3": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-04c447b08b9e2a81c7917febb81054e62db59b1a-655x873-webp",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.2386345386789473,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.7613654613210528,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.3806827306605264
+          }
+        }
+      },
+      "why": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-cd42453782c795ae9b38ac329fbc80bc104a3ed6-1080x1440-jpg",
+            "_type": "reference"
+          }
+        },
+        "reason1": {
+          "description": {
+            "en": "We create arrangements tailored to the occasion, your preferences, and your budget.",
+            "ru": "Подбираем композицию с учётом повода, предпочтений и бюджета.",
+            "sr": "Kreiramo aranžmane u skladu sa prilikom, vašim željama i budžetom."
+          },
+          "title": {
+            "en": "Personalised Approach",
+            "ru": "Индивидуальный подход",
+            "sr": "Individualni pristup"
+          }
+        },
+        "reason2": {
+          "description": {
+            "en": "We bring together flowers, colours, and wrapping to create a harmonious arrangement.",
+            "ru": "Сочетаем цветы, оттенки и упаковку в единую композицию.",
+            "sr": "Usklađujemo cveće, nijanse i pakovanje u skladnu celinu."
+          },
+          "title": {
+            "en": "Thoughtful Design",
+            "ru": "Продуманный стиль",
+            "sr": "Pažljivo osmišljen stil"
+          }
+        },
+        "reason3": {
+          "description": {
+            "en": "We are based in Budva and arrange delivery to your agreed destination.",
+            "ru": "Работаем в Будве и организуем доставку в согласованный город.",
+            "sr": "Radimo u Budvi i organizujemo dostavu u grad po dogovoru."
+          },
+          "title": {
+            "en": "Delivery Along the Coast",
+            "ru": "Доставка по побережью",
+            "sr": "Dostava duž primorja"
+          }
+        },
+        "reason4": {
+          "description": {
+            "en": "You can complement your bouquet with balloons, a greeting card, or a sweet gift.",
+            "ru": "Можно дополнить букет шарами, открыткой или сладким подарком.",
+            "sr": "Buket možete upotpuniti balonima, čestitkom ili slatkim poklonom."
+          },
+          "title": {
+            "en": "Flowers & Gifts",
+            "ru": "Цветы и подарки",
+            "sr": "Cveće i pokloni"
+          }
+        },
+        "title": {
+          "en": "Why Choose OLA",
+          "ru": "Почему выбирают OLA",
+          "sr": "Zašto izabrati OLA"
+        }
+      }
+    },
+    {
+      "_createdAt": "2026-11-23T14:36:45Z",
+      "_id": "balloonsPage",
+      "_rev": "fzDY2d1dh1V9bU0xI68wzd",
+      "_type": "balloonsPage",
+      "_updatedAt": "2026-11-26T13:45:04Z",
+      "categories": {
+        "balloons": {
+          "description": {
+            "en": "Open the box and watch the balloons float up! A delightful surprise for your loved ones.",
+            "ru": "Открываете коробку — и воздушные шары взлетают вверх. Эффектный сюрприз для близких.",
+            "sr": "Otvorite kutiju i gledajte kako baloni poleću uvis! Predivno iznenađenje za vaše najmilije."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-febf6dfb32d234caeb8cb7cda8e615691b089d76-1254x1254-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.11919110542782387,
+              "left": 0.2646194088256988,
+              "right": 0.29142817375572777,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.8808088945721761,
+              "width": 0.44395241741857344,
+              "x": 0.4865956175349855,
+              "y": 0.4404044472860881
+            }
+          },
+          "title": {
+            "en": "Surprise Boxes with Balloons",
+            "ru": "Коробки-сюрпризы с шарами",
+            "sr": "Kutije iznenađenja sa balonima"
+          }
+        },
+        "gifts": {
+          "description": {
+            "en": "Surprise balloons and décor for an unforgettable gender reveal.",
+            "ru": "Шары-сюрпризы и оформление для незабываемого раскрытия пола малыша.",
+            "sr": "Baloni iznenađenja i dekoracija za nezaboravno otkrivanje pola bebe."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-645ea9ea0f8e8a69367e486194f53d00d0b6b5ab-1199x1312-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.23627565456256727,
+              "left": 0.21923249892021707,
+              "right": 0.15466134312475904,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7637243454374327,
+              "width": 0.626106157955024,
+              "x": 0.532285577897729,
+              "y": 0.38186217271871636
+            }
+          },
+          "title": {
+            "en": "Gender Reveal Party",
+            "ru": "Гендер-пати",
+            "sr": "Proslava otkrivanja pola bebe"
+          }
+        },
+        "personalised": {
+          "description": {
+            "en": "Décor for birthdays, parties, and other celebrations.",
+            "ru": "Оформление дней рождения, вечеринок и других праздников",
+            "sr": "Dekoracija rođendana, žurki i drugih proslava."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-803cf304133d81e74fc4832a6318fb1a0d787a74-655x873-webp",
+              "_type": "reference"
+            }
+          },
+          "title": {
+            "en": "Photo Zones & Event Décor",
+            "ru": "Фотозоны и декор",
+            "sr": "Foto-kutci i dekoracija"
+          }
+        },
+        "sets": {
+          "description": {
+            "en": "Balloons with names and personalised messages, balloon bouquets and arrangements",
+            "ru": "Шары с именами и поздравлениями, фонтаны и композиции",
+            "sr": "Baloni sa imenima i personalizovanim porukama, buketi i aranžmani od balona."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-eda80b7551dc575950487831160695fe8d4afca6-1122x1402-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.18459002945478403,
+              "left": 0,
+              "right": 0.20625332057994458,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.815409970545216,
+              "width": 0.7937466794200554,
+              "x": 0.3968733397100277,
+              "y": 0.407704985272608
+            }
+          },
+          "title": {
+            "en": "Helium & Personalised Balloons",
+            "ru": "Гелиевые и именные шары",
+            "sr": "Baloni sa helijumom i personalizovani baloni"
+          }
+        }
+      },
+      "cta": {
+        "body": {
+          "en": "Not sure what to gift? Tell us about the occasion, your preferences, and your budget. We’ll help you choose balloons, flowers, and thoughtful extras to create a lovely surprise.",
+          "ru": "Не знаете, что подарить?   Расскажите нам о поводе, пожеланиях и бюджете. Мы поможем подобрать воздушные шары, цветы и приятные дополнения, чтобы получился красивый сюрприз.",
+          "sr": "Ne znate šta da poklonite? Recite nam za koju je priliku poklon, kakve su vaše želje i koliki je vaš budžet. Pomoći ćemo vam da izaberete balone, cveće i lepe dodatke kako biste priredili divno iznenađenje."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-94de9e04d5ca7637196f1e149a77a4b035412777-1448x1086-png",
+            "_type": "reference"
+          }
+        },
+        "title": {
+          "en": "Not Sure What to Gift? We’ll Help You Choose",
+          "ru": "Не знаете, что подарить? Мы поможем выбрать",
+          "sr": "Ne znate šta da poklonite? Pomoći ćemo vam da izaberete."
+        }
+      },
+      "favourites": {
+        "birthday": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-aa5585ee0abd0c141cdcd552edc458d92d9bd8f1-1024x1536-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.20427992552558796,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7957200744744121,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.39786003723720603
+            }
+          },
+          "title": {
+            "en": "Birthday Balloon Arrangement with a Number",
+            "ru": "День рождения с цифрой",
+            "sr": "Rođendanski aranžman sa balonom u obliku broja"
+          }
+        },
+        "blush": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-1c218083141e08a37d3c84408595b710771d7e12-1086x1448-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.11151261606928237,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.6972720024327016,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.4292688457075512
+            }
+          },
+          "title": {
+            "en": "Balloon Bouquet with a Personalised Balloon",
+            "ru": "Фонтан с персональным шаром",
+            "sr": "Buket balona sa personalizovanim balonom"
+          }
+        },
+        "colourful": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-43df4b4a8b1eb91aeae3493b0289acd92ca7e318-1086x1448-png",
+              "_type": "reference"
+            }
+          },
+          "title": {
+            "en": "Personalised BOBO Balloon",
+            "ru": "Персональный BOBO",
+            "sr": "Personalizovani BOBO balon"
+          }
+        },
+        "neutral": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-747c8f42551a68092805af7228a901f31338bf1b-1086x1448-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.14028846745162973,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.8597115325483703,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.42985576627418515
+            }
+          },
+          "title": {
+            "en": "Romantic Hearts",
+            "ru": "Романтические сердца",
+            "sr": "Romantična srca"
+          }
+        },
+        "title": {
+          "en": "Popular Balloon Arrangements",
+          "ru": "Популярные композиции из шаров",
+          "sr": "Popularni aranžmani od balona"
+        }
+      },
+      "hero": {
+        "body": {
+          "en": "Helium balloons, BOBO balloons, and balloon arrangements for birthdays, surprises, and special occasions.",
+          "ru": "Гелиевые шары, BOBO и композиции для дней рождения, сюрпризов и особенных событий.\n",
+          "sr": "Baloni sa helijumom, BOBO baloni i aranžmani od balona za rođendane, iznenađenja i posebne prilike."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-916cf1b792e8358f4b480e19dd24ceb01765434d-1536x1024-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.1956658424492656,
+            "left": 0,
+            "right": 0.20533007453451557,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.6098990392293173,
+            "width": 0.7946699254654844,
+            "x": 0.3973349627327422,
+            "y": 0.30494951961465866
+          }
+        },
+        "titleDesktop": {
+          "en": "Balloons & Gifts with Delivery Across Montenegro",
+          "ru": "Воздушные шары и подарки с доставкой по Черногории",
+          "sr": "Baloni i pokloni sa dostavom širom Crne Gore"
+        }
+      },
+      "labels": {
+        "createGift": {
+          "en": "Choose a Gift",
+          "ru": "Подобрать подарок",
+          "sr": "Izaberite poklon"
+        },
+        "exploreSets": {
+          "en": "Choose an Arrangement",
+          "ru": "Выбрать композицию",
+          "sr": "Izaberite aranžman"
+        }
+      },
+      "personalisation": {
+        "body": {
+          "en": "Add chocolates, a teddy bear, or a greeting card with your personal message to your balloons. A personalised inscription will make the gift even more special.",
+          "ru": "Добавьте к воздушным шарам шоколад, плюшевого мишку или открытку с вашим пожеланием. А персональная надпись сделает подарок ещё более особенным.",
+          "sr": "Dodajte uz balone čokoladu, plišanog medvedića ili čestitku sa vašom porukom. Personalizovani natpis učiniće poklon još posebnijim."
+        },
+        "card": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-163687a1b9c600acd681295017436b03f5f862bc-1254x1254-png",
+              "_type": "reference"
+            }
+          }
+        },
+        "chocolates": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-8afdea66d0bfeee44970aefeb8964bac0d633215-1536x1024-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0,
+              "left": 0.4227270751055134,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 1,
+              "width": 0.5772729248944866,
+              "x": 0.7113635375527567,
+              "y": 0.5
+            }
+          }
+        },
+        "personalisation": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-65e79da36e31f08f53ed8c9e3b1b82817b61083a-655x873-webp",
+              "_type": "reference"
+            }
+          },
+          "title": {
+            "en": "Personalised Balloon Inscriptions",
+            "ru": "Надписи на шарах",
+            "sr": "Personalizovani natpisi na balonima"
+          }
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-e94a748e54f2586c2eb4889d3c7b22b2bb0e568e-1024x1536-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.01722788449018292,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.5842409669040403,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.36948255590980855
+          }
+        },
+        "teddy": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-58e05e8a499e56e39bfa53fce8af403e2850a575-1535x1024-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.3180766042915413,
+              "left": 0.20306147366821,
+              "right": 0.10745584440077036,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.4279363030819886,
+              "width": 0.29182693665619575,
+              "x": 0.5013866539731767,
+              "y": 0.2139681515409943
+            }
+          }
+        },
+        "title": {
+          "en": "Make Your Surprise Even More Special",
+          "ru": "Сделайте сюрприз ещё приятнее",
+          "sr": "Učinite iznenađenje još posebnijim"
+        }
+      }
+    },
+    {
+      "_createdAt": "2026-11-27T17:28:39Z",
+      "_id": "bouquetsPage",
+      "_rev": "Ht0yi9JJNKpK47NAqeBvac",
+      "_type": "bouquetsPage",
+      "_updatedAt": "2026-11-29T15:56:18Z",
+      "body": {
+        "ru": "Авторские букеты и цветочные композиции в Будве. Выберите понравившийся стиль или расскажите о своих пожеланиях — мы подберём цветы и оформление с учётом повода и бюджета."
+      },
+      "card1": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-4e318e4473f30a2cbe6c7925cb09422515aa40d6-1122x1402-png",
+          "_type": "reference"
+        }
+      },
+      "card2": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-d3b5481290937f0e3cbf6124ccfb396f92e6c25d-1086x1448-png",
+          "_type": "reference"
+        }
+      },
+      "card3": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-c5dc4529ce4871bd858d8b2ece8868a42cc696f0-1086x1448-png",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0.16310857262493544
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.8368914273750645,
+          "width": 1,
+          "x": 0.5,
+          "y": 0.5815542863124676
+        }
+      },
+      "card4": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-6dd16ffc49517187f9062ff5284a844c68da511b-1440x1920-jpg",
+          "_type": "reference"
+        }
+      },
+      "card5": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-8277c387d5e74284cacdb356c853a2dd6390bef3-1086x1448-png",
+          "_type": "reference"
+        }
+      },
+      "card6": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-0c8a8e2203edaaaab175665f49d42119c6c9268d-1254x1254-png",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.1830401927885982,
+          "left": 0,
+          "right": 0.10677279546934984,
+          "top": 0.14356114491271654
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.6733986622986853,
+          "width": 0.8932272045306502,
+          "x": 0.4466136022653251,
+          "y": 0.4802604760620592
+        }
+      },
+      "card7": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-dbd6b5e4a02dcb8ff8a3a88a92212f9da8876503-1122x1402-png",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.14584985696103028,
+          "left": 0,
+          "right": 0,
+          "top": 0.14549934173348034
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.7086508013054894,
+          "width": 1,
+          "x": 0.5,
+          "y": 0.49982474238622504
+        }
+      },
+      "card8": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-e3cb92cc1fa55ec0b8993d21e6a875d652264d12-4000x6000-jpg",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0.17828122081354128
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.8217187791864587,
+          "width": 1,
+          "x": 0.5,
+          "y": 0.5891406104067707
+        }
+      },
+      "cardBeauty": {
+        "ru": "Свадебные букеты "
+      },
+      "custom": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-b9aceaca7cbb0032cb915a1a15df6ec6ac618419-2560x1707-jpg",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.07752410589981565,
+          "left": 0.09735309193534021,
+          "right": 0,
+          "top": 0.22610841304312898
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.46352985754695814,
+          "width": 0.9026469080646597,
+          "x": 0.5486765459676701,
+          "y": 0.5742921535716566
+        }
+      },
+      "customBody": {
+        "ru": "Расскажите, кому предназначен букет, какой повод и на какой бюджет вы рассчитываете. Мы поможем подобрать подходящие цветы и оформление."
+      },
+      "hero": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-a2a19c075de24e39bc1fc17523db4fc50f642d91-6720x4480-jpg",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 1,
+          "width": 1,
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "pending": {
+        "ru": "Выберите понравившийся стиль букета. Мы обсудим ваши пожелания и создадим композицию с учётом доступных цветов и бюджета."
+      },
+      "seasonalAutumn": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-e22d0aab7e5d82fd36a7cee993fd367e906ed55e-1000x1000-jpg",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.22408946507411248,
+          "left": 0.12606400657885372,
+          "right": 0.15387952775833394,
+          "top": 0.06819119471223553
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.7077193402136519,
+          "width": 0.7200564656628123,
+          "x": 0.4860922394102599,
+          "y": 0.4220508648190615
+        }
+      },
+      "seasonalBody": {
+        "ru": "Каждый сезон приносит новые оттенки, цветы и сочетания. Выберите понравившееся настроение, а мы подскажем, какие цветы доступны к вашей дате."
+      },
+      "seasonalSpring": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-cc8f067535007836cb9a8a6db06227367a578f6c-736x920-jpg",
+          "_type": "reference"
+        }
+      },
+      "seasonalSummer": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-ac85c8d9f98453612ff41272a7385056370a5386-736x1104-jpg",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.2303530255258973,
+          "left": 0,
+          "right": 0,
+          "top": 0.12103307814376657
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.6486138963303362,
+          "width": 1,
+          "x": 0.5,
+          "y": 0.4453400263089346
+        }
+      },
+      "seasonalWinter": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-16db51e206fb6ad5db1ff6ecf00e4eaf0d1d2438-1254x1254-png",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.17586225876224637,
+          "left": 0.05114175311038942,
+          "right": 0.046208052977376304,
+          "top": 0
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.8241377412377536,
+          "width": 0.8061949598266083,
+          "x": 0.5506944671093196,
+          "y": 0.4120688706188768
+        }
+      },
+      "selector1": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-43f21ea16a2f87b680d6ed6f7c11711b0257cb46-1122x1402-png",
+          "_type": "reference"
+        }
+      },
+      "selector2": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-7189e8e182c14d00e9fcdc7ceff9d000c26be1e0-3072x4096-jpg",
+          "_type": "reference"
+        },
+        "crop": {
+          "_type": "sanity.imageCrop",
+          "bottom": 0.14034916624245614,
+          "left": 0,
+          "right": 0,
+          "top": 0.13489644153722974
+        },
+        "hotspot": {
+          "_type": "sanity.imageHotspot",
+          "height": 0.7247543922203141,
+          "width": 1,
+          "x": 0.5,
+          "y": 0.4972736376473868
+        }
+      },
+      "selector3": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-6b7dfcb6c2ea0be18227845d0dd16204f0cab351-1254x1254-jpg",
+          "_type": "reference"
+        }
+      },
+      "selector4": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-d3b5481290937f0e3cbf6124ccfb396f92e6c25d-1086x1448-png",
+          "_type": "reference"
+        }
+      },
+      "selector5": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-7a9e4e7559abd3ecc8a04d98cc14d2971c7e1572-600x800-webp",
+          "_type": "reference"
+        }
+      }
+    },
+    {
+      "_createdAt": "2026-11-23T13:00:33Z",
+      "_id": "contactPage",
+      "_rev": "Ht0yi9JJNKpK47NAqeB9V0",
+      "_type": "contactPage",
+      "_updatedAt": "2026-11-29T15:30:44Z",
+      "a1": {
+        "ru": "Наша студия находится в Будве. Доставляем цветы и воздушные шары по побережью Черногории. Возможность доставки, её стоимость и время согласовываем индивидуально."
+      },
+      "a2": {
+        "ru": "Рекомендуем оформлять заказ заранее, особенно если вам нужны определённые цветы, индивидуальные надписи на шарах или праздничный декор. Напишите нам желаемую дату — мы уточним возможность выполнения."
+      },
+      "a3": {
+        "ru": "Да! Пришлите фотографию понравившегося букета или оформления. Мы подберём похожий вариант с учётом доступных цветов, ваших пожеланий и бюджета. Итоговая композиция может отличаться от примера."
+      },
+      "a4": {
+        "ru": "Да, мы подбираем цветовую гамму и можем персонализировать композиции именем, датой или поздравлением. Доступные варианты надписей и шаров уточняем при заказе."
+      },
+      "a5": {
+        "ru": "Напишите нам дату, место проведения, количество гостей и расскажите о ваших пожеланиях. Мы обсудим концепцию, объём декора и подготовим предложение по стоимости."
+      },
+      "a6": {
+        "ru": "Да! Мы можем доставить цветы или воздушные шары непосредственно получателю. Укажите адрес, желаемую дату и время доставки. Мы согласуем детали, чтобы сюрприз состоялся."
+      },
+      "a7": {
+        "ru": "Стоимость зависит от выбранных цветов, количества и типа шаров, сложности композиции и дополнительных пожеланий. Расскажите нам о своём бюджете — мы предложим подходящие варианты. Доставка рассчитывается отдельно в зависимости от адреса."
+      },
+      "custom": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-94de9e04d5ca7637196f1e149a77a4b035412777-1448x1086-png",
+            "_type": "reference"
+          }
+        }
+      },
+      "editorial": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-7d37e324d7bc8d479a237673e03acc73fb13d262-1707x2560-jpg",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.11444039540879164,
+            "left": 0,
+            "right": 0,
+            "top": 0.2615824495516499
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.5413082266894037,
+            "width": 0.8697972260004858,
+            "x": 0.48224507627279356,
+            "y": 0.55196766555304
+          }
+        }
+      },
+      "events": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-10741ecbf342e707f1acb1b63a45a5caf1b69d3d-4000x2667-jpg",
+            "_type": "reference"
+          }
+        }
+      },
+      "geoBody": {
+        "ru": "OLA Floral Studio создаёт букеты, воздушные шары и праздничный декор в Черногории.  Наша студия находится в Будве. Организуем доставку по побережью Черногории. Стоимость и возможность доставки согласовываем индивидуально с учётом адреса и даты заказа."
+      },
+      "geoTitle": {
+        "ru": "Мы находимся в Будве"
+      },
+      "geography": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-521921d256db4a51b03bac0ac81cd890515fe25b-1210x1312-png",
+            "_type": "reference"
+          }
+        }
+      },
+      "hero": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-ad9edeade2262bfad2a2c9b9649e336547976232-1536x1024-png",
+            "_type": "reference"
+          }
+        }
+      },
+      "heroBody": {
+        "ru": "Хотите заказать букет, воздушные шары или оформление мероприятия? Напишите нам — поможем подобрать подходящий вариант с учётом ваших пожеланий и бюджета."
+      },
+      "heroTitle": {
+        "ru": "Давайте обсудим ваш заказ"
+      },
+      "processEyebrow": {
+        "ru": "От идеи до красивого результата"
+      },
+      "processTitle": {
+        "ru": "КАК ОФОРМИТЬ ЗАКАЗ"
+      },
+      "q1": {
+        "ru": "В какие города вы доставляете?"
+      },
+      "q2": {
+        "ru": "За сколько времени лучше оформить заказ?"
+      },
+      "q3": {
+        "ru": "Можно ли заказать букет или композицию по фотографии?"
+      },
+      "q4": {
+        "ru": "Можно ли изменить цвет шаров или добавить персональную надпись?"
+      },
+      "q5": {
+        "ru": "Как заказать оформление свадьбы или мероприятия?"
+      },
+      "q6": {
+        "ru": "Можно ли заказать доставку цветов или шаров в подарок-сюрприз?"
+      },
+      "q7": {
+        "ru": "Как рассчитывается стоимость заказа?"
+      },
+      "question": {
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-425e3cef87c641c45f7af1a63e46696f7449b9d4-1254x1254-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.06409383168998395,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.6045106922526511,
+            "width": 0.9650090091798491,
+            "x": 0.5,
+            "y": 0.5582816934451033
+          }
+        }
+      },
+      "step1Body": {
+        "ru": "Напишите нам в WhatsApp, что хотите заказать: букет, воздушные шары или оформление мероприятия. Укажите повод, дату и город доставки."
+      },
+      "step1Title": {
+        "ru": "Расскажите о пожеланиях"
+      },
+      "step2Body": {
+        "ru": "Обсудим стиль, цветовую гамму и бюджет. Предложим варианты оформления с учётом ваших пожеланий."
+      },
+      "step2Title": {
+        "ru": "Подберём подходящий вариант"
+      },
+      "step3Body": {
+        "ru": "Уточним состав, итоговую стоимость, время и условия доставки. После согласования подтвердим заказ."
+      },
+      "step3Title": {
+        "ru": "Согласуем детали заказа"
+      },
+      "step4Body": {
+        "ru": "Подготовим ваш букет, композицию из шаров или праздничное оформление и доставим в согласованное время."
+      },
+      "step4Title": {
+        "ru": "Создадим и доставим"
+      },
+      "topic1Body": {
+        "ru": "Поможем подобрать букет или цветочную композицию с учётом повода, предпочтений и бюджета."
+      },
+      "topic1Title": {
+        "ru": "Цветы и букеты"
+      },
+      "topic2Body": {
+        "ru": "Подберём шары, персональные надписи и дополнительные подарки для вашего праздника."
+      },
+      "topic2Title": {
+        "ru": "Воздушные шары и подарки"
+      },
+      "topic3Body": {
+        "ru": "Обсудим оформление церемонии, праздничного стола, фотозоны или другого события."
+      },
+      "topic3Title": {
+        "ru": "Свадьбы и мероприятия"
+      }
+    },
+    {
+      "_createdAt": "2026-11-21T09:04:57Z",
+      "_id": "homePage",
+      "_rev": "Ua5TnrcSwzaDG1RdwoBIOf",
+      "_type": "homePage",
+      "_updatedAt": "2026-11-30T09:26:55Z",
+      "custom": {
+        "description": {
+          "en": "Tell us who the bouquet is for, what the occasion is, and your budget. We’ll help you choose the flowers and design.",
+          "ru": "Расскажите, кому предназначен букет, какой повод и на какой бюджет вы рассчитываете. Мы поможем подобрать цветы и оформление.",
+          "sr": "Recite nam kome je buket namenjen, za koju priliku i koliki je vaš budžet. Pomoći ćemo vam da odaberete cveće i aranžman."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-952c756ca643ca4b713c5483506cd8612f5a5b80-1122x1402-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.5131087970523679,
+            "width": 0.5071469408941007,
+            "x": 0.6032682339323838,
+            "y": 0.25655439852618395
+          }
+        }
+      },
+      "events": {
+        "description": {
+          "en": "We create floral arrangements for wedding ceremonies, festive tables, and special events in Montenegro.\n\nWe design each setting with your venue, chosen style, and personal preferences in mind.",
+          "ru": "Создаём цветочные композиции для свадебных церемоний, праздничных столов и особенных событий в Черногории.\n\nПродумываем оформление с учётом площадки, выбранного стиля и ваших пожеланий.",
+          "sr": "Kreiramo cvetne aranžmane za svadbene ceremonije, svečane stolove i posebne događaje u Crnoj Gori.\n\nSvaku dekoraciju pažljivo osmišljavamo u skladu sa prostorom, odabranim stilom i vašim željama."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-3b0066cb913c4553f9ab61147b7cfb9b74032d79-2048x1366-jpg",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0.25554569653948533
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.7160603371783496,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.6419698314108252
+          }
+        },
+        "title": {
+          "en": "Wedding & Event Floral Design",
+          "ru": "Цветочное оформление свадеб и мероприятий",
+          "sr": "Cvetna dekoracija venčanja i događaja"
+        }
+      },
+      "extras": {
+        "balloons": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-f2e31a79a2247b041b27b96f71199007eb21fdeb-655x873-webp",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.2468250730600453,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.6327720713932232,
+              "width": 0.9638933890752499,
+              "x": 0.500003673103858,
+              "y": 0.37658746346997735
+            }
+          }
+        },
+        "card": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-39afd5b6f567c414132bd557d80c917ed32d0d22-1448x1086-png",
+              "_type": "reference"
+            }
+          }
+        },
+        "chocolates": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-9bf12a0effb7de7705607b753f4404751bcde00f-1536x1024-png",
+              "_type": "reference"
+            }
+          }
+        },
+        "description": {
+          "en": "Complete your bouquet with balloons, a personalised greeting card, or a sweet gift.",
+          "ru": "Дополните букет воздушными шарами, открыткой с вашим пожеланием или сладким подарком.",
+          "sr": "Upotpunite buket balonima, čestitkom sa vašom porukom ili slatkim poklonom."
+        }
+      },
+      "hero": {
+        "description": {
+          "en": "Signature bouquets, balloons, and event décor. Created in Budva, delivered along the Montenegrin coast.",
+          "ru": "Авторские букеты, воздушные шары и праздничный декор. Создаём в Будве, доставляем по побережью Черногории.",
+          "sr": "Autorski buketi, baloni i dekoracija za proslave. Kreiramo u Budvi, dostavljamo duž crnogorskog primorja."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-b7aa2eb2fb058456a0efd5b03079da68f47aa95c-1672x941-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.3288231549847186,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.6414632900876626,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.3504451999714501
+          }
+        },
+        "title": {
+          "en": "Flowers & Balloons for Special Moments",
+          "ru": "Цветы и воздушные шары для особенных моментов",
+          "sr": "Cveće i baloni za posebne trenutke"
+        }
+      },
+      "labels": {
+        "aboutOla": {
+          "en": "About OLA",
+          "ru": "Про OLA ",
+          "sr": "O nama"
+        },
+        "exploreEvents": {
+          "en": "Discuss Event Décor",
+          "ru": "Обсудить оформление",
+          "sr": "Dogovorite dekoraciju"
+        },
+        "letOlaChoose": {
+          "en": "View Balloons",
+          "ru": "Посмотреть шары",
+          "sr": "Pogledajte balone"
+        },
+        "shopBouquets": {
+          "en": "Choose a Bouquet",
+          "ru": "Подобрать букет",
+          "sr": "Izaberite buket"
+        },
+        "viewBouquet": {
+          "en": "Order in This Style",
+          "ru": "Заказать в этом стиле",
+          "sr": "Naručite u ovom stilu"
+        }
+      },
+      "meet": {
+        "description": {
+          "en": "Floral arrangements and event décor in Montenegro.\n\nWe carefully select flowers, colours, and details to ensure every order reflects your wishes.",
+          "ru": "Цветочные композиции и праздничное оформление в Черногории.\n\nМы внимательно подбираем цветы, оттенки и детали, чтобы каждый заказ соответствовал вашим пожеланиям.\n\n",
+          "sr": "Cvetni aranžmani i dekoracija proslava u Crnoj Gori.\n\nPažljivo biramo cveće, nijanse i detalje kako bi svaka porudžbina bila u skladu sa vašim željama."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-4cf8153eddf458059e4091e266261ac50a019a29-1881x1254-png",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0.30314215766512825,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.6968578423348717,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.34842892116743585
+          }
+        }
+      },
+      "mood": {
+        "description": {
+          "en": "Choose a style that speaks to you. We’ll select the flowers, colours, and design to suit the occasion and your budget.",
+          "ru": "Выберите стиль, который вам близок. Мы подберём цветы, оттенки и оформление с учётом повода и вашего бюджета.\n",
+          "sr": "Izaberite stil koji vam se dopada. Odabraćemo cveće, nijanse i aranžman u skladu sa prilikom i vašim budžetom."
+        }
+      },
+      "moods": {
+        "bright": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-88856cabbfa2b9148ad32ef349f2720228e11f31-1254x1254-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7032074858637903,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.35160374293189517
+            }
+          }
+        },
+        "natural": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-7d53b757f52b9a49560a523d61b2e617bbab124a-736x1104-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.1280579143555306,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7034530688421755,
+              "width": 0.93700340128471,
+              "x": 0.5314982993576449,
+              "y": 0.5202155512233817
+            }
+          }
+        },
+        "romantic": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-43f21ea16a2f87b680d6ed6f7c11711b0257cb46-1122x1402-png",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.12010352960247467,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.6396897929911712,
+              "width": 0.8436763815244606,
+              "x": 0.5422774549691496,
+              "y": 0.3198448964955856
+            }
+          }
+        }
+      },
+      "services": {
+        "balloons": {
+          "description": {
+            "en": "Helium Balloons, Personalised Arrangements & Surprises",
+            "ru": "Гелиевые шары, персональные композиции и сюрпризы",
+            "sr": "Baloni sa helijumom, personalizovani aranžmani i iznenađenja"
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-4d434e37c0b7d08042bbd326fead220d28b5a66f-654x873-webp",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.31906775091901607,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.44614658890476855,
+              "width": 0.5927825651439022,
+              "x": 0.4889028753251438,
+              "y": 0.2953416530854885
+            }
+          }
+        },
+        "flowers": {
+          "description": {
+            "en": "Signature Bouquets for Gifts and Special Occasions",
+            "ru": "Авторские букеты для подарков и особенных поводов",
+            "sr": "Autorski buketi za poklone i posebne prilike"
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-9c78c744fcec39a864f6f274a420b21624918229-735x920-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.20172934982794913,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7622908134864022,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.3811454067432011
+            }
+          }
+        },
+        "weddings": {
+          "description": {
+            "en": "Floral Design & Event Décor in Montenegro",
+            "ru": "Цветочное оформление и декор праздников в Черногории",
+            "sr": "Cvetna dekoracija i dekoracija proslava u Crnoj Gori"
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-3351a1a08c645fcaaae5a9309b0fe88230113cd1-1200x800-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      }
+    },
+    {
+      "_createdAt": "2026-11-23T14:34:53Z",
+      "_id": "weddingsPage",
+      "_rev": "6MSFNqwZTzE18m14nWU8JK",
+      "_type": "weddingsPage",
+      "_updatedAt": "2026-11-28T19:25:06Z",
+      "approach": {
+        "body": {
+          "en": "We select floral arrangements, colours, and décor details to suit your venue, the atmosphere of your celebration, and your budget. Every element is carefully coordinated to create a harmonious overall design.",
+          "ru": "Мы подбираем цветочные композиции, оттенки и детали декора с учётом площадки, атмосферы праздника и вашего бюджета. Все элементы оформления должны гармонично сочетаться между собой",
+          "sr": "Biramo cvetne aranžmane, nijanse i detalje dekoracije u skladu sa prostorom, atmosferom proslave i vašim budžetom. Sve elemente pažljivo usklađujemo kako bismo stvorili skladnu celinu."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-7047807c338a8f264c881137bb84e98d3bc10a78-7952x5304-jpg",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0.12580643940125422
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 0.8741935605987458,
+            "width": 1,
+            "x": 0.5,
+            "y": 0.5629032197006271
+          }
+        }
+      },
+      "categories": {
+        "corporate": {
+          "description": {
+            "en": "Floral décor for business meetings, presentations, and corporate events.",
+            "ru": "Цветочное оформление деловых встреч, презентаций и корпоративных праздников.",
+            "sr": "Cvetna dekoracija za poslovne sastanke, prezentacije i korporativne proslave."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-2f8e845e1934f1a9f447f87914539ca1e9691b57-3000x2003-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0,
+              "left": 0.1710324125911517,
+              "right": 0.47864669354635303,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 1,
+              "width": 0.3503208938624952,
+              "x": 0.34619285952239937,
+              "y": 0.5
+            }
+          }
+        },
+        "private": {
+          "description": {
+            "en": "Flowers and décor for birthdays, anniversaries, engagements, and family celebrations.",
+            "ru": "Цветы и декор для дней рождения, юбилеев, помолвок и семейных торжеств.",
+            "sr": "Cveće i dekoracija za rođendane, jubileje, veridbe i porodične proslave."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-01dfa0941690a768a18b24fe8db63aa13660c082-768x1152-jpg",
+              "_type": "reference"
+            }
+          },
+          "title": {
+            "en": "Private Celebrations",
+            "ru": "Частные праздники",
+            "sr": "Privatne proslave"
+          }
+        },
+        "rentals": {
+          "description": {
+            "en": "Decorative arches, floral arrangements, and beautifully styled photo backdrops.",
+            "ru": "Арки, цветочные композиции и оформление пространств для фотографий.",
+            "sr": "Dekorativni lukovi, cvetni aranžmani i uređenje prostora za fotografisanje."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-b5e95c616e25992f8c383e0bc1f62db66c721148-1667x2500-jpg",
+              "_type": "reference"
+            }
+          },
+          "title": {
+            "en": "Арки, цветочные композиции и оформление пространств для фотографий.",
+            "ru": "Фотозоны и декоративные конструкции",
+            "sr": "Foto-kutci i dekorativne konstrukcije"
+          }
+        },
+        "weddings": {
+          "description": {
+            "en": "Bridal bouquets, ceremony décor, wedding arches, and festive table arrangements.",
+            "ru": "Букеты невесты, оформление церемоний, свадебных арок и праздничных столов",
+            "sr": "Bidermajeri, dekoracija ceremonija, svadbenih lukova i svečanih stolova."
+          },
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-2c4ebb48415c76558100a0e225b5309b934e54b0-4276x6414-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7674509020845,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.61627454895775
+            }
+          },
+          "title": {
+            "en": "Wedding Floral Design",
+            "ru": "Свадебная флористика",
+            "sr": "Cvetna dekoracija venčanja"
+          }
+        }
+      },
+      "cta": {
+        "body": {
+          "en": "Tell us about the date, venue, number of guests, and your preferences. We’ll discuss possible décor options and an estimated budget.",
+          "ru": "Расскажите о дате, месте проведения, количестве гостей и пожеланиях. Мы обсудим возможные варианты оформления и предварительный бюджет",
+          "sr": "Recite nam datum, mesto održavanja, broj gostiju i vaše želje. Razmotrićemo moguće opcije dekoracije i okvirni budžet."
+        },
+        "title": {
+          "en": "Let's Discuss Your Event Décor",
+          "ru": "Давайте обсудим оформление вашего события",
+          "sr": "Hajde da razgovaramo o dekoraciji vašeg događaja"
+        }
+      },
+      "hero": {
+        "body": {
+          "ru": "OLA FLORAL STUDIO · MONTENEGRO"
+        },
+        "lead": {
+          "en": "Wedding florals, ceremony décor, festive table arrangements, and photo backdrops. We create designs tailored to your venue, style, and preferences.",
+          "ru": "Свадебная флористика, оформление церемоний, праздничных столов и фотозон. Создаём декор с учётом вашей площадки, стиля и пожеланий",
+          "sr": "Cvetna dekoracija venčanja, ceremonija, svečanih stolova i foto-kutaka. Kreiramo dekoraciju u skladu sa prostorom, stilom i vašim željama."
+        },
+        "photo": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-f835068094cbe40f41d448ed1f9f4f3b0c126ece-7952x5304-jpg",
+            "_type": "reference"
+          },
+          "crop": {
+            "_type": "sanity.imageCrop",
+            "bottom": 0,
+            "left": 0,
+            "right": 0.0828839678418681,
+            "top": 0
+          },
+          "hotspot": {
+            "_type": "sanity.imageHotspot",
+            "height": 1,
+            "width": 0.8234600358672457,
+            "x": 0.41173001793362285,
+            "y": 0.5
+          }
+        },
+        "title": {
+          "en": "Wedding & Event Décor in Montenegro",
+          "ru": "Свадьбы и праздничное оформление в Черногории",
+          "sr": "Dekoracija venčanja i proslava u Crnoj Gori"
+        }
+      },
+      "inspiration": {
+        "ceremony": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-304361f185eab928f5ab6248553c0b26e18272aa-1667x2500-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.24323220632180115,
+              "left": 0,
+              "right": 0,
+              "top": 0
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.2905437937947166,
+              "width": 0.4756863982866172,
+              "x": 0.5126850064930658,
+              "y": 0.2816153931421075
+            }
+          }
+        },
+        "dinner": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-0e0cc789cd0d8b2a505018671793a3146cc052ab-800x1200-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0.08274502595901861,
+              "left": 0,
+              "right": 0.08599601942544578,
+              "top": 0.13289308741760666
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7843618866233748,
+              "width": 0.9140039805745542,
+              "x": 0.4570019902872771,
+              "y": 0.525074030729294
+            }
+          }
+        },
+        "engagement": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-784dc64e78d9c9b15be2d522097afcffd598153a-1707x2560-jpg",
+              "_type": "reference"
+            },
+            "crop": {
+              "_type": "sanity.imageCrop",
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "top": 0.23320235103165118
+            },
+            "hotspot": {
+              "_type": "sanity.imageHotspot",
+              "height": 0.7667976489683488,
+              "width": 1,
+              "x": 0.5,
+              "y": 0.6166011755158256
+            }
+          }
+        },
+        "gathering": {
+          "photo": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-d518f09639989d7c47c4a77afe2c2415812c47be-3000x2003-jpg",
+              "_type": "reference"
+            }
+          }
+        }
+      },
+      "labels": {
+        "contactWhatsapp": {
+          "en": "Discuss Event Décor",
+          "ru": "Обсудить оформление",
+          "sr": "Dogovorite dekoraciju"
+        },
+        "planEvent": {
+          "en": "Discuss Event Décor",
+          "ru": "Обсудить оформление",
+          "sr": "Dogovorite dekoraciju"
+        }
+      },
+      "process": {
+        "step1": {
+          "description": {
+            "en": "You tell us about the date, venue, number of guests, your preferences, and approximate budget.",
+            "ru": "Вы рассказываете о дате, месте, количестве гостей, пожеланиях и ориентировочном бюджете.",
+            "sr": "Vi nam saopštavate datum, mesto održavanja, broj gostiju, svoje želje i okvirni budžet."
+          },
+          "title": {
+            "en": "Let's Discuss Your Event",
+            "ru": "Обсуждаем ваше событие",
+            "sr": "Razgovaramo o vašem događaju"
+          }
+        },
+        "step2": {
+          "description": {
+            "en": "We select the style, colour palette, and décor options. We agree on the design details and final cost with you.",
+            "ru": "Подбираем стиль, цветочную палитру и варианты декора. Согласовываем состав оформления и стоимость.",
+            "sr": "Biramo stil, paletu boja i opcije dekoracije. Sa vama usaglašavamo sve elemente dekoracije i konačnu cenu."
+          },
+          "title": {
+            "en": "We Develop the Concept",
+            "ru": "Предлагаем концепцию",
+            "sr": "Predlažemo koncept"
+          }
+        },
+        "step3": {
+          "description": {
+            "en": "We order the necessary materials, create floral arrangements, and coordinate the installation details.",
+            "ru": "Заказываем необходимые материалы, создаём цветочные композиции и согласовываем детали монтажа.",
+            "sr": "Naručujemo potrebne materijale, izrađujemo cvetne aranžmane i dogovaramo detalje montaže."
+          },
+          "title": {
+            "en": "We Prepare the Décor",
+            "ru": "Готовим оформление",
+            "sr": "Pripremamo dekoraciju"
+          }
+        },
+        "step4": {
+          "description": {
+            "en": "We deliver the floral arrangements and complete the agreed setup before the event begins.",
+            "ru": "Доставляем композиции и выполняем согласованный монтаж к началу мероприятия.",
+            "sr": "Dostavljamo cvetne aranžmane i završavamo dogovorenu montažu pre početka događaja."
+          },
+          "title": {
+            "en": "We Set Up the Venue",
+            "ru": "Оформляем площадку",
+            "sr": "Dekorišemo prostor"
+          }
+        },
+        "title": {
+          "en": "From Concept to Completed Décor",
+          "ru": "От идеи до готового оформления",
+          "sr": "From Concept to Completed Décor"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "_id": "image-017c9a6c2d774635437e3a2281de8a64d23139d6-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTpOsSR",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "017c9a6c2d774635437e3a2281de8a64d23139d6",
+      "size": 43230
+    },
+    {
+      "_id": "image-01dfa0941690a768a18b24fe8db63aa13660c082-768x1152-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGsyVVd",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1152,
+          "width": 768
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "01dfa0941690a768a18b24fe8db63aa13660c082",
+      "size": 148413
+    },
+    {
+      "_id": "image-039ecc11ec0145a676d9a68bb94c32029eb7712a-524x524-jpg",
+      "_rev": "3N6pJ2SYgkS05vKV2L75fP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 524,
+          "width": 524
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "039ecc11ec0145a676d9a68bb94c32029eb7712a",
+      "size": 64857
+    },
+    {
+      "_id": "image-046833d4d06bad1fa1f94bd9c8a7d3076181551b-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc4986T",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "046833d4d06bad1fa1f94bd9c8a7d3076181551b",
+      "size": 58612
+    },
+    {
+      "_id": "image-04c447b08b9e2a81c7917febb81054e62db59b1a-655x873-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYHQzL",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "04c447b08b9e2a81c7917febb81054e62db59b1a",
+      "size": 89582
+    },
+    {
+      "_id": "image-070f497923b8ee2a5b3c6c80e78fbbd93835f5e6-655x873-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYH4rB",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "070f497923b8ee2a5b3c6c80e78fbbd93835f5e6",
+      "size": 37832
+    },
+    {
+      "_id": "image-09446d881cb612383c780ffaeaabab5d668938c0-720x1280-jpg",
+      "_rev": "hei3rGJZplwTO6XvkYutk8",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.5625,
+          "height": 1280,
+          "width": 720
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "09446d881cb612383c780ffaeaabab5d668938c0",
+      "size": 98329
+    },
+    {
+      "_id": "image-0c7cfb61dea4f4b4d73ce16c44ac3e6284920eba-1869x2800-jpg",
+      "_rev": "6MSFNqwZTzE18m14nWGf53",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6675,
+          "height": 2800,
+          "width": 1869
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "0c7cfb61dea4f4b4d73ce16c44ac3e6284920eba",
+      "size": 2632422
+    },
+    {
+      "_id": "image-0c8a8e2203edaaaab175665f49d42119c6c9268d-1254x1254-png",
+      "_rev": "R9dLj3QxhjzSE72fqYIsSX",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "0c8a8e2203edaaaab175665f49d42119c6c9268d",
+      "size": 2480527
+    },
+    {
+      "_id": "image-0c99d4d65f1482553b9a69c39d297780b35db48f-707x1000-jpg",
+      "_rev": "hei3rGJZplwTO6XvkZHVUv",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.707,
+          "height": 1000,
+          "width": 707
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "0c99d4d65f1482553b9a69c39d297780b35db48f",
+      "size": 93108
+    },
+    {
+      "_id": "image-0e0cc789cd0d8b2a505018671793a3146cc052ab-800x1200-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmUPHn",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1200,
+          "width": 800
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "0e0cc789cd0d8b2a505018671793a3146cc052ab",
+      "size": 646868
+    },
+    {
+      "_id": "image-0f1af16538fb999724c7e1c47619e702f226b267-800x533-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmROWZ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5009380863039399,
+          "height": 533,
+          "width": 800
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "0f1af16538fb999724c7e1c47619e702f226b267",
+      "size": 53460
+    },
+    {
+      "_id": "image-10741ecbf342e707f1acb1b63a45a5caf1b69d3d-4000x2667-jpg",
+      "_rev": "Vn2QJPGfaH47FIHKelystU",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4998125234345707,
+          "height": 2667,
+          "width": 4000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "10741ecbf342e707f1acb1b63a45a5caf1b69d3d",
+      "size": 2303496
+    },
+    {
+      "_id": "image-10ac042a5b40496ef13e0833f41828b042513f72-655x873-webp",
+      "_rev": "3N6pJ2SYgkS05vKV2KrJ8P",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "10ac042a5b40496ef13e0833f41828b042513f72",
+      "size": 21692
+    },
+    {
+      "_id": "image-148e9407eba71ae72a319d4e4864011e1376ca34-1672x941-png",
+      "_rev": "R9dLj3QxhjzSE72fqYD8rL",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7768331562167907,
+          "height": 941,
+          "width": 1672
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "148e9407eba71ae72a319d4e4864011e1376ca34",
+      "size": 2154594
+    },
+    {
+      "_id": "image-161ad4c87ec9e68085465615a62c5162f3ece4fd-960x1015-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqbz6Qy",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.9458128078817734,
+          "height": 1015,
+          "width": 960
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "161ad4c87ec9e68085465615a62c5162f3ece4fd",
+      "size": 65162
+    },
+    {
+      "_id": "image-163687a1b9c600acd681295017436b03f5f862bc-1254x1254-png",
+      "_rev": "GoNk42QydZx08O7ozEqgUV",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "163687a1b9c600acd681295017436b03f5f862bc",
+      "size": 2256912
+    },
+    {
+      "_id": "image-16db51e206fb6ad5db1ff6ecf00e4eaf0d1d2438-1254x1254-png",
+      "_rev": "Ht0yi9JJNKpK47NAqc9FzO",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "16db51e206fb6ad5db1ff6ecf00e4eaf0d1d2438",
+      "size": 2198908
+    },
+    {
+      "_id": "image-1c038f44f14cf5defc462b3e0a74763647fc88e3-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGt1kgk",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "1c038f44f14cf5defc462b3e0a74763647fc88e3",
+      "size": 152894
+    },
+    {
+      "_id": "image-1c218083141e08a37d3c84408595b710771d7e12-1086x1448-png",
+      "_rev": "Vn2QJPGfaH47FIHKehBnre",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "1c218083141e08a37d3c84408595b710771d7e12",
+      "size": 2133914
+    },
+    {
+      "_id": "image-1d4c1058a559d267591857305a2016b581d25044-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGt8abu",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "1d4c1058a559d267591857305a2016b581d25044",
+      "size": 103726
+    },
+    {
+      "_id": "image-1e08d92f6ebdbf96a24ab60cfdda026b8f6a568e-1920x1080-png",
+      "_rev": "hei3rGJZplwTO6XvkXXAYA",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "1e08d92f6ebdbf96a24ab60cfdda026b8f6a568e",
+      "size": 496108
+    },
+    {
+      "_id": "image-200092e034080d335d6a4cb9a7de489801bb1a3b-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGt3Vme",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "200092e034080d335d6a4cb9a7de489801bb1a3b",
+      "size": 84022
+    },
+    {
+      "_id": "image-20cd0ce22dc9d89886c95f43e90f44d931ded7d8-1920x1080-png",
+      "_rev": "R9dLj3QxhjzSE72fqXsrWp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "20cd0ce22dc9d89886c95f43e90f44d931ded7d8",
+      "size": 432098
+    },
+    {
+      "_id": "image-231e1d05eaaf050db8292da45356f1fae3c781bb-1920x1080-png",
+      "_rev": "uWiv85i1C5wzu1k7UDhoqV",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "231e1d05eaaf050db8292da45356f1fae3c781bb",
+      "size": 232779
+    },
+    {
+      "_id": "image-25af964b1bafc5304efb67cd8bd88e944529e0d0-1254x1254-png",
+      "_rev": "R9dLj3QxhjzSE72fqYDS9r",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "25af964b1bafc5304efb67cd8bd88e944529e0d0",
+      "size": 2064202
+    },
+    {
+      "_id": "image-27095715eb31a4e59cc9a5531f1fd913c38775ca-793x795-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTpV4VP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.9974842767295597,
+          "height": 795,
+          "width": 793
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "27095715eb31a4e59cc9a5531f1fd913c38775ca",
+      "size": 52942
+    },
+    {
+      "_id": "image-281dd5399e0a7c4972207552084463a931f51594-1000x1000-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGso7Ym",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "281dd5399e0a7c4972207552084463a931f51594",
+      "size": 90670
+    },
+    {
+      "_id": "image-2c4ebb48415c76558100a0e225b5309b934e54b0-4276x6414-jpg",
+      "_rev": "0yeX0eGFXeqeyiWnBj6CwP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 6414,
+          "width": 4276
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "2c4ebb48415c76558100a0e225b5309b934e54b0",
+      "size": 23868736
+    },
+    {
+      "_id": "image-2c9291e37fdf0df53c65dd92105ac5786c75eb7b-1536x1024-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiSIzP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "2c9291e37fdf0df53c65dd92105ac5786c75eb7b",
+      "size": 2271381
+    },
+    {
+      "_id": "image-2caa96d09471b5c645114d304e46bbb71b1ae4f4-1254x1254-png",
+      "_rev": "Ua5TnrcSwzaDG1Rdwa4JQH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "2caa96d09471b5c645114d304e46bbb71b1ae4f4",
+      "size": 2079755
+    },
+    {
+      "_id": "image-2dda237efa6852f79c8300d15e9d030b0c3ffe6f-1254x1254-png",
+      "_rev": "Ua5TnrcSwzaDG1Rdwe4QLR",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "2dda237efa6852f79c8300d15e9d030b0c3ffe6f",
+      "size": 2262902
+    },
+    {
+      "_id": "image-2f8e845e1934f1a9f447f87914539ca1e9691b57-3000x2003-jpg",
+      "_rev": "Vn2QJPGfaH47FIHKekE0RG",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4977533699450825,
+          "height": 2003,
+          "width": 3000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "2f8e845e1934f1a9f447f87914539ca1e9691b57",
+      "size": 525390
+    },
+    {
+      "_id": "image-304361f185eab928f5ab6248553c0b26e18272aa-1667x2500-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmTuex",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6668,
+          "height": 2500,
+          "width": 1667
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "304361f185eab928f5ab6248553c0b26e18272aa",
+      "size": 950580
+    },
+    {
+      "_id": "image-31e074863823f76ee87ded69ccc7723e8a79741c-736x734-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYJ2tl",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.002724795640327,
+          "height": 734,
+          "width": 736
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "31e074863823f76ee87ded69ccc7723e8a79741c",
+      "size": 86508
+    },
+    {
+      "_id": "image-3351a1a08c645fcaaae5a9309b0fe88230113cd1-1200x800-jpg",
+      "_rev": "R9dLj3QxhjzSE72fqYDMRN",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 800,
+          "width": 1200
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "3351a1a08c645fcaaae5a9309b0fe88230113cd1",
+      "size": 140395
+    },
+    {
+      "_id": "image-35c49c8d868777f61b63134fd203b1755d259ca5-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTmVr8V",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "35c49c8d868777f61b63134fd203b1755d259ca5",
+      "size": 43328
+    },
+    {
+      "_id": "image-367c69a4dd6344efa91782bf8320fe8e4c5de316-3072x4096-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqc4jja",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 4096,
+          "width": 3072
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "367c69a4dd6344efa91782bf8320fe8e4c5de316",
+      "size": 1800696
+    },
+    {
+      "_id": "image-39afd5b6f567c414132bd557d80c917ed32d0d22-1448x1086-png",
+      "_rev": "R9dLj3QxhjzSE72fqYLQDJ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 1086,
+          "width": 1448
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "39afd5b6f567c414132bd557d80c917ed32d0d22",
+      "size": 2281023
+    },
+    {
+      "_id": "image-39bc31e9c173f9735425087d398d129ab19988fa-1290x860-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTpMYz5",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 860,
+          "width": 1290
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "39bc31e9c173f9735425087d398d129ab19988fa",
+      "size": 77770
+    },
+    {
+      "_id": "image-3b0066cb913c4553f9ab61147b7cfb9b74032d79-2048x1366-jpg",
+      "_rev": "3N6pJ2SYgkS05vKV2KZfc6",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.499267935578331,
+          "height": 1366,
+          "width": 2048
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "3b0066cb913c4553f9ab61147b7cfb9b74032d79",
+      "size": 331334
+    },
+    {
+      "_id": "image-3b5109bb0a8a00ff7283729bc4c224e07c15511c-1448x1086-png",
+      "_rev": "6MSFNqwZTzE18m14nWE7Ko",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 1086,
+          "width": 1448
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "3b5109bb0a8a00ff7283729bc4c224e07c15511c",
+      "size": 2501598
+    },
+    {
+      "_id": "image-3cbd7021fcded0f44fe1c6a0240de7f8834fc41d-1671x941-png",
+      "_rev": "Vn2QJPGfaH47FIHKehSfuU",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.77577045696068,
+          "height": 941,
+          "width": 1671
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "3cbd7021fcded0f44fe1c6a0240de7f8834fc41d",
+      "size": 2228645
+    },
+    {
+      "_id": "image-3d0bc3fd6ca1380016fcb133095d540c61f12011-960x1219-jpg",
+      "_rev": "Ua5TnrcSwzaDG1RdwZxYCH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7875307629204266,
+          "height": 1219,
+          "width": 960
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "3d0bc3fd6ca1380016fcb133095d540c61f12011",
+      "size": 78784
+    },
+    {
+      "_id": "image-400782e3cf2e2a7877c720bbb63c5b40835cbb0c-1774x887-png",
+      "_rev": "Ua5TnrcSwzaDG1Rdwdzpdp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 2,
+          "height": 887,
+          "width": 1774
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "400782e3cf2e2a7877c720bbb63c5b40835cbb0c",
+      "size": 2726300
+    },
+    {
+      "_id": "image-425e3cef87c641c45f7af1a63e46696f7449b9d4-1254x1254-png",
+      "_rev": "hei3rGJZplwTO6XvkZLVw8",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "425e3cef87c641c45f7af1a63e46696f7449b9d4",
+      "size": 2339621
+    },
+    {
+      "_id": "image-42815f922ba777329b1bf7adf3c79f40e91a9aec-800x1200-jpg",
+      "_rev": "Vn2QJPGfaH47FIHKelzJgm",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1200,
+          "width": 800
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "42815f922ba777329b1bf7adf3c79f40e91a9aec",
+      "size": 707650
+    },
+    {
+      "_id": "image-43df4b4a8b1eb91aeae3493b0289acd92ca7e318-1086x1448-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiOQ6P",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "43df4b4a8b1eb91aeae3493b0289acd92ca7e318",
+      "size": 2140769
+    },
+    {
+      "_id": "image-43f21ea16a2f87b680d6ed6f7c11711b0257cb46-1122x1402-png",
+      "_rev": "hei3rGJZplwTO6XvkYyPtp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "43f21ea16a2f87b680d6ed6f7c11711b0257cb46",
+      "size": 2258026
+    },
+    {
+      "_id": "image-45beb6595768bdfbd2a98cb92157a9ad97438889-3072x4096-jpg",
+      "_rev": "R9dLj3QxhjzSE72fqYJ72J",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 4096,
+          "width": 3072
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "45beb6595768bdfbd2a98cb92157a9ad97438889",
+      "size": 867956
+    },
+    {
+      "_id": "image-4a2bcab802585cc53a3bb938acadb4d1dcf3b0f4-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGt7kIb",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "4a2bcab802585cc53a3bb938acadb4d1dcf3b0f4",
+      "size": 116340
+    },
+    {
+      "_id": "image-4c404c428125991d538c9522c02bb96264b89152-896x1195-webp",
+      "_rev": "Ua5TnrcSwzaDG1Rdwe9bBp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7497907949790795,
+          "height": 1195,
+          "width": 896
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "4c404c428125991d538c9522c02bb96264b89152",
+      "size": 347580
+    },
+    {
+      "_id": "image-4cf8153eddf458059e4091e266261ac50a019a29-1881x1254-png",
+      "_rev": "6MSFNqwZTzE18m14nWFYTQ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1254,
+          "width": 1881
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "4cf8153eddf458059e4091e266261ac50a019a29",
+      "size": 2379459
+    },
+    {
+      "_id": "image-4d434e37c0b7d08042bbd326fead220d28b5a66f-654x873-webp",
+      "_rev": "hei3rGJZplwTO6XvkZCUJy",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7491408934707904,
+          "height": 873,
+          "width": 654
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "4d434e37c0b7d08042bbd326fead220d28b5a66f",
+      "size": 50630
+    },
+    {
+      "_id": "image-4e318e4473f30a2cbe6c7925cb09422515aa40d6-1122x1402-png",
+      "_rev": "hei3rGJZplwTO6XvkYvBs7",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "4e318e4473f30a2cbe6c7925cb09422515aa40d6",
+      "size": 2041585
+    },
+    {
+      "_id": "image-5155ba0520fb86d3bd4aa22a75838b37f684136e-1536x1024-png",
+      "_rev": "EtHF71zVCmNVAqKTH1HBhQ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "5155ba0520fb86d3bd4aa22a75838b37f684136e",
+      "size": 1772742
+    },
+    {
+      "_id": "image-51cd18ac29105b5f5e4c753cbe3a462f95fe5cd7-3072x4096-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqdEbLK",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 4096,
+          "width": 3072
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "51cd18ac29105b5f5e4c753cbe3a462f95fe5cd7",
+      "size": 780915
+    },
+    {
+      "_id": "image-51f3981c1a26d428605e133d1e545b008e75e1af-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGtQZvB",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "51f3981c1a26d428605e133d1e545b008e75e1af",
+      "size": 86930
+    },
+    {
+      "_id": "image-51f90caec2c292505c644871bd46ec84e0fb0df9-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTmY2vT",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "51f90caec2c292505c644871bd46ec84e0fb0df9",
+      "size": 29012
+    },
+    {
+      "_id": "image-521921d256db4a51b03bac0ac81cd890515fe25b-1210x1312-png",
+      "_rev": "Vn2QJPGfaH47FIHKeltwVW",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.9222560975609756,
+          "height": 1312,
+          "width": 1210
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "521921d256db4a51b03bac0ac81cd890515fe25b",
+      "size": 2030674
+    },
+    {
+      "_id": "image-523478cda5c76611b7582274fb8d96fb6850cdc6-1000x1000-jpg",
+      "_rev": "6MSFNqwZTzE18m14nSyFpW",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "523478cda5c76611b7582274fb8d96fb6850cdc6",
+      "size": 117656
+    },
+    {
+      "_id": "image-57039231846fe19f0dfd37eef5410cf3950ee350-1254x1254-png",
+      "_rev": "R9dLj3QxhjzSE72fqYDTAf",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "57039231846fe19f0dfd37eef5410cf3950ee350",
+      "size": 2459571
+    },
+    {
+      "_id": "image-57f5d2652e859a890642581d8bfcdc1f2c3e6124-1000x1000-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3YojJ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "57f5d2652e859a890642581d8bfcdc1f2c3e6124",
+      "size": 117942
+    },
+    {
+      "_id": "image-58e05e8a499e56e39bfa53fce8af403e2850a575-1535x1024-png",
+      "_rev": "OmBwVp1uLYI43ESDcAdnWH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4990234375,
+          "height": 1024,
+          "width": 1535
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "58e05e8a499e56e39bfa53fce8af403e2850a575",
+      "size": 1547928
+    },
+    {
+      "_id": "image-5b112d4e2408302f646174115814fd682dc995da-1087x1446-png",
+      "_rev": "Ht0yi9JJNKpK47NAqdEnAO",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7517289073305671,
+          "height": 1446,
+          "width": 1087
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "5b112d4e2408302f646174115814fd682dc995da",
+      "size": 2189059
+    },
+    {
+      "_id": "image-5b7666b65094623e783b44f94366a6a4077776c1-1920x1080-png",
+      "_rev": "xxrpXEBacuZrnva779mVdn",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "5b7666b65094623e783b44f94366a6a4077776c1",
+      "size": 215407
+    },
+    {
+      "_id": "image-5b80370c095bcf7b1cabae45e199011364050d68-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTH1SlbT",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "5b80370c095bcf7b1cabae45e199011364050d68",
+      "size": 48602
+    },
+    {
+      "_id": "image-5c13f4128dec442f5ab630c6375c2081fe53c555-2500x1667-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmTMvD",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4997000599880024,
+          "height": 1667,
+          "width": 2500
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "5c13f4128dec442f5ab630c6375c2081fe53c555",
+      "size": 758984
+    },
+    {
+      "_id": "image-5cf9a8e401f810e337f4552a2366f4bdc2c352c8-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDcAn8Ab",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "5cf9a8e401f810e337f4552a2366f4bdc2c352c8",
+      "size": 32636
+    },
+    {
+      "_id": "image-5dba204a0eccaa6d19dbc63eda984f018487708f-1448x1086-png",
+      "_rev": "Ua5TnrcSwzaDG1Rdwe0Srp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 1086,
+          "width": 1448
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "5dba204a0eccaa6d19dbc63eda984f018487708f",
+      "size": 2591759
+    },
+    {
+      "_id": "image-5f00f3be0648b5daf3aa48fd6d901f70fd9242dc-1199x1312-png",
+      "_rev": "Ua5TnrcSwzaDG1RdwaT1gH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.9138719512195121,
+          "height": 1312,
+          "width": 1199
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "5f00f3be0648b5daf3aa48fd6d901f70fd9242dc",
+      "size": 2533626
+    },
+    {
+      "_id": "image-5f9e18c2c15556e8432b43c1135eed7400ec0c2c-655x873-webp",
+      "_rev": "3N6pJ2SYgkS05vKV2KqPgb",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "5f9e18c2c15556e8432b43c1135eed7400ec0c2c",
+      "size": 60228
+    },
+    {
+      "_id": "image-60dc341404d1acca1bc81bdcffb37c75ac3afaf2-1122x1402-png",
+      "_rev": "GoNk42QydZx08O7ozF069L",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "60dc341404d1acca1bc81bdcffb37c75ac3afaf2",
+      "size": 1567716
+    },
+    {
+      "_id": "image-62a96dd78cec8cbf577b4900c9c158ace5a4f7b2-1024x1280-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqbwxHe",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8,
+          "height": 1280,
+          "width": 1024
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "62a96dd78cec8cbf577b4900c9c158ace5a4f7b2",
+      "size": 162714
+    },
+    {
+      "_id": "image-63c418d0066b0055d620ca1d943df47f12cfffd7-3024x4032-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqc4liy",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 4032,
+          "width": 3024
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "63c418d0066b0055d620ca1d943df47f12cfffd7",
+      "size": 915365
+    },
+    {
+      "_id": "image-645ea9ea0f8e8a69367e486194f53d00d0b6b5ab-1199x1312-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiLpcP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.9138719512195121,
+          "height": 1312,
+          "width": 1199
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "645ea9ea0f8e8a69367e486194f53d00d0b6b5ab",
+      "size": 1869665
+    },
+    {
+      "_id": "image-65e79da36e31f08f53ed8c9e3b1b82817b61083a-655x873-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYLT9L",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "65e79da36e31f08f53ed8c9e3b1b82817b61083a",
+      "size": 67832
+    },
+    {
+      "_id": "image-6a00e615e83abee3bc589f357db1dfc8fe63affb-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTH1aJWy",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "6a00e615e83abee3bc589f357db1dfc8fe63affb",
+      "size": 93066
+    },
+    {
+      "_id": "image-6b7dfcb6c2ea0be18227845d0dd16204f0cab351-1254x1254-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmRLjn",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "6b7dfcb6c2ea0be18227845d0dd16204f0cab351",
+      "size": 217502
+    },
+    {
+      "_id": "image-6dd16ffc49517187f9062ff5284a844c68da511b-1440x1920-jpg",
+      "_rev": "R9dLj3QxhjzSE72fqYJ92r",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1920,
+          "width": 1440
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "6dd16ffc49517187f9062ff5284a844c68da511b",
+      "size": 331337
+    },
+    {
+      "_id": "image-7047807c338a8f264c881137bb84e98d3bc10a78-7952x5304-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3glol",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4992458521870287,
+          "height": 5304,
+          "width": 7952
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "7047807c338a8f264c881137bb84e98d3bc10a78",
+      "size": 10144941
+    },
+    {
+      "_id": "image-7061d200e864f67a7951640bc1619db0ddf225a0-900x629-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc48jmj",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4308426073131955,
+          "height": 629,
+          "width": 900
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "7061d200e864f67a7951640bc1619db0ddf225a0",
+      "size": 72520
+    },
+    {
+      "_id": "image-710f9818e4eb976688fc7c997706e86d7b38c4a0-1920x1080-png",
+      "_rev": "R9dLj3QxhjzSE72fqY0d13",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "710f9818e4eb976688fc7c997706e86d7b38c4a0",
+      "size": 1382720
+    },
+    {
+      "_id": "image-7189e8e182c14d00e9fcdc7ceff9d000c26be1e0-3072x4096-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqc07RG",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 4096,
+          "width": 3072
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "7189e8e182c14d00e9fcdc7ceff9d000c26be1e0",
+      "size": 1981442
+    },
+    {
+      "_id": "image-71ebee3fdbac3dbfbef99730a5863792d6ed1b69-1170x780-png",
+      "_rev": "Ht0yi9JJNKpK47NAqe9tik",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 780,
+          "width": 1170
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "71ebee3fdbac3dbfbef99730a5863792d6ed1b69",
+      "size": 1534183
+    },
+    {
+      "_id": "image-72bdf1793eb3e0436592501489bf2dbfac22a625-960x1280-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqdFwci",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1280,
+          "width": 960
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "72bdf1793eb3e0436592501489bf2dbfac22a625",
+      "size": 320165
+    },
+    {
+      "_id": "image-73e86ec1943a3d3f816e0393288498a4352252f2-1170x780-png",
+      "_rev": "Ht0yi9JJNKpK47NAqe9zmi",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 780,
+          "width": 1170
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "73e86ec1943a3d3f816e0393288498a4352252f2",
+      "size": 1719778
+    },
+    {
+      "_id": "image-747c8f42551a68092805af7228a901f31338bf1b-1086x1448-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiOt7P",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "747c8f42551a68092805af7228a901f31338bf1b",
+      "size": 2105917
+    },
+    {
+      "_id": "image-75c68d22acd6d6fbc5b89ca53863e70327d404ba-1000x667-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGtd7xn",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4992503748125936,
+          "height": 667,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "75c68d22acd6d6fbc5b89ca53863e70327d404ba",
+      "size": 66287
+    },
+    {
+      "_id": "image-784dc64e78d9c9b15be2d522097afcffd598153a-1707x2560-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGt0JxV",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.666796875,
+          "height": 2560,
+          "width": 1707
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "784dc64e78d9c9b15be2d522097afcffd598153a",
+      "size": 1231536
+    },
+    {
+      "_id": "image-78c6ef1a7e5d5dda2b08e95e09d5863a47df9c25-1536x1024-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGsrdQm",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "78c6ef1a7e5d5dda2b08e95e09d5863a47df9c25",
+      "size": 225511
+    },
+    {
+      "_id": "image-799a2790dfc3b8b1227a94c79a7c76b0239ca8b8-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc3ZE4X",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "799a2790dfc3b8b1227a94c79a7c76b0239ca8b8",
+      "size": 111464
+    },
+    {
+      "_id": "image-7a9e4e7559abd3ecc8a04d98cc14d2971c7e1572-600x800-webp",
+      "_rev": "3N6pJ2SYgkS05vKV2L4y3n",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 800,
+          "width": 600
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "7a9e4e7559abd3ecc8a04d98cc14d2971c7e1572",
+      "size": 59924
+    },
+    {
+      "_id": "image-7d37e324d7bc8d479a237673e03acc73fb13d262-1707x2560-jpg",
+      "_rev": "Vn2QJPGfaH47FIHKem04W0",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.666796875,
+          "height": 2560,
+          "width": 1707
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "7d37e324d7bc8d479a237673e03acc73fb13d262",
+      "size": 1079413
+    },
+    {
+      "_id": "image-7d53b757f52b9a49560a523d61b2e617bbab124a-736x1104-jpg",
+      "_rev": "R9dLj3QxhjzSE72fqYIlUL",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1104,
+          "width": 736
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "7d53b757f52b9a49560a523d61b2e617bbab124a",
+      "size": 103996
+    },
+    {
+      "_id": "image-7d61ba5ab8ff6938c1ba52d1a4bae7fc7ecb1531-1254x1254-jpg",
+      "_rev": "6MSFNqwZTzE18m14nSStEC",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "7d61ba5ab8ff6938c1ba52d1a4bae7fc7ecb1531",
+      "size": 118778
+    },
+    {
+      "_id": "image-803bdee79ceab06b0b55eb3b2f53a5039655418b-1536x1920-jpg",
+      "_rev": "6MSFNqwZTzE18m14nSwFvG",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8,
+          "height": 1920,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "803bdee79ceab06b0b55eb3b2f53a5039655418b",
+      "size": 496160
+    },
+    {
+      "_id": "image-803cf304133d81e74fc4832a6318fb1a0d787a74-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc47L4R",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "803cf304133d81e74fc4832a6318fb1a0d787a74",
+      "size": 93392
+    },
+    {
+      "_id": "image-8277c387d5e74284cacdb356c853a2dd6390bef3-1086x1448-png",
+      "_rev": "Ua5TnrcSwzaDG1RdwaTo09",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "8277c387d5e74284cacdb356c853a2dd6390bef3",
+      "size": 1967579
+    },
+    {
+      "_id": "image-84fc5f80430eee73fc755c918c1b0c992cd2e117-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc3s8nP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "84fc5f80430eee73fc755c918c1b0c992cd2e117",
+      "size": 37406
+    },
+    {
+      "_id": "image-87df698d46282ff4fa4e9f03dd29832a11ef92f1-1536x1024-png",
+      "_rev": "6MSFNqwZTzE18m14nZCWwH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "87df698d46282ff4fa4e9f03dd29832a11ef92f1",
+      "size": 2792352
+    },
+    {
+      "_id": "image-8861ef99480825aa9f991dfcfaf3c3d649cacd3f-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTmXUoF",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "8861ef99480825aa9f991dfcfaf3c3d649cacd3f",
+      "size": 57004
+    },
+    {
+      "_id": "image-88856cabbfa2b9148ad32ef349f2720228e11f31-1254x1254-png",
+      "_rev": "3N6pJ2SYgkS05vKV2L9ezv",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "88856cabbfa2b9148ad32ef349f2720228e11f31",
+      "size": 2556497
+    },
+    {
+      "_id": "image-88aaece43c679bb01c0670e3a95c9911e14e01dc-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGt9AOE",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "88aaece43c679bb01c0670e3a95c9911e14e01dc",
+      "size": 36954
+    },
+    {
+      "_id": "image-8951de26d42ea96fdba3fc57b4d7281e5adf85b4-1869x2800-jpg",
+      "_rev": "0yeX0eGFXeqeyiWnBjXlTP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6675,
+          "height": 2800,
+          "width": 1869
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "8951de26d42ea96fdba3fc57b4d7281e5adf85b4",
+      "size": 3313593
+    },
+    {
+      "_id": "image-8a0fa2f9527595720cb42cecfbcc3ff565eba9ec-1254x1254-png",
+      "_rev": "EtHF71zVCmNVAqKTH1ESho",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "8a0fa2f9527595720cb42cecfbcc3ff565eba9ec",
+      "size": 2141477
+    },
+    {
+      "_id": "image-8afdea66d0bfeee44970aefeb8964bac0d633215-1536x1024-png",
+      "_rev": "hei3rGJZplwTO6XvkZX3Vv",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "8afdea66d0bfeee44970aefeb8964bac0d633215",
+      "size": 2359672
+    },
+    {
+      "_id": "image-8c08dff7f429e51bbadf731b25b9aaae7282d25a-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTpOuA7",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "8c08dff7f429e51bbadf731b25b9aaae7282d25a",
+      "size": 116476
+    },
+    {
+      "_id": "image-8cc1274eaf380b65b37aac9d365817058f86957f-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTmUovz",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "8cc1274eaf380b65b37aac9d365817058f86957f",
+      "size": 56386
+    },
+    {
+      "_id": "image-8ce52e7dff4204093f0cc1a0969aff0cf7e465f2-960x1280-jpg",
+      "_rev": "Ua5TnrcSwzaDG1RdwaXQzp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1280,
+          "width": 960
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "8ce52e7dff4204093f0cc1a0969aff0cf7e465f2",
+      "size": 104552
+    },
+    {
+      "_id": "image-8db436ad814afdbfe21133391eca26e76433f719-1254x1254-png",
+      "_rev": "R9dLj3QxhjzSE72fqYDQST",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "8db436ad814afdbfe21133391eca26e76433f719",
+      "size": 1961744
+    },
+    {
+      "_id": "image-8ff7ec205c83d3c6b07b3a84925b5a81f9fdf6dd-1170x780-png",
+      "_rev": "6MSFNqwZTzE18m14nZCJqa",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 780,
+          "width": 1170
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "8ff7ec205c83d3c6b07b3a84925b5a81f9fdf6dd",
+      "size": 1084584
+    },
+    {
+      "_id": "image-916cf1b792e8358f4b480e19dd24ceb01765434d-1536x1024-png",
+      "_rev": "GoNk42QydZx08O7ozEnhHf",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "916cf1b792e8358f4b480e19dd24ceb01765434d",
+      "size": 2098117
+    },
+    {
+      "_id": "image-94de9e04d5ca7637196f1e149a77a4b035412777-1448x1086-png",
+      "_rev": "FuwBp13hBFxIBMRzTpIQ4J",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 1086,
+          "width": 1448
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "94de9e04d5ca7637196f1e149a77a4b035412777",
+      "size": 1911576
+    },
+    {
+      "_id": "image-952c756ca643ca4b713c5483506cd8612f5a5b80-1122x1402-png",
+      "_rev": "3N6pJ2SYgkS05vKV2KVTjy",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "952c756ca643ca4b713c5483506cd8612f5a5b80",
+      "size": 2421254
+    },
+    {
+      "_id": "image-96a0ce53e0cc3aefc65db93cb0948d381d1af66e-1672x941-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiT1VP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7768331562167907,
+          "height": 941,
+          "width": 1672
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "96a0ce53e0cc3aefc65db93cb0948d381d1af66e",
+      "size": 2311624
+    },
+    {
+      "_id": "image-996155446ec2ec406eace2861caff04ae31355ae-1000x1000-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3YiqH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "996155446ec2ec406eace2861caff04ae31355ae",
+      "size": 107182
+    },
+    {
+      "_id": "image-9bf12a0effb7de7705607b753f4404751bcde00f-1536x1024-png",
+      "_rev": "hei3rGJZplwTO6XvkZZllV",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "9bf12a0effb7de7705607b753f4404751bcde00f",
+      "size": 2234839
+    },
+    {
+      "_id": "image-9c5468a1c74a85c5bc76854416c3a285952ac7f3-655x873-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYLVoL",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "9c5468a1c74a85c5bc76854416c3a285952ac7f3",
+      "size": 52546
+    },
+    {
+      "_id": "image-9c78c744fcec39a864f6f274a420b21624918229-735x920-jpg",
+      "_rev": "R9dLj3QxhjzSE72fqYKT2z",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7989130434782609,
+          "height": 920,
+          "width": 735
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "9c78c744fcec39a864f6f274a420b21624918229",
+      "size": 87194
+    },
+    {
+      "_id": "image-9d7357afcd001373802198452a318c3f10b7160f-1122x1402-png",
+      "_rev": "Ht0yi9JJNKpK47NAqc6Ls8",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "9d7357afcd001373802198452a318c3f10b7160f",
+      "size": 2135380
+    },
+    {
+      "_id": "image-9f7a89b84b299329bdadfb64bb0679bd4d85fcc6-3587x5380-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmTr0V",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.666728624535316,
+          "height": 5380,
+          "width": 3587
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "9f7a89b84b299329bdadfb64bb0679bd4d85fcc6",
+      "size": 14472167
+    },
+    {
+      "_id": "image-a0216e6bd33a9eccd95bcd002254b1019f80dd9b-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTpPRyt",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "a0216e6bd33a9eccd95bcd002254b1019f80dd9b",
+      "size": 54760
+    },
+    {
+      "_id": "image-a06798850d4e9c6d992fc609f2753cfc1117f08e-2500x3750-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3hmb7",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 3750,
+          "width": 2500
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "a06798850d4e9c6d992fc609f2753cfc1117f08e",
+      "size": 802231
+    },
+    {
+      "_id": "image-a1b337721edd88da61c866b9bbb5bac16eec5994-1280x853-jpg",
+      "_rev": "Ua5TnrcSwzaDG1Rdwe39Uv",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5005861664712778,
+          "height": 853,
+          "width": 1280
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "a1b337721edd88da61c866b9bbb5bac16eec5994",
+      "size": 100186
+    },
+    {
+      "_id": "image-a1e7d71700ca73a8f06fd72f3f5ed6576adb1226-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTmYsKZ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "a1e7d71700ca73a8f06fd72f3f5ed6576adb1226",
+      "size": 93102
+    },
+    {
+      "_id": "image-a2a19c075de24e39bc1fc17523db4fc50f642d91-6720x4480-jpg",
+      "_rev": "6MSFNqwZTzE18m14nZIHQI",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 4480,
+          "width": 6720
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "a2a19c075de24e39bc1fc17523db4fc50f642d91",
+      "size": 2047773
+    },
+    {
+      "_id": "image-a3952cc16ef34611f4b2a627db4eec373a96bc77-655x873-webp",
+      "_rev": "FuwBp13hBFxIBMRzTmX2Jv",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "a3952cc16ef34611f4b2a627db4eec373a96bc77",
+      "size": 55102
+    },
+    {
+      "_id": "image-a5cfc09b6a9de3c4824708c648218e8541879771-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc4750X",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "a5cfc09b6a9de3c4824708c648218e8541879771",
+      "size": 139022
+    },
+    {
+      "_id": "image-a8c1d9bf26ee5f5ed7ec6196f33201c3fe438618-1448x1086-png",
+      "_rev": "Ua5TnrcSwzaDG1RdwdycH3",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 1086,
+          "width": 1448
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "a8c1d9bf26ee5f5ed7ec6196f33201c3fe438618",
+      "size": 2516013
+    },
+    {
+      "_id": "image-aa5585ee0abd0c141cdcd552edc458d92d9bd8f1-1024x1536-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiOLAP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1536,
+          "width": 1024
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "aa5585ee0abd0c141cdcd552edc458d92d9bd8f1",
+      "size": 1961951
+    },
+    {
+      "_id": "image-abf84091f57593f459d6ce3593b22be83cdea128-1920x1080-png",
+      "_rev": "6YmQ9QHTuobuKKmot8ldmY",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "abf84091f57593f459d6ce3593b22be83cdea128",
+      "size": 1776278
+    },
+    {
+      "_id": "image-ac85c8d9f98453612ff41272a7385056370a5386-736x1104-jpg",
+      "_rev": "Ua5TnrcSwzaDG1RdwaeRU9",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1104,
+          "width": 736
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "ac85c8d9f98453612ff41272a7385056370a5386",
+      "size": 118792
+    },
+    {
+      "_id": "image-ac8e03652c2a32ec8ceb72bbf759919e29dbc706-680x680-jpg",
+      "_rev": "3N6pJ2SYgkS05vKV2KweK3",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 680,
+          "width": 680
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "ac8e03652c2a32ec8ceb72bbf759919e29dbc706",
+      "size": 146442
+    },
+    {
+      "_id": "image-ad5337acf6548cec50dcdcb7366e14b13014a161-893x941-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTpJGHj",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.9489904357066951,
+          "height": 941,
+          "width": 893
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "ad5337acf6548cec50dcdcb7366e14b13014a161",
+      "size": 170446
+    },
+    {
+      "_id": "image-ad9edeade2262bfad2a2c9b9649e336547976232-1536x1024-png",
+      "_rev": "Ht0yi9JJNKpK47NAqeB8ui",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "ad9edeade2262bfad2a2c9b9649e336547976232",
+      "size": 2122830
+    },
+    {
+      "_id": "image-b078428514ba96da6b0c8e186bf29a22693d8794-1448x1086-png",
+      "_rev": "Ht0yi9JJNKpK47NAqdDzpq",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 1086,
+          "width": 1448
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "b078428514ba96da6b0c8e186bf29a22693d8794",
+      "size": 2513195
+    },
+    {
+      "_id": "image-b0e20d1f76d9c2f77a2f9cf9b3bf9d193dc75eb0-840x976-jpg",
+      "_rev": "Ua5TnrcSwzaDG1Rdwa88zZ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.860655737704918,
+          "height": 976,
+          "width": 840
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "b0e20d1f76d9c2f77a2f9cf9b3bf9d193dc75eb0",
+      "size": 209941
+    },
+    {
+      "_id": "image-b4c89be5b27b75a81579076164e057c20c4030b5-1254x1254-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqdERpy",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "b4c89be5b27b75a81579076164e057c20c4030b5",
+      "size": 150457
+    },
+    {
+      "_id": "image-b4e155a2e49f9749194c489327edea8c88add88c-1254x1254-png",
+      "_rev": "OmBwVp1uLYI43ESDc3gOCf",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "b4e155a2e49f9749194c489327edea8c88add88c",
+      "size": 1954251
+    },
+    {
+      "_id": "image-b4fd34a00c89e9431ca9b8c58548de61806dc011-1920x1080-png",
+      "_rev": "hei3rGJZplwTO6XvkXbvV0",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "b4fd34a00c89e9431ca9b8c58548de61806dc011",
+      "size": 193169
+    },
+    {
+      "_id": "image-b58fd58e7fa684d1ed79e5b73e2ed1f67b4de979-2500x1667-jpg",
+      "_rev": "R9dLj3QxhjzSE72fqYDbPd",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4997000599880024,
+          "height": 1667,
+          "width": 2500
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "b58fd58e7fa684d1ed79e5b73e2ed1f67b4de979",
+      "size": 447910
+    },
+    {
+      "_id": "image-b5e95c616e25992f8c383e0bc1f62db66c721148-1667x2500-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3gXA9",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6668,
+          "height": 2500,
+          "width": 1667
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "b5e95c616e25992f8c383e0bc1f62db66c721148",
+      "size": 984937
+    },
+    {
+      "_id": "image-b7aa2eb2fb058456a0efd5b03079da68f47aa95c-1672x941-png",
+      "_rev": "Ua5TnrcSwzaDG1RdwoB6lt",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7768331562167907,
+          "height": 941,
+          "width": 1672
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "b7aa2eb2fb058456a0efd5b03079da68f47aa95c",
+      "size": 2380810
+    },
+    {
+      "_id": "image-b7c320e8aa024fec73d9688ab0a63b0f95f6531b-4367x6547-jpg",
+      "_rev": "GoNk42QydZx08O7ozJpkGR",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6670230639987781,
+          "height": 6547,
+          "width": 4367
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "b7c320e8aa024fec73d9688ab0a63b0f95f6531b",
+      "size": 5451668
+    },
+    {
+      "_id": "image-b7dc9d2e56277be287e4b1fdadee56134359d331-1254x1254-png",
+      "_rev": "R9dLj3QxhjzSE72fqYDKwl",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "b7dc9d2e56277be287e4b1fdadee56134359d331",
+      "size": 2180752
+    },
+    {
+      "_id": "image-b9aceaca7cbb0032cb915a1a15df6ec6ac618419-2560x1707-jpg",
+      "_rev": "Ua5TnrcSwzaDG1Rdwe5KG1",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4997070884592854,
+          "height": 1707,
+          "width": 2560
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "b9aceaca7cbb0032cb915a1a15df6ec6ac618419",
+      "size": 1109233
+    },
+    {
+      "_id": "image-bee121b2a2ad85a398d368e1e53e7f83d8ce1713-1000x1000-jpg",
+      "_rev": "GoNk42QydZx08O7ozJl4Qt",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "bee121b2a2ad85a398d368e1e53e7f83d8ce1713",
+      "size": 126395
+    },
+    {
+      "_id": "image-c14398f2c015033638e602f75265e290214f660d-5712x4284-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGssYNH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.3333333333333333,
+          "height": 4284,
+          "width": 5712
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "c14398f2c015033638e602f75265e290214f660d",
+      "size": 4156851
+    },
+    {
+      "_id": "image-c2c7c5480f327fe446706ce46bc8ce481f61490d-655x873-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYHKW1",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "c2c7c5480f327fe446706ce46bc8ce481f61490d",
+      "size": 91236
+    },
+    {
+      "_id": "image-c5dc4529ce4871bd858d8b2ece8868a42cc696f0-1086x1448-png",
+      "_rev": "Ht0yi9JJNKpK47NAqe9jqA",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "c5dc4529ce4871bd858d8b2ece8868a42cc696f0",
+      "size": 1980579
+    },
+    {
+      "_id": "image-c80b3b46a8183935179b8e2e44ddd89832f65887-3831x5746-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3g3b3",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6667246780368953,
+          "height": 5746,
+          "width": 3831
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "c80b3b46a8183935179b8e2e44ddd89832f65887",
+      "size": 9393977
+    },
+    {
+      "_id": "image-c8f1b32c34b0c4e9fd5976b6f94f97597fd98063-1086x1448-png",
+      "_rev": "Ht0yi9JJNKpK47NAqdFoAg",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "c8f1b32c34b0c4e9fd5976b6f94f97597fd98063",
+      "size": 1902539
+    },
+    {
+      "_id": "image-cad27c4206f0c47e8215397fa5302aa549803abb-334x400-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTpJ7WF",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.835,
+          "height": 400,
+          "width": 334
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "cad27c4206f0c47e8215397fa5302aa549803abb",
+      "size": 16451
+    },
+    {
+      "_id": "image-cc8f067535007836cb9a8a6db06227367a578f6c-736x920-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqc8gmA",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8,
+          "height": 920,
+          "width": 736
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "cc8f067535007836cb9a8a6db06227367a578f6c",
+      "size": 84149
+    },
+    {
+      "_id": "image-ccff4c173908417bf64613418c0e21db5045ed84-1008x1280-jpg",
+      "_rev": "Ua5TnrcSwzaDG1RdwZxZmL",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7875,
+          "height": 1280,
+          "width": 1008
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "ccff4c173908417bf64613418c0e21db5045ed84",
+      "size": 112959
+    },
+    {
+      "_id": "image-cd42453782c795ae9b38ac329fbc80bc104a3ed6-1080x1440-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGsq5Vt",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1440,
+          "width": 1080
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "cd42453782c795ae9b38ac329fbc80bc104a3ed6",
+      "size": 262421
+    },
+    {
+      "_id": "image-cd7795c8bb926e5e180f94552b7be98837a65bbc-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc3m1Mf",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "cd7795c8bb926e5e180f94552b7be98837a65bbc",
+      "size": 107488
+    },
+    {
+      "_id": "image-cdf99d0d23acb5e1c8d95ab6442d30e1e85f145c-1800x1800-jpg",
+      "_rev": "OmBwVp1uLYI43ESDc3b0en",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1800,
+          "width": 1800
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "cdf99d0d23acb5e1c8d95ab6442d30e1e85f145c",
+      "size": 207730
+    },
+    {
+      "_id": "image-d0873601da3f723afa09d0c1bb52bdc43f25ab81-655x873-webp",
+      "_rev": "EtHF71zVCmNVAqKTGt4Uxa",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "d0873601da3f723afa09d0c1bb52bdc43f25ab81",
+      "size": 32712
+    },
+    {
+      "_id": "image-d1e0b1baca3e99cf2e26df8c64d7331142eb77be-1536x1024-png",
+      "_rev": "R9dLj3QxhjzSE72fqYIoqz",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.5,
+          "height": 1024,
+          "width": 1536
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "d1e0b1baca3e99cf2e26df8c64d7331142eb77be",
+      "size": 2289450
+    },
+    {
+      "_id": "image-d3b5481290937f0e3cbf6124ccfb396f92e6c25d-1086x1448-png",
+      "_rev": "3N6pJ2SYgkS05vKV2KVwy4",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "d3b5481290937f0e3cbf6124ccfb396f92e6c25d",
+      "size": 2003409
+    },
+    {
+      "_id": "image-d518f09639989d7c47c4a77afe2c2415812c47be-3000x2003-jpg",
+      "_rev": "0yeX0eGFXeqeyiWnBj7ojP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4977533699450825,
+          "height": 2003,
+          "width": 3000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "d518f09639989d7c47c4a77afe2c2415812c47be",
+      "size": 476654
+    },
+    {
+      "_id": "image-d6bde3575597187fb54c7cbbcfabff37b2adf856-2500x3750-jpg",
+      "_rev": "hei3rGJZplwTO6XvkYwAyp",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 3750,
+          "width": 2500
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "d6bde3575597187fb54c7cbbcfabff37b2adf856",
+      "size": 984830
+    },
+    {
+      "_id": "image-d8833539e992b1f9f58550e53f702a4c036fd7e7-1920x1080-png",
+      "_rev": "3N6pJ2SYgkS05vKV2IwC89",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "d8833539e992b1f9f58550e53f702a4c036fd7e7",
+      "size": 272511
+    },
+    {
+      "_id": "image-db35ec08209294cfd2f4a1637175b63489ab496d-941x1672-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqdCrAs",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.562799043062201,
+          "height": 1672,
+          "width": 941
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "db35ec08209294cfd2f4a1637175b63489ab496d",
+      "size": 165924
+    },
+    {
+      "_id": "image-dbd6b5e4a02dcb8ff8a3a88a92212f9da8876503-1122x1402-png",
+      "_rev": "Ua5TnrcSwzaDG1RdwhG9kn",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "dbd6b5e4a02dcb8ff8a3a88a92212f9da8876503",
+      "size": 2187265
+    },
+    {
+      "_id": "image-df2e09aa2c7dce0130aca8ab0fc7c43e90ee02de-1087x1447-png",
+      "_rev": "Ht0yi9JJNKpK47NAqbyyHo",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.751209398756047,
+          "height": 1447,
+          "width": 1087
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "df2e09aa2c7dce0130aca8ab0fc7c43e90ee02de",
+      "size": 2316466
+    },
+    {
+      "_id": "image-df6ff788c847af399b1c55719f784f88fffcf871-1000x1000-jpg",
+      "_rev": "Ht0yi9JJNKpK47NAqbz8wI",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "df6ff788c847af399b1c55719f784f88fffcf871",
+      "size": 148780
+    },
+    {
+      "_id": "image-e07025f7611d9c0b8606b56c662a52e2c7852d5d-960x1280-jpg",
+      "_rev": "Ua5TnrcSwzaDG1Rdwe7qRt",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1280,
+          "width": 960
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "e07025f7611d9c0b8606b56c662a52e2c7852d5d",
+      "size": 139010
+    },
+    {
+      "_id": "image-e22d0aab7e5d82fd36a7cee993fd367e906ed55e-1000x1000-jpg",
+      "_rev": "6MSFNqwZTzE18m14nT9OcY",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "e22d0aab7e5d82fd36a7cee993fd367e906ed55e",
+      "size": 128317
+    },
+    {
+      "_id": "image-e290083759bb1968bddd82ba4156425b48c9a985-655x873-webp",
+      "_rev": "OmBwVp1uLYI43ESDc47CwX",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "e290083759bb1968bddd82ba4156425b48c9a985",
+      "size": 91424
+    },
+    {
+      "_id": "image-e29df9da69514d53175eef79836ea18de9157126-1086x1448-png",
+      "_rev": "6MSFNqwZTzE18m14nfW2L5",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "e29df9da69514d53175eef79836ea18de9157126",
+      "size": 3579393
+    },
+    {
+      "_id": "image-e3cb92cc1fa55ec0b8993d21e6a875d652264d12-4000x6000-jpg",
+      "_rev": "EtHF71zVCmNVAqKTGsyMnu",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 6000,
+          "width": 4000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "e3cb92cc1fa55ec0b8993d21e6a875d652264d12",
+      "size": 3040645
+    },
+    {
+      "_id": "image-e75c6467d085335a7a1a8a5e0bbccb809dce9669-4000x2667-jpg",
+      "_rev": "0yeX0eGFXeqeyiWnBjXScP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4998125234345707,
+          "height": 2667,
+          "width": 4000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "e75c6467d085335a7a1a8a5e0bbccb809dce9669",
+      "size": 2661023
+    },
+    {
+      "_id": "image-e77b66062a19955d105d43e46ed7ae14707a624c-384x216-png",
+      "_rev": "Ua5TnrcSwzaDG1RdwZvv33",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 216,
+          "width": 384
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "e77b66062a19955d105d43e46ed7ae14707a624c",
+      "size": 51771
+    },
+    {
+      "_id": "image-e94a748e54f2586c2eb4889d3c7b22b2bb0e568e-1024x1536-png",
+      "_rev": "ZOWx3zzltsHoBGkLU9QxrQ",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6666666666666666,
+          "height": 1536,
+          "width": 1024
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "e94a748e54f2586c2eb4889d3c7b22b2bb0e568e",
+      "size": 1949115
+    },
+    {
+      "_id": "image-ed41f8cdc099e8e2dc1c7b89edd44d2d83840713-960x1280-jpg",
+      "_rev": "6MSFNqwZTzE18m14nSz3lU",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1280,
+          "width": 960
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "ed41f8cdc099e8e2dc1c7b89edd44d2d83840713",
+      "size": 90893
+    },
+    {
+      "_id": "image-eda80b7551dc575950487831160695fe8d4afca6-1122x1402-png",
+      "_rev": "GoNk42QydZx08O7ozEoERv",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.8002853067047075,
+          "height": 1402,
+          "width": 1122
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "eda80b7551dc575950487831160695fe8d4afca6",
+      "size": 1941138
+    },
+    {
+      "_id": "image-f1c322a3db333ac0b104f0036e91c1fd66c80e0c-1440x1802-webp",
+      "_rev": "Ht0yi9JJNKpK47NAqbz1Os",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7991120976692564,
+          "height": 1802,
+          "width": 1440
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "f1c322a3db333ac0b104f0036e91c1fd66c80e0c",
+      "size": 111066
+    },
+    {
+      "_id": "image-f2e31a79a2247b041b27b96f71199007eb21fdeb-655x873-webp",
+      "_rev": "R9dLj3QxhjzSE72fqYLXb3",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.7502863688430699,
+          "height": 873,
+          "width": 655
+        }
+      },
+      "mimeType": "image/webp",
+      "sha1hash": "f2e31a79a2247b041b27b96f71199007eb21fdeb",
+      "size": 110318
+    },
+    {
+      "_id": "image-f50ca11b77a3493615662b08d27e556c0fc58600-5304x7952-jpg",
+      "_rev": "FuwBp13hBFxIBMRzTmUElH",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.6670020120724346,
+          "height": 7952,
+          "width": 5304
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "f50ca11b77a3493615662b08d27e556c0fc58600",
+      "size": 7788843
+    },
+    {
+      "_id": "image-f56cf87f5b18c2efcdaaea631d6c8afa225cb346-1920x1080-png",
+      "_rev": "xxrpXEBacuZrnva77AKsPh",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7777777777777777,
+          "height": 1080,
+          "width": 1920
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "f56cf87f5b18c2efcdaaea631d6c8afa225cb346",
+      "size": 1405789
+    },
+    {
+      "_id": "image-f5da4d971d4d2e1b9f72d80ed9e29890ad973988-1000x1000-jpg",
+      "_rev": "3N6pJ2SYgkS05vKV2L0UJh",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1000,
+          "width": 1000
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "f5da4d971d4d2e1b9f72d80ed9e29890ad973988",
+      "size": 73816
+    },
+    {
+      "_id": "image-f835068094cbe40f41d448ed1f9f4f3b0c126ece-7952x5304-jpg",
+      "_rev": "Vn2QJPGfaH47FIHKehUj3Y",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.4992458521870287,
+          "height": 5304,
+          "width": 7952
+        }
+      },
+      "mimeType": "image/jpeg",
+      "sha1hash": "f835068094cbe40f41d448ed1f9f4f3b0c126ece",
+      "size": 13952274
+    },
+    {
+      "_id": "image-fb4492c388eeb83c79dcb72aa53421c37fca8099-1672x941-png",
+      "_rev": "0yeX0eGFXeqeyiWnBiSfeP",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1.7768331562167907,
+          "height": 941,
+          "width": 1672
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "fb4492c388eeb83c79dcb72aa53421c37fca8099",
+      "size": 2218231
+    },
+    {
+      "_id": "image-febf6dfb32d234caeb8cb7cda8e615691b089d76-1254x1254-png",
+      "_rev": "GoNk42QydZx08O7ozEpbA3",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 1,
+          "height": 1254,
+          "width": 1254
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "febf6dfb32d234caeb8cb7cda8e615691b089d76",
+      "size": 1910070
+    },
+    {
+      "_id": "image-fffc1d30dd375a42c6255b6e5091931746e07192-1086x1448-png",
+      "_rev": "6MSFNqwZTzE18m14nWIA5B",
+      "_type": "sanity.imageAsset",
+      "metadata": {
+        "dimensions": {
+          "_type": "sanity.imageDimensions",
+          "aspectRatio": 0.75,
+          "height": 1448,
+          "width": 1086
+        }
+      },
+      "mimeType": "image/png",
+      "sha1hash": "fffc1d30dd375a42c6255b6e5091931746e07192",
+      "size": 2054416
+    }
+  ],
+  "drafts": null
+}

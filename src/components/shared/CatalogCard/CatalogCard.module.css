@@ -1,0 +1,42 @@
+.card {
+  border: 1px solid #d9ccc4;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+}
+.media {
+  position: relative;
+  aspect-ratio: 5 / 6;
+}
+.media img {
+  object-fit: cover;
+}
+.imageButton { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.textButton, button.details { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.caption {
+  padding: 10px 14px 14px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.caption h2 {
+  font:
+    500 22px/27px var(--font-cormorant),
+    serif;
+  margin: 0;
+}
+.caption p {
+  font:
+    500 16px/20px var(--font-manrope),
+    sans-serif;
+  margin: 0;
+}
+.details {
+  color: #641323;
+  font:
+    500 14px/20px var(--font-manrope),
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

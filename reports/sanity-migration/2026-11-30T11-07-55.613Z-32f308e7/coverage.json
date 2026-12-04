@@ -1,0 +1,2205 @@
+{
+  "schema": {
+    "home": {
+      "text": [
+        "hero.eyebrow",
+        "hero.title",
+        "hero.description",
+        "hero.handwritten",
+        "hero.alt",
+        "services.flowers.title",
+        "services.flowers.description",
+        "services.flowers.alt",
+        "services.balloons.title",
+        "services.balloons.description",
+        "services.balloons.alt",
+        "services.weddings.title",
+        "services.weddings.description",
+        "services.weddings.alt",
+        "mood.eyebrow",
+        "mood.title",
+        "mood.description",
+        "moods.romantic.title",
+        "moods.romantic.alt",
+        "moods.bright.title",
+        "moods.bright.alt",
+        "moods.natural.title",
+        "moods.natural.alt",
+        "custom.eyebrow",
+        "custom.title",
+        "custom.description",
+        "custom.alt",
+        "extras.title",
+        "extras.description",
+        "extras.balloons.title",
+        "extras.balloons.alt",
+        "extras.card.title",
+        "extras.card.alt",
+        "extras.chocolates.title",
+        "extras.chocolates.alt",
+        "meet.eyebrow",
+        "meet.title",
+        "meet.description",
+        "meet.handwritten",
+        "meet.alt",
+        "events.eyebrow",
+        "events.title",
+        "events.description",
+        "events.alt",
+        "labels.shopBouquets",
+        "labels.letOlaChoose",
+        "labels.servicesLabel",
+        "labels.viewAllBouquets",
+        "labels.viewBouquet",
+        "labels.moodRailLabel",
+        "labels.letOlaCreate",
+        "labels.aboutOla",
+        "labels.exploreEvents"
+      ],
+      "images": [
+        "hero.photo",
+        "services.flowers.photo",
+        "services.balloons.photo",
+        "services.weddings.photo",
+        "services.weddingsMobile",
+        "moods.romantic.photo",
+        "moods.bright.photo",
+        "moods.natural.photo",
+        "custom.photo",
+        "extras.balloons.photo",
+        "extras.card.photo",
+        "extras.chocolates.photo",
+        "meet.photo",
+        "events.photo"
+      ],
+      "unsupported": []
+    },
+    "about": {
+      "text": [
+        "hero.eyebrow",
+        "hero.title",
+        "hero.body",
+        "hero.handwritten",
+        "hero.alt",
+        "story.eyebrow",
+        "story.title",
+        "story.paragraph1",
+        "story.paragraph2",
+        "story.signature",
+        "story.imageAlt",
+        "principles.item1.label",
+        "principles.item2.label",
+        "principles.item3.label",
+        "principles.item4.label",
+        "style.eyebrow",
+        "style.title",
+        "style.body",
+        "style.alt1",
+        "style.alt2",
+        "style.alt3",
+        "why.eyebrow",
+        "why.title",
+        "why.body",
+        "why.imageOverlay",
+        "why.imageAlt",
+        "why.reason1.title",
+        "why.reason1.description",
+        "why.reason2.title",
+        "why.reason2.description",
+        "why.reason3.title",
+        "why.reason3.description",
+        "why.reason4.title",
+        "why.reason4.description",
+        "cta.eyebrow",
+        "cta.title",
+        "cta.body",
+        "cta.imageOverlay",
+        "cta.imageAlt",
+        "labels.ourStory",
+        "labels.exploreBouquets",
+        "labels.messageUs",
+        "labels.principlesLabel"
+      ],
+      "images": [
+        "hero.photo",
+        "story.photo",
+        "style.photo1",
+        "style.photo2",
+        "style.photo3",
+        "why.photo",
+        "cta.photo"
+      ],
+      "unsupported": []
+    },
+    "weddings": {
+      "text": [
+        "hero.title",
+        "hero.lead",
+        "hero.body",
+        "hero.handwritten",
+        "hero.imageAlt",
+        "categories.weddings.title",
+        "categories.weddings.description",
+        "categories.weddings.imageAlt",
+        "categories.private.title",
+        "categories.private.description",
+        "categories.private.imageAlt",
+        "categories.corporate.title",
+        "categories.corporate.description",
+        "categories.corporate.imageAlt",
+        "categories.rentals.title",
+        "categories.rentals.description",
+        "categories.rentals.imageAlt",
+        "approach.eyebrow",
+        "approach.title",
+        "approach.body",
+        "approach.imageAlt",
+        "process.eyebrow",
+        "process.title",
+        "process.step1.title",
+        "process.step1.description",
+        "process.step2.title",
+        "process.step2.description",
+        "process.step3.title",
+        "process.step3.description",
+        "process.step4.title",
+        "process.step4.description",
+        "inspiration.eyebrow",
+        "inspiration.title",
+        "inspiration.ceremony.caption",
+        "inspiration.ceremony.imageAlt",
+        "inspiration.dinner.caption",
+        "inspiration.dinner.imageAlt",
+        "inspiration.engagement.caption",
+        "inspiration.engagement.imageAlt",
+        "inspiration.gathering.caption",
+        "inspiration.gathering.imageAlt",
+        "cta.eyebrow",
+        "cta.title",
+        "cta.body",
+        "cta.handwritten",
+        "cta.imageAlt",
+        "labels.home",
+        "labels.planEvent",
+        "labels.ourProcess",
+        "labels.discussEvent",
+        "labels.contactWhatsapp",
+        "labels.categoriesLabel"
+      ],
+      "images": [
+        "hero.photo",
+        "categories.weddings.photo",
+        "categories.private.photo",
+        "categories.corporate.photo",
+        "categories.rentals.photo",
+        "approach.photo",
+        "inspiration.ceremony.photo",
+        "inspiration.dinner.photo",
+        "inspiration.engagement.photo",
+        "inspiration.gathering.photo"
+      ],
+      "unsupported": []
+    },
+    "balloons": {
+      "text": [
+        "pageTitle",
+        "hero.title",
+        "hero.titleTablet",
+        "hero.titleDesktop",
+        "hero.body",
+        "hero.imageAlt",
+        "categories.sets.title",
+        "categories.sets.description",
+        "categories.sets.imageAlt",
+        "categories.balloons.title",
+        "categories.balloons.description",
+        "categories.balloons.imageAlt",
+        "categories.gifts.title",
+        "categories.gifts.description",
+        "categories.gifts.imageAlt",
+        "categories.personalised.title",
+        "categories.personalised.description",
+        "categories.personalised.imageAlt",
+        "favourites.eyebrow",
+        "favourites.title",
+        "favourites.blush.title",
+        "favourites.blush.imageAlt",
+        "favourites.birthday.title",
+        "favourites.birthday.imageAlt",
+        "favourites.colourful.title",
+        "favourites.colourful.imageAlt",
+        "favourites.neutral.title",
+        "favourites.neutral.imageAlt",
+        "personalisation.eyebrow",
+        "personalisation.title",
+        "personalisation.body",
+        "personalisation.imageAlt",
+        "personalisation.chocolates.title",
+        "personalisation.chocolates.imageAlt",
+        "personalisation.teddy.title",
+        "personalisation.teddy.imageAlt",
+        "personalisation.card.title",
+        "personalisation.card.imageAlt",
+        "personalisation.personalisation.title",
+        "personalisation.personalisation.imageAlt",
+        "cta.title",
+        "cta.body",
+        "cta.imageAlt",
+        "labels.home",
+        "labels.exploreSets",
+        "labels.categoriesLabel",
+        "labels.enquire",
+        "labels.askSets",
+        "labels.createGift"
+      ],
+      "images": [
+        "hero.photo",
+        "categories.sets.photo",
+        "categories.balloons.photo",
+        "categories.gifts.photo",
+        "categories.personalised.photo",
+        "favourites.blush.photo",
+        "favourites.birthday.photo",
+        "favourites.colourful.photo",
+        "favourites.neutral.photo",
+        "personalisation.photo",
+        "personalisation.chocolates.photo",
+        "personalisation.teddy.photo",
+        "personalisation.card.photo",
+        "personalisation.personalisation.photo",
+        "cta.photo"
+      ],
+      "unsupported": []
+    },
+    "bouquets": {
+      "text": [
+        "breadcrumb",
+        "title",
+        "subtitle",
+        "body",
+        "script",
+        "explore",
+        "heading",
+        "all",
+        "soft",
+        "bright",
+        "natural",
+        "statement",
+        "cardSoft",
+        "cardNatural",
+        "cardPeachy",
+        "cardWild",
+        "cardSunset",
+        "cardLavender",
+        "cardGarden",
+        "cardBeauty",
+        "enquire",
+        "pending",
+        "customEyebrow",
+        "customTitle",
+        "customBody",
+        "customAction",
+        "seasonalEyebrow",
+        "seasonalTitle",
+        "seasonalBody",
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "images": [
+        "hero",
+        "selector1",
+        "selector2",
+        "selector3",
+        "selector4",
+        "selector5",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7",
+        "card8",
+        "custom",
+        "seasonal",
+        "seasonalSpring",
+        "seasonalSummer",
+        "seasonalAutumn",
+        "seasonalWinter"
+      ],
+      "unsupported": []
+    },
+    "contact": {
+      "text": [
+        "home",
+        "page",
+        "heroTitle",
+        "heroBody",
+        "heroAction",
+        "heroScript",
+        "geoEyebrow",
+        "geoTitle",
+        "geoBody",
+        "row1Title",
+        "row1Body",
+        "row2Title",
+        "row2Body",
+        "row3Title",
+        "row3Body",
+        "panelEyebrow",
+        "panelTitle",
+        "panelBody",
+        "panelAction",
+        "topic1Title",
+        "topic1Body",
+        "topic2Title",
+        "topic2Body",
+        "topic3Title",
+        "topic3Body",
+        "processEyebrow",
+        "processTitle",
+        "step1Title",
+        "step1Body",
+        "step2Title",
+        "step2Body",
+        "step3Title",
+        "step3Body",
+        "step4Title",
+        "step4Body",
+        "caption",
+        "faqEyebrow",
+        "faqTitle",
+        "q1",
+        "a1",
+        "q2",
+        "a2",
+        "q3",
+        "a3",
+        "q4",
+        "a4",
+        "q5",
+        "a5",
+        "q6",
+        "a6",
+        "q7",
+        "a7"
+      ],
+      "images": [
+        "hero.photo",
+        "geography.photo",
+        "question.photo",
+        "custom.photo",
+        "events.photo",
+        "editorial.photo"
+      ],
+      "unsupported": []
+    }
+  },
+  "localOnly": [
+    {
+      "page": "home",
+      "locale": "en",
+      "localPath": "viewMoodBouquet",
+      "cmsPath": null,
+      "value": "View bouquet: {mood}",
+      "status": "CODE_OWNED_UI",
+      "reason": "UI interpolation has no CMS field"
+    },
+    {
+      "page": "home",
+      "locale": "ru",
+      "localPath": "viewMoodBouquet",
+      "cmsPath": null,
+      "value": "Посмотреть букет: {mood}",
+      "status": "CODE_OWNED_UI",
+      "reason": "UI interpolation has no CMS field"
+    },
+    {
+      "page": "home",
+      "locale": "sr",
+      "localPath": "viewMoodBouquet",
+      "cmsPath": null,
+      "value": "Pogledajte buket: {mood}",
+      "status": "CODE_OWNED_UI",
+      "reason": "UI interpolation has no CMS field"
+    }
+  ],
+  "seo": [
+    {
+      "page": "home",
+      "locale": "en",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "en",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "en",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "ru",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "ru",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "ru",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "sr",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "sr",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "home",
+      "locale": "sr",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "en",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "en",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "en",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "ru",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "ru",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "ru",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "sr",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "sr",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "about",
+      "locale": "sr",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "en",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "en",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "en",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "ru",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "ru",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "ru",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "sr",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "sr",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "weddings",
+      "locale": "sr",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "en",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "en",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "en",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "ru",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "ru",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "ru",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "sr",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "sr",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "balloons",
+      "locale": "sr",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "en",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "en",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "en",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "ru",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "ru",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "ru",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "sr",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "sr",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "bouquets",
+      "locale": "sr",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "en",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "en",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "en",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "ru",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "ru",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "ru",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "sr",
+      "field": "title",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": "src/app/[locale]/layout.tsx: inherited site.name; no per-page SEO title",
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "sr",
+      "field": "description",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    },
+    {
+      "page": "contact",
+      "locale": "sr",
+      "field": "ogImage",
+      "status": "BLOCKED_SCHEMA",
+      "localSource": null,
+      "reason": "No SEO schema slot or six-page metadata reader. No description/OG source; no generated business copy."
+    }
+  ],
+  "sharedEditorial": [
+    {
+      "locale": "en",
+      "path": "NotFound.eyebrow",
+      "value": "ERROR 404",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "NotFound.title",
+      "value": "This page is\nout of bloom.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "NotFound.body",
+      "value": "We couldn’t find the page you’re looking for. Let’s find you something lovely instead.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "NotFound.home",
+      "value": "Back to home",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "NotFound.explore",
+      "value": "Explore bouquets",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "NotFound.signature",
+      "value": "back to beautiful",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.catalog",
+      "value": "Catalogue",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.bouquets",
+      "value": "Bouquets",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.balloons",
+      "value": "Balloons & Gifts",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.events",
+      "value": "Weddings & Events",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.about",
+      "value": "About",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.eventsShort",
+      "value": "Weddings",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.contact",
+      "value": "Contact",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.location",
+      "value": "Montenegro",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.order",
+      "value": "Order via WhatsApp",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.language",
+      "value": "Language",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.open",
+      "value": "Open navigation",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.close",
+      "value": "Close navigation",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.navigation",
+      "value": "Main navigation",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.skip",
+      "value": "Skip to content",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.brandCaption",
+      "value": "FLORAL STUDIO",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Navigation.previewEnquire",
+      "value": "Enquire",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.description",
+      "value": "Floral studio in Montenegro.\nFlowers, balloons and thoughtful moments.",
+      "status": "UNMAPPED_EDITORIAL",
+      "reason": "Shared editorial footer has no existing CMS document/slot"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.explore",
+      "value": "OLA services",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.studio",
+      "value": "Studio and enquiries",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.bouquets",
+      "value": "Bouquets",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.balloons",
+      "value": "Balloons & Gifts",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.events",
+      "value": "Weddings & Events",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.about",
+      "value": "About OLA",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.contact",
+      "value": "Contact",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.enquiry",
+      "value": "Message us on WhatsApp",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Footer.language",
+      "value": "Language",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Enquiry.unavailable",
+      "value": "WhatsApp enquiries are not available yet: the studio contact has not been configured.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.name",
+      "value": "Editorial preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.title",
+      "value": "Draft preview — not published",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.exit",
+      "value": "Exit preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.fallback",
+      "value": "Incomplete draft: same-language published/local fallback fields",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.configuration",
+      "value": "Preview configuration missing. No draft loaded.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.unavailable",
+      "value": "Draft unavailable. Showing published/local content; edits are not visible.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "CmsPreview.alts",
+      "value": "Image descriptions",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.name",
+      "value": "Editorial preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.title",
+      "value": "Draft preview — not published",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.exit",
+      "value": "Exit preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.fallbackPrefix",
+      "value": "Incomplete draft:",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.fallbackSuffix",
+      "value": "fields show same-language published/local fallback",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.configuration",
+      "value": "Preview configuration missing. No draft content loaded.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "HomePreview.unavailable",
+      "value": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.countLabel",
+      "value": "Cart items: {count}",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.title",
+      "value": "Cart",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.close",
+      "value": "Close",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.empty",
+      "value": "Your cart is empty",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.quantity",
+      "value": "Quantity",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.quote",
+      "value": "Price on request",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.order",
+      "value": "Order with operator",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "en",
+      "path": "Cart.unavailable",
+      "value": "Ordering is not available yet",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "NotFound.eyebrow",
+      "value": "ОШИБКА 404",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "NotFound.title",
+      "value": "Эта страница\nне цветёт.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "NotFound.body",
+      "value": "Мы не нашли страницу, которую вы ищете. Давайте найдём для вас что-нибудь прекрасное.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "NotFound.home",
+      "value": "На главную",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "NotFound.explore",
+      "value": "Посмотреть букеты",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "NotFound.signature",
+      "value": "назад к прекрасному",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.catalog",
+      "value": "Каталог",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.bouquets",
+      "value": "Букеты",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.balloons",
+      "value": "Шары и подарки",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.events",
+      "value": "Свадьбы и события",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.about",
+      "value": "О студии",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.eventsShort",
+      "value": "Свадьбы",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.contact",
+      "value": "Контакты",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.location",
+      "value": "Черногория",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.order",
+      "value": "Заказать в WhatsApp",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.language",
+      "value": "Язык",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.open",
+      "value": "Открыть навигацию",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.close",
+      "value": "Закрыть навигацию",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.navigation",
+      "value": "Основная навигация",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.skip",
+      "value": "Перейти к содержимому",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.brandCaption",
+      "value": "FLORAL STUDIO",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Navigation.previewEnquire",
+      "value": "Enquire",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.description",
+      "value": "Цветочная студия в Черногории.\nЦветы, шары и особенные моменты.",
+      "status": "UNMAPPED_EDITORIAL",
+      "reason": "Shared editorial footer has no existing CMS document/slot"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.explore",
+      "value": "Услуги OLA",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.studio",
+      "value": "Студия и обращения",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.bouquets",
+      "value": "Букеты",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.balloons",
+      "value": "Шары и подарки",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.events",
+      "value": "Свадьбы и события",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.about",
+      "value": "О студии OLA",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.contact",
+      "value": "Контакты",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.enquiry",
+      "value": "Написать в WhatsApp",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Footer.language",
+      "value": "Язык",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Enquiry.unavailable",
+      "value": "Обращения в WhatsApp пока недоступны: контакт студии ещё не настроен.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.name",
+      "value": "Редакторский предпросмотр",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.title",
+      "value": "Предпросмотр черновика — не опубликован",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.exit",
+      "value": "Выйти из предпросмотра",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.fallback",
+      "value": "Неполный черновик: поля из опубликованной/локальной версии на том же языке",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.configuration",
+      "value": "Предпросмотр не настроен. Черновик не загружен.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.unavailable",
+      "value": "Черновик недоступен. Показана опубликованная/локальная версия; правки не видны.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "CmsPreview.alts",
+      "value": "Описания изображений",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.name",
+      "value": "Editorial preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.title",
+      "value": "Draft preview — not published",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.exit",
+      "value": "Exit preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.fallbackPrefix",
+      "value": "Incomplete draft:",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.fallbackSuffix",
+      "value": "fields show same-language published/local fallback",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.configuration",
+      "value": "Preview configuration missing. No draft content loaded.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "HomePreview.unavailable",
+      "value": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.countLabel",
+      "value": "Товаров в корзине: {count}",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.title",
+      "value": "Корзина",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.close",
+      "value": "Закрыть",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.empty",
+      "value": "Корзина пуста",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.quantity",
+      "value": "Количество",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.quote",
+      "value": "Цена по запросу",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.order",
+      "value": "Заказать у оператора",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "ru",
+      "path": "Cart.unavailable",
+      "value": "Заказ пока недоступен",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "NotFound.eyebrow",
+      "value": "GREŠKA 404",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "NotFound.title",
+      "value": "Ova stranica\nne cveta.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "NotFound.body",
+      "value": "Ne možemo da pronađemo stranicu koju tražite. Hajde da pronađemo nešto lepo za vas.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "NotFound.home",
+      "value": "Nazad na početnu",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "NotFound.explore",
+      "value": "Istražite bukete",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "NotFound.signature",
+      "value": "nazad lepoti",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.catalog",
+      "value": "Katalog",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.bouquets",
+      "value": "Buketi",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.balloons",
+      "value": "Baloni i pokloni",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.events",
+      "value": "Venčanja i događaji",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.about",
+      "value": "O studiju",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.eventsShort",
+      "value": "Venčanja",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.contact",
+      "value": "Kontakt",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.location",
+      "value": "Crna Gora",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.order",
+      "value": "Poručite putem WhatsApp‑a",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.language",
+      "value": "Jezik",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.open",
+      "value": "Otvori navigaciju",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.close",
+      "value": "Zatvori navigaciju",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.navigation",
+      "value": "Glavna navigacija",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.skip",
+      "value": "Pređi na sadržaj",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.brandCaption",
+      "value": "FLORAL STUDIO",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Navigation.previewEnquire",
+      "value": "Enquire",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.description",
+      "value": "Cvetni studio u Crnoj Gori.\nCveće, baloni i posebni trenuci.",
+      "status": "UNMAPPED_EDITORIAL",
+      "reason": "Shared editorial footer has no existing CMS document/slot"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.explore",
+      "value": "Usluge OLA studija",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.studio",
+      "value": "Studio i upiti",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.bouquets",
+      "value": "Buketi",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.balloons",
+      "value": "Baloni i pokloni",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.events",
+      "value": "Venčanja i događaji",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.about",
+      "value": "O studiju OLA",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.contact",
+      "value": "Kontakt",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.enquiry",
+      "value": "Pišite nam na WhatsApp",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Footer.language",
+      "value": "Jezik",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Enquiry.unavailable",
+      "value": "WhatsApp upiti još nisu dostupni: kontakt studija još nije podešen.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.name",
+      "value": "Urednički pregled",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.title",
+      "value": "Pregled nacrta — nije objavljeno",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.exit",
+      "value": "Izađi iz pregleda",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.fallback",
+      "value": "Nepotpun nacrt: polja iz objavljene/lokalne verzije na istom jeziku",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.configuration",
+      "value": "Pregled nije podešen. Nacrt nije učitan.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.unavailable",
+      "value": "Nacrt nije dostupan. Prikazana je objavljena/lokalna verzija; izmene nisu vidljive.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "CmsPreview.alts",
+      "value": "Opisi slika",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.name",
+      "value": "Editorial preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.title",
+      "value": "Draft preview — not published",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.exit",
+      "value": "Exit preview",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.fallbackPrefix",
+      "value": "Incomplete draft:",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.fallbackSuffix",
+      "value": "fields show same-language published/local fallback",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.configuration",
+      "value": "Preview configuration missing. No draft content loaded.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "HomePreview.unavailable",
+      "value": "Draft could not be loaded or has invalid identity. Showing published/local content; edits are NOT visible.",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.countLabel",
+      "value": "Proizvoda u korpi: {count}",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.title",
+      "value": "Korpa",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.close",
+      "value": "Zatvori",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.empty",
+      "value": "Vaša korpa je prazna",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.quantity",
+      "value": "Količina",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.quote",
+      "value": "Cena na upit",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.order",
+      "value": "Naručite kod operatera",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    },
+    {
+      "locale": "sr",
+      "path": "Cart.unavailable",
+      "value": "Naručivanje još nije dostupno",
+      "status": "CODE_OWNED_UI",
+      "reason": "Shared UI outside six editorial singletons; not imported"
+    }
+  ],
+  "decorativeAlts": [
+    {
+      "page": "bouquets",
+      "path": "hero",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "selector1",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "selector2",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "selector3",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "selector4",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "selector5",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card1",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card2",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card3",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card4",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card5",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card6",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card7",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "card8",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "custom",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "seasonal",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "seasonalSpring",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "seasonalSummer",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "seasonalAutumn",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "bouquets",
+      "path": "seasonalWinter",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "contact",
+      "path": "hero.photo",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "contact",
+      "path": "geography.photo",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "contact",
+      "path": "question.photo",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "contact",
+      "path": "custom.photo",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "contact",
+      "path": "events.photo",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    },
+    {
+      "page": "contact",
+      "path": "editorial.photo",
+      "status": "INTENTIONAL_DECORATIVE_EMPTY",
+      "value": "",
+      "reason": "Current component/source uses empty alt; no missing localized alt to invent"
+    }
+  ],
+  "unsupported": []
+}

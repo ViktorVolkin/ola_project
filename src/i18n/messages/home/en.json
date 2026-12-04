@@ -1,0 +1,86 @@
+{
+  "shopBouquets": "Choose a bouquet",
+  "letOlaChoose": "Explore balloons",
+  "viewAllBouquets": "View all bouquets",
+  "viewBouquet": "Order in this style",
+  "viewMoodBouquet": "View bouquet: {mood}",
+  "letOlaCreate": "Let OLA create",
+  "aboutOla": "About OLA",
+  "exploreEvents": "Discuss event decor",
+  "servicesLabel": "Flowers, balloons and events",
+  "moodRailLabel": "Bouquets by mood",
+  "content": {
+    "hero": {
+      "eyebrow": "FLOWERS & BALLOONS",
+      "title": "Flowers and balloons for special moments",
+      "description": "Bespoke bouquets, balloons and event decor. Made in Budva, delivered along the Montenegrin coast.",
+      "handwritten": "More than just flowers",
+      "alt": "A florist holding a pink bouquet beside rose-gold balloons, with Montenegro’s coast behind her."
+    },
+    "services": {
+      "flowers": {
+        "title": "Flowers",
+        "description": "Bespoke bouquets for gifts and special occasions",
+        "alt": "Pink peonies, roses and small seasonal flowers."
+      },
+      "balloons": {
+        "title": "Balloons & Gifts",
+        "description": "Helium balloons, personalised arrangements and surprises",
+        "alt": "Pink and rose-gold balloons, including a clear balloon filled with confetti."
+      },
+      "weddings": {
+        "title": "Weddings & Events",
+        "description": "Floral styling and event decor in Montenegro",
+        "alt": "A flower-decorated wedding setting overlooking the sea and mountains."
+      }
+    },
+    "mood": {
+      "eyebrow": "POPULAR THIS SEASON",
+      "title": "Flowers\nby mood.",
+      "description": "Choose a style you love. We’ll select flowers, colours and wrapping to suit the occasion and your budget.\n"
+    },
+    "moods": {
+      "romantic": {
+        "title": "Soft & Romantic",
+        "alt": "A soft pink bouquet of peonies and roses."
+      },
+      "bright": {
+        "title": "Bright & Joyful",
+        "alt": "A colourful bouquet with pink, peach and cream flowers."
+      },
+      "natural": {
+        "title": "Natural & Airy",
+        "alt": "An airy bouquet of white daisies and cream roses with green foliage."
+      }
+    },
+    "custom": {
+      "eyebrow": "LET OLA CREATE",
+      "title": "Not sure what\nto choose?",
+      "description": "Tell us who the bouquet is for, the occasion and your budget. We’ll help you choose flowers and wrapping.",
+      "alt": "A pink and peach bouquet beside a wrapped gift box."
+    },
+    "extras": {
+      "title": "Make it more personal",
+      "description": "Add balloons, a greeting card with your message or a sweet treat to your bouquet.",
+      "balloons": "Balloons",
+      "card": "Greeting card",
+      "chocolates": "Chocolates",
+      "balloonAlt": "Rose-gold balloons for a gift.",
+      "cardAlt": "A greeting card and envelope with pink ribbon.",
+      "chocolateAlt": "An open box of assorted chocolates."
+    },
+    "meet": {
+      "eyebrow": "MEET OLA",
+      "title": "A floral studio\nin Montenegro.",
+      "description": "Floral arrangements and event decor in Montenegro.\n\nWe carefully select flowers, colours and details to make every order reflect your wishes.\n\n",
+      "handwritten": "Flowers made\nwith love",
+      "alt": "A florist arranging flowers in a sunlit studio."
+    },
+    "events": {
+      "eyebrow": "WEDDINGS & EVENTS",
+      "title": "Floral decor for weddings and events",
+      "description": "We create floral arrangements for wedding ceremonies, festive tables and special events in Montenegro.\n\nWe plan the decor around the venue, your chosen style and your wishes.",
+      "alt": "A celebration table with flowers and candles overlooking Montenegro’s coastline."
+    }
+  }
+}

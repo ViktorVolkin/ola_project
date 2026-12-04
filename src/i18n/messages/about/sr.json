@@ -1,0 +1,81 @@
+{
+  "ourStory": "Naša priča",
+  "exploreBouquets": "Pogledajte bukete",
+  "messageUs": "Razgovarajmo o porudžbini",
+  "principlesLabel": "Naši principi",
+  "content": {
+    "hero": {
+      "eyebrow": "O OLA STUDIJU",
+      "title": "Upoznajte OLA Floral Studio",
+      "body": "Cvetni studio u Budvi u kome nastaju autorski buketi, baloni i dekoracija za posebne događaje.\n\nVolimo prirodnu lepotu cveća, skladne kombinacije i detalje koji svaku porudžbinu čine jedinstvenom.",
+      "handwritten": "Više od samog\ncveća",
+      "alt": "Cvetna scena sa buketom i mekim prirodnim svetlom."
+    },
+    "story": {
+      "eyebrow": "NAŠA PRIČA",
+      "title": "Iza svakog buketa stoji osoba",
+      "paragraphs": [
+        "Zovem se Olga i kreiram cvetne aranžmane u OLA Floral Studio u Crnoj Gori.\n\nZa mene nije važno samo napraviti lep buket, već razumeti kome je namenjen, koje osećanje želite da prenesete i koji će detalji poklon učiniti posebnim.",
+        "U OLA studiju možete poručiti autorski buket, cvetni aranžman, balone ili cvetnu dekoraciju za događaj.\n\nO svakoj porudžbini razgovaramo pojedinačno, uzimajući u obzir vaše želje, povod i budžet."
+      ],
+      "signature": "Crna Gora\nu svakom\nbuketu",
+      "imageAlt": "Prirodan cvetni aranžman u svetlom prostoru."
+    },
+    "principles": [
+      {
+        "label": "Sezonsko cveće"
+      },
+      {
+        "label": "Pažnja prema detaljima"
+      },
+      {
+        "label": "Individualni dizajn"
+      },
+      {
+        "label": "Lični pristup"
+      }
+    ],
+    "style": {
+      "eyebrow": "NAŠ STIL",
+      "title": "Prirodno. Savremeno. S ljubavlju.",
+      "body": "U našim buketima spajaju se nežne nijanse, prirodne teksture i savremeno pakovanje. Volimo aranžmane u kojima svaki cvet izgleda prirodno, a svi detalji se međusobno dopunjuju.",
+      "imageAlts": [
+        "Izražajno sezonsko cveće u stilu OLA studija.",
+        "Pažljivo cvetno pakovanje i detalji.",
+        "Lagano i prozračno cveće prirodnog izgleda."
+      ]
+    },
+    "why": {
+      "eyebrow": "ZAŠTO OLA",
+      "title": "Zašto izabrati OLA",
+      "body": "Boja, forma i tekstura spajaju se u aranžmanima koji deluju promišljeno i lično.",
+      "imageOverlay": "Cveće za\nposebna\nmesta",
+      "imageAlt": "Cvetni aranžman za posebno mesto.",
+      "reasons": [
+        {
+          "title": "Individualni pristup",
+          "description": "Aranžman prilagođavamo povodu, vašim željama i budžetu."
+        },
+        {
+          "title": "Pažljivo osmišljen stil",
+          "description": "Usklađujemo cveće, nijanse i pakovanje u jedinstvenu celinu."
+        },
+        {
+          "title": "Dostava duž primorja",
+          "description": "Radimo u Budvi i organizujemo dostavu u dogovoreni grad."
+        },
+        {
+          "title": "Cveće i pokloni",
+          "description": "Buketu možete dodati balone, čestitku ili slatki poklon."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "KREIRAJMO ZAJEDNO",
+      "title": "Hajde da zajedno stvorimo nešto posebno",
+      "body": "Recite nam kome je cveće namenjeno, koji je povod i koje nijanse volite. Predložićemo aranžmane prema vašim željama i budžetu.",
+      "imageOverlay": "Posebni trenuci\npočinju ovde",
+      "imageAlt": "Cveće za poseban trenutak."
+    }
+  }
+}

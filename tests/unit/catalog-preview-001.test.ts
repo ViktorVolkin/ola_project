@@ -1,0 +1,66 @@
+// @vitest-environment jsdom
+import {act, createElement, type ReactNode} from "react";
+import {createRoot} from "react-dom/client";
+import {expect, it, vi} from "vitest";
+import {cartStore} from "@/components/shared/CartState/cartStore";
+vi.mock("@/components/shared/Slider/Slider", () => ({Slider: ({children}: {children: ReactNode}) => createElement("div", {"data-slider": "yes"}, children)}));
+import {CatalogProductGrid} from "@/components/widgets/CatalogCollection/CatalogProductGrid";
+const labels = {addToCart:"Add", added:"Added", limit:"Limit", unavailable:"Unavailable", quantity:"Quantity", closePreview:"Close", galleryPrevious:"Previous", galleryNext:"Next", galleryPage:"Image {{index}}", videoUnavailable:"Video unavailable"};
+const image = {src:"/rose.jpg", position:"70% 40%"};
+const product = {id:"p", title:"Rose", slug:"rose", category:"bouquets" as const, priceCents:1200, image, imageAlt:"Rose", description:"Description", images:[{type:"image" as const,image,alt:"Rose"}]};
+const card = {id:"p",title:"Rose",image:image.src,imagePosition:image.position,imageAlt:"Rose",value:"€12",detailsLabel:"Details",item:{productId:"p",variantId:null,quantity:1,title:"Rose",image:image.src,unitPriceCents:1200},available:true,product};
+it("opens a real dialog, adds selected quantity and restores focus", async () => {
+  Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
+  localStorage.clear(); cartStore.getState().clearCart(); await cartStore.persist.rehydrate();
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host);
+  await act(async () => root.render(createElement(CatalogProductGrid,{cards:[card],labels})));
+  expect(host.querySelector('a[href*="/catalog/"]')).toBeNull();
+  const details = [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === "Details");
+  expect(details).toBeDefined();
+  details!.focus();
+  await act(async () => details!.click());
+  expect(document.querySelector('[role="dialog"]')!.textContent).toContain("Description");
+  await act(async () => (document.querySelector('[aria-label="Close"]') as HTMLElement).click());
+  // Radix restores focus after unmount asynchronously. Wait for that contract
+  // before opening another dialog, rather than racing its scheduled restoration.
+  await vi.waitFor(() => expect(document.activeElement).toBe(details));
+  const trigger = host.querySelector<HTMLButtonElement>('[aria-label="Details: Rose"]')!; trigger.focus();
+  await act(async () => trigger.click());
+  const dialog = document.querySelector('[role="dialog"]')!;
+  expect(dialog.textContent).toContain("Description"); expect(dialog.querySelector('[data-slider]')).toBeNull();
+  const input = dialog.querySelector<HTMLInputElement>('input')!;
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+  await act(async () => {setter.call(input,"3"); input.dispatchEvent(new Event("input",{bubbles:true})); input.dispatchEvent(new Event("change",{bubbles:true}));});
+  await act(async () => [...dialog.querySelectorAll("button")].find(x => x.textContent === "Add")!.click());
+  expect(cartStore.getState().items[0].quantity).toBe(3);
+  await act(async () => (dialog.querySelector('[aria-label="Close"]') as HTMLElement).click());
+  expect(document.querySelector('[role="dialog"]')).toBeNull();
+  await vi.waitFor(() => expect(document.activeElement).toBe(trigger));
+  await act(async () => trigger.click());
+  expect(document.querySelector<HTMLInputElement>('[role="dialog"] input')!.value).toBe("1");
+  await act(async () => document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true})));
+  await act(async () => root.unmount()); host.remove();
+});
+it("standalone add stays outside the dialog; gallery and cap use the selected product", async () => {
+  Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
+  localStorage.clear(); cartStore.getState().clearCart(); await cartStore.persist.rehydrate();
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host);
+  const multi = {...card, product:{...product, images:[...product.images, {type:"image" as const,image:{...image, src:"/other.jpg"}, alt:"Other"}]}};
+  await act(async () => root.render(createElement(CatalogProductGrid,{cards:[multi],labels})));
+  await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Add: Rose"]')!.click());
+  expect(document.querySelector('[role="dialog"]')).toBeNull();
+  expect(cartStore.getState().items[0].quantity).toBe(1);
+  await act(async () => cartStore.getState().setQuantity("p", null, 98));
+  await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Details: Rose"]')!.click());
+  const dialog = document.querySelector('[role="dialog"]')!;
+  expect(dialog.querySelector('[data-slider]')).not.toBeNull();
+  const input = dialog.querySelector<HTMLInputElement>('input')!;
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+  await act(async () => {setter.call(input,"3"); input.dispatchEvent(new Event("input",{bubbles:true})); input.dispatchEvent(new Event("change",{bubbles:true}));});
+  await act(async () => [...dialog.querySelectorAll("button")].find(x => x.textContent === "Add")!.click());
+  expect(cartStore.getState().items[0].quantity).toBe(99);
+  expect(dialog.textContent).toContain("Limit");
+  await act(async () => document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true})));
+  expect(document.querySelector('[role="dialog"]')).toBeNull();
+  await act(async () => root.unmount()); host.remove();
+});

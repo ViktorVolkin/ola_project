@@ -1,0 +1,84 @@
+.section {
+  background: #faf7f2;
+  color: #241e1b;
+  scroll-margin-top: 96px;
+}
+.section:focus-visible, .card:focus-visible {
+  outline: 2px solid #641323;
+  outline-offset: 4px;
+}
+
+.inspiration {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: clamp(32px, 4.4444vw, 64px);
+}
+.heading {
+  margin: 0;
+  color: #655c56;
+  font: 500 12px/18px var(--font-manrope), sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3.125vw, 24px);
+}
+.card {
+  min-width: 0;
+  border: 1px solid #d9ccc4;
+  border-radius: 4px;
+  scroll-margin-top: 96px;
+}
+.photo {
+  position: relative;
+  height: calc(clamp(200px, calc(49.0196vw + 23.5294px), 400px) - clamp(0px, calc(5.9524vw - 45.7143px), 40px));
+}
+.photo a { display: block; height: 100%; }
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px 4px 0 0;
+}
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: clamp(12px, 2.0833vw, 16px);
+}
+.title {
+  margin: 0;
+  font: 500 clamp(18px, calc(.9804vw + 14.4706px), 22px)/clamp(22px, calc(.9804vw + 18.4706px), 26px) var(--font-cormorant), serif;
+  text-wrap: pretty;
+}
+.action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0 24px;
+  border: 1px solid #d9ccc4;
+  border-radius: 24px;
+  background: transparent;
+  color: #655c56;
+  font: 500 14px/20px var(--font-manrope), sans-serif;
+  text-align: left;
+}
+.action svg { flex: none; }
+@media (max-width: 600px) {
+  /* Native mobile caption is a 150px SPACE_BETWEEN plane; treat it as
+     a minimum so translated titles and actions can grow without clipping. */
+  .card { display: flex; flex-direction: column; }
+  .caption { box-sizing: border-box; flex: 1; min-block-size: 150px; justify-content: space-between; }
+  .action { gap: 8px; padding: 0; border: 0; }
+}
+@media (min-width: 1200px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
