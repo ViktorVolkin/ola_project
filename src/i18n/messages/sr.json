@@ -1,4 +1,7 @@
 {
+  "HomeSliderUI": {
+    "paginationBullet": "Idi na slajd {index}"
+  },
   "NotFound": {
     "eyebrow": "GREŠKA 404",
     "title": "Ova stranica\nne cveta.",

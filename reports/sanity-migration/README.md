@@ -1,6 +1,8 @@
-# Sanity migration report index
+# Sanity migration report index — historical, planner retired
 
-## Current corrected proposal — independent re-review pending
+The owner retired the migration planner and the separate content diff/sync maintenance commands after the Sanity-first transition. The report entries below are **historical**; they do not advertise a supported command or authorize CMS/content changes. Historical report data is preserved unchanged.
+
+## Historical corrected proposal — superseded
 
 - Full Russian outcome/proposal: `../../docs/qa/quality/sanity-content-migration-001/correction-1/RESULT.md`.
 - Frozen explicit dry-run: `2026-11-30T14-32-41.674Z-f6ee8225/plan.json`.

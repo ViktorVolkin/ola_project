@@ -6,6 +6,7 @@ import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {listInventory} from './suite-inventory.mjs';
 import {selection, playwrightArgs, runGroups} from './suite-controls.mjs';
+import {copySourceInputs} from './source-export.mjs';
 
 const root = process.cwd();
 const {mode, options, selected} = selection(process.argv.slice(2));
@@ -29,9 +30,6 @@ if (realpathSync(parent) !== path.join(realpathSync(root),path.relative(root,par
 const run=mkdtempSync(path.join(parent,'run-'));
 const work=path.join(run,'source'); mkdirSync(work);
 console.log(`Task-owned run: ${run}`);
-const excluded = new Set(['node_modules','.next','test-results','.git','.local-tools','.npmrc']);
-function allowed(src) {const b=path.basename(src); return !excluded.has(b) && !b.startsWith('.env');}
-function copy(name) {mkdirSync(path.dirname(path.join(work,name)),{recursive:true}); cpSync(path.join(root,name),path.join(work,name),{recursive:true,filter:allowed,errorOnExist:true,force:false});}
 function manifest(dir, result={}) {
   for (const entry of readdirSync(dir,{withFileTypes:true})) {
     const f=path.join(dir,entry.name);
@@ -43,7 +41,7 @@ function manifest(dir, result={}) {
 }
 let before;
 try {
-  for (const p of ['src','public','tests','package.json','package-lock.json','next.config.ts','tsconfig.json','next-env.d.ts','vitest.config.mts','scripts/model-quality-summary.mjs','docs/assets-manifest.json','docs/design/balloons-intake.json']) copy(p);
+  copySourceInputs(root, work);
   before=manifest(work); writeFileSync(path.join(run,'inputs.json'),JSON.stringify(before,null,2));
   for (const [file,hash] of Object.entries(before)) if (createHash('sha256').update(readFileSync(path.join(root,file))).digest('hex') !== hash) throw new Error(`Input changed during export: ${file}`);
   symlinkSync(path.join(root,'node_modules'),path.join(work,'node_modules'),'dir');

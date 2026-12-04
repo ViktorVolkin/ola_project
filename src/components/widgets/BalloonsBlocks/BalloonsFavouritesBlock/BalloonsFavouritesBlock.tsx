@@ -2,7 +2,7 @@ import { VerticalCard } from "@/components/shared/VerticalCard";
 import type { BalloonsContent } from "@/content/types/balloons";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
-import { Link } from "@/i18n/navigation";
+
 import { BalloonsPhoto } from "../BalloonsPhoto/BalloonsPhoto";
 import type {BalloonsImages} from "@/content/sanity/balloons";
 import {BalloonsEditable, type BalloonsEditing} from "../balloonsEditing";
@@ -14,14 +14,14 @@ export function BalloonsFavouritesBlock({
 
   setsSubject,
   images, editing,
-  browseLabel,
+
 }: {
   content: BalloonsContent["favourites"];
   askLabel: string;
 
   setsSubject: string;
   images: BalloonsImages; editing: BalloonsEditing;
-  browseLabel: string;
+
 }) {
   return (
     <section
@@ -50,26 +50,23 @@ export function BalloonsFavouritesBlock({
           {content.items.map((item) => (
             <VerticalCard
               key={item.id}
+              href={{pathname: "/catalog", query: {category: "balloons", collection: `balloons-favourite-${item.id}`}}}
+              linkLabel={item.title}
               className={styles.card}
               captionClassName={styles.caption}
               image={
-                <Link href={{pathname: "/catalog", query: {category: "balloons", collection: `balloons-favourite-${item.id}`}}} aria-label={`${browseLabel}: ${item.title}`}><BalloonsPhoto
+                <BalloonsPhoto
                                 kind={item.id}
                                 image={images[item.id]} annotation={editing(`favourites.${item.id}.photo`, true)}
                                 alt={item.imageAlt}
                                 sizes="(min-width: 1280px) 302px, 50vw"
                                 className={styles.photo}
-                              /></Link>
+                              />
               }
               title={
-                <h3 className={styles.title}><Link href={{pathname: "/catalog", query: {category: "balloons", collection: `balloons-favourite-${item.id}`}}}><BalloonsEditable attribute={editing(`favourites.${item.id}.title`)}>{item.title}</BalloonsEditable></Link></h3>
+                <h3 className={styles.title}><BalloonsEditable attribute={editing(`favourites.${item.id}.title`)}>{item.title}</BalloonsEditable></h3>
               }
-              action={
-                <Link className={styles.enquire} href={{pathname: "/catalog", query: {category: "balloons", collection: `balloons-favourite-${item.id}`}}}>
-                                  {browseLabel}
-                                  <span className={styles.visuallyHidden}> — {item.title}</span>
-                                </Link>
-              }
+
             />
           ))}
         </ul>

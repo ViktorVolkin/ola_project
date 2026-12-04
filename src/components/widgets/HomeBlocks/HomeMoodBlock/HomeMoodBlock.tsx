@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { getTranslations } from "next-intl/server";
 import { Slider } from "@/components/shared/Slider";
 import { Container } from "@/components/shared/Container/Container";
 import Image from "next/image";
@@ -16,7 +17,7 @@ import { homeHeadingIds } from "../HomeCommon/headingIds";
 import { homeEditing, HomeEditable } from "../HomeCommon/homeEditing";
 
 export async function HomeMoodBlock({ content, moods, labels, images }: HomeMoodBlockProps) {
-  const field = await homeEditing();
+  const [field, t] = await Promise.all([homeEditing(), getTranslations("HomeSliderUI")]);
   return (
     <Container as="section" className={styles.mood} aria-labelledby={homeHeadingIds.mood}>
       <div className={clsx(common.editorial, styles.moodIntro)}>
@@ -46,7 +47,8 @@ export async function HomeMoodBlock({ content, moods, labels, images }: HomeMood
         aria-label={labels.moodRailLabel}
         slidesPerView={1.2}
         spaceBetween={16}
-        pagination={{ clickable: true }}
+        pagination={{ clickable: true, enabled: true }}
+        a11y={{ paginationBulletMessage: t("paginationBullet", { index: "{{index}}" }) }}
         breakpoints={{
           600: {
             slidesPerView: 3,

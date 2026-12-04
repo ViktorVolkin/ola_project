@@ -10,6 +10,13 @@ import {previewPath} from "@/content/sanity/preview-policy";
 import en from "@/i18n/messages/catalog/en.json";
 import ru from "@/i18n/messages/catalog/ru.json";
 import sr from "@/i18n/messages/catalog/sr.json";
+import {bouquetLabels, balloonLabels} from "../fixtures/catalog-editorial";
+
+vi.mock("server-only", () => ({}));
+vi.mock("@/content/sanity/fetch", async () => {
+  const {BOUQUETS_QUERY, BALLOONS_QUERY} = await import("@/content/sanity/queries");
+  return {CmsContentError: class extends Error {}, fetchPublished: async (query: string) => query === BOUQUETS_QUERY ? bouquetLabels : query === BALLOONS_QUERY ? balloonLabels : {min:100,max:200}};
+});
 
 import enCommon from "@/i18n/messages/en.json";
 import ruCommon from "@/i18n/messages/ru.json";
@@ -173,6 +180,8 @@ describe("shared catalog preview indicator", () => {
         cards: [],
         pagination,
         query,
+        options: [],
+        priceDomain: null,
       };
 
       for (const preview of [false, true]) {

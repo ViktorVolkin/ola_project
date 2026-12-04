@@ -1,4 +1,8 @@
-# Content diff
+# RETIRED — Content diff
+
+The owner retired `content:diff` after the Sanity-first transition. The executable and its dedicated tests were removed; the text below is historical, not operational guidance. `mapping.json` remains solely as a shared fixture used by active parser/schema tests. Historical report data and prior source/test bytes in the ignored task QA archive are preserved. No CMS operation was executed during retirement.
+
+## Historical documentation (superseded)
 
 Run from the repository root on the project's supported Node version:
 

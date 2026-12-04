@@ -1,12 +1,12 @@
 import { defineType } from "sanity";
-import { localized, section, photo } from "../shared/fields.js";
+import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo } from "../shared/fields.js";
 
 export const weddingsPage = defineType({
   name: "weddingsPage",
   title: "Weddings & events / Свадьбы и события / Venčanja i događaji",
   type: "document",
   description:
-    "Existing editorial content only. Optional independent EN/RU/SR fields and shared photos; missing fields retain same-language defaults. Actions and destinations remain code-owned.",
+    "Existing editorial content only. All EN/RU/SR text and shared photos are required; no website defaults. Actions and destinations remain code-owned.",
   groups: ["hero", "categories", "approach", "process", "inspiration", "cta", "labels"].map(
     (name, index) => ({
       name,

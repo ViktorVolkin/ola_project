@@ -1,4 +1,7 @@
 {
+  "HomeSliderUI": {
+    "paginationBullet": "Go to slide {index}"
+  },
   "NotFound": {
     "eyebrow": "ERROR 404",
     "title": "This page is\nout of bloom.",

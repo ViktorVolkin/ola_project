@@ -1,11 +1,11 @@
 import { defineType } from "sanity";
-import { localized, section, photo } from "../shared/fields.js";
+import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo } from "../shared/fields.js";
 
 export const contactPage = defineType({
   name: "contactPage",
   title: "Contact / Контакты / Kontakt",
   type: "document",
-  description: "EN/RU/SR text fields and six shared photos. Missing values use website defaults.",
+  description: "All EN/RU/SR text fields and six shared photos are required; no website defaults.",
   groups: [
     { name: "hero", title: "1 · Introduction", default: true },
     { name: "geography", title: "2 · Location & date" },

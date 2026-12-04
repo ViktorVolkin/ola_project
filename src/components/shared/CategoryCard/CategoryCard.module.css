@@ -7,6 +7,8 @@
   overflow: hidden;
 }
 
+.fullCard { display: flex; flex: 1; min-width: 0; color: inherit; text-decoration: none; cursor: pointer; }
+.fullCard:focus-visible { outline: 2px solid var(--color-wine); outline-offset: -2px; }
 .photo a { position: absolute; inset: 0; }
 .photo {
   position: relative;

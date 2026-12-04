@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { bouquetCards, bouquetImages } from "@/content/bouquets";
 import { BouquetsHero } from "@/components/widgets/BouquetBlocks/BouquetsHero/BouquetsHero";
 import { BouquetsInspiration } from "@/components/widgets/BouquetBlocks/BouquetsInspiration/BouquetsInspiration";
@@ -13,7 +13,7 @@ import {requireCmsImage} from "@/content/sanity/image";
 
 export default async function BouquetsPage() {
   const locale = await getLocale();
-  const t = await getTranslations("Catalog");
+
   const { content, images, source, preview } = await resolveBouquetsContent(locale);
   const editing = createPageEditing({
     documentId: "bouquetsPage",
@@ -87,7 +87,7 @@ export default async function BouquetsPage() {
           imageEdit: editing.image(`card${index + 1}`),
           title: content[cardKeys[index]],
           titleEdit: editing.text(cardKeys[index]),
-          actionLabel: t("browseCollection"),
+
         }))}
 
       />

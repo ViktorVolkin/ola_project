@@ -3,7 +3,7 @@ import { collectionCategories, isCollectionId, type CollectionId } from "@/conte
 
 export type CatalogSort = "price-asc" | "price-desc" | "newest" | "name-asc";
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
-export type CatalogQuery = { filters: CatalogFilters; sort: CatalogSort; page: string | undefined };
+export type CatalogQuery = { filters: CatalogFilters; sort: CatalogSort; page: string | undefined; invalid?: true };
 
 // URL prices are euros; filters passed to Sanity are integer cents.
 function price(value: string | string[] | undefined): number | undefined {
@@ -18,12 +18,27 @@ function price(value: string | string[] | undefined): number | undefined {
 export function parseCatalogQuery(params: CatalogSearchParams): CatalogQuery {
   const category = params.category;
   const sort = params.sort;
+  const tokens = typeof params.collections === "string" ? params.collections.split(",") : [];
+  const collections = tokens.length && tokens.every(isCollectionId) && new Set(tokens).size === tokens.length ? tokens as CollectionId[] : undefined;
+  const validCategory = category === "bouquets" || category === "balloons" || category === "gifts";
+  const minPrice = price(params.minPrice), maxPrice = price(params.maxPrice);
+  const invalid = (category !== undefined && !validCategory) ||
+    (params.collection !== undefined && !isCollectionId(params.collection)) ||
+    (params.collections !== undefined && !collections) ||
+    (params.collection !== undefined && params.collections !== undefined) ||
+    (isCollectionId(params.collection) && validCategory && collectionCategories[params.collection] !== category) ||
+    (!!collections && validCategory && collections.some(id => collectionCategories[id] !== category)) ||
+    (params.minPrice !== undefined && minPrice === undefined) ||
+    (params.maxPrice !== undefined && maxPrice === undefined) ||
+    (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice);
   return {
+    ...(invalid ? {invalid: true as const} : {}),
     filters: {
       category: category === "bouquets" || category === "balloons" || category === "gifts" ? category : undefined,
       collection: isCollectionId(params.collection) && (category === undefined || collectionCategories[params.collection] === category) ? params.collection : undefined,
-      minPrice: price(params.minPrice),
-      maxPrice: price(params.maxPrice),
+      ...(collections ? {collections} : {}),
+      minPrice,
+      maxPrice,
     },
     sort: sort === "price-desc" || sort === "newest" || sort === "name-asc" ? sort : "price-asc",
     page: typeof params.page === "string" && /^[1-9]\d*$/.test(params.page) && Number.isSafeInteger(Number(params.page)) ? params.page : undefined,
@@ -40,6 +55,7 @@ export function catalogQueryParams(query: CatalogQuery, overrides: { category?: 
   if (category) result.category = category;
   const collection = overrides.collection === undefined ? query.filters.collection : overrides.collection;
   if (collection && (overrides.category === undefined || (category && collectionCategories[collection] === category))) result.collection = collection;
+  if (query.filters.collections?.length) result.collections = query.filters.collections.join(",");
   if (query.filters.minPrice !== undefined) result.minPrice = euros(query.filters.minPrice);
   if (query.filters.maxPrice !== undefined) result.maxPrice = euros(query.filters.maxPrice);
   const sort = overrides.sort ?? query.sort;

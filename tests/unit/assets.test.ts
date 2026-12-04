@@ -1,15 +1,26 @@
 import {createHash} from "node:crypto";
-import {existsSync, readFileSync} from "node:fs";
+import {existsSync, readFileSync, readdirSync} from "node:fs";
 import {resolve} from "node:path";
 import {expect, test} from "vitest";
 
-test("supplied development assets exist in the checkout and match the manifest", () => {
-  const manifestPath = resolve("docs/assets-manifest.json");
+// This baseline records the approved current checkout, not a historical or rights audit.
+// Re-evaluate and explicitly update it only when an asset change is approved.
+test("current checkout assets exist and match the versioned integrity baseline", () => {
+  const manifestPath = resolve("tests/fixtures/assets-manifest.json");
   expect(existsSync(manifestPath), "Asset manifest must ship with the project").toBe(true);
   const manifest: {path: string; bytes: number; sha256: string}[] =
     JSON.parse(readFileSync(manifestPath, "utf8"));
   expect(manifest.length).toBeGreaterThan(0);
   expect(new Set(manifest.map((asset) => asset.path)).size).toBe(manifest.length);
+  function collect(directory: string): string[] {
+    return readdirSync(resolve("public", directory), {withFileTypes: true}).flatMap((entry) => {
+      const name = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) return collect(name);
+      if (!entry.isFile()) throw new Error(`Unexpected non-file asset: ${name}`);
+      return [name];
+    });
+  }
+  expect(collect("assets").sort()).toEqual(manifest.map((asset) => asset.path).sort());
 
   for (const asset of manifest) {
     expect(asset.path).toMatch(/^assets\//);

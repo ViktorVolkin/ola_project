@@ -1,6 +1,8 @@
 .card {
   min-width: 0;
 }
+.fullCard { display: flex; flex: 1; flex-direction: column; height: 100%; color: inherit; text-decoration: none; cursor: pointer; }
+.fullCard:focus-visible { outline: 2px solid var(--color-wine); outline-offset: -2px; }
 .photo {
   position: relative;
 }

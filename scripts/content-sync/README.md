@@ -1,4 +1,8 @@
-# Published Sanity → local JSON (one way)
+# RETIRED — Published Sanity → local JSON sync
+
+The owner retired `content:sync` after the Sanity-first transition. The executable, its exclusive helpers and dedicated tests were removed; the text below is historical, not operational guidance or authorization to write. Historical report/approval data and prior source/test bytes in the ignored task QA archive are preserved. No CMS or local-content operation was executed during retirement.
+
+## Historical documentation (superseded)
 
 ```sh
 npm run content:sync -- --locale ru --dry-run

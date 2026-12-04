@@ -1,5 +1,5 @@
 import { defineType } from "sanity";
-import { localized, section, photo, editorial, card } from "../shared/fields.js";
+import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo, photo as optionalPhoto, editorial, card } from "../shared/fields.js";
 
 const groups = [
   { name: "hero", title: "1 · Welcome / Первый экран", default: true },
@@ -16,7 +16,7 @@ export const homePage = defineType({
   title: "Home page / Главная / Početna",
   type: "document",
   description:
-    "Edit texts and photos through Home preview or section forms. Fields are optional; missing values use the website defaults. Languages are independent, and photos are shared.",
+    "Edit texts and photos through Home preview or section forms. Used text requires EN, RU and SR; used shared photos are required. No website defaults. The legacy mobile weddings photo is unused and optional.",
   groups,
   fields: [
     section("hero", "Hero", [...editorial(true), photo("photo", "Hero photo")]),
@@ -24,7 +24,7 @@ export const homePage = defineType({
       card("flowers", "Flowers"),
       card("balloons", "Balloons and gifts"),
       card("weddings", "Weddings and events"),
-      photo("weddingsMobile", "Weddings photo on mobile"),
+      optionalPhoto("weddingsMobile", "Weddings photo on mobile"),
     ]),
     section("mood", "Mood introduction", editorial(false, false)),
     section("moods", "Mood cards", [

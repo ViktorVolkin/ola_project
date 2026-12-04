@@ -1,12 +1,12 @@
 import { defineType } from "sanity";
-import { localized, photo } from "../shared/fields.js";
+import { editorialLocalized as localized, editorialPhoto as photo, localized as optionalLocalized, photo as optionalPhoto } from "../shared/fields.js";
 
 export const bouquetsPage = defineType({
   name: "bouquetsPage",
   title: "Bouquets / Букеты / Buketi",
   type: "document",
   description:
-    "Listing content including hero. Optional EN/RU/SR text and shared photos; missing values retain same-language defaults. Links and card availability remain code-owned.",
+    "Listing content including hero. Used EN/RU/SR text and shared photos are required; no website defaults. Legacy filter labels, pending label, selectors and seasonal montage are unused and optional. Links and card availability remain code-owned.",
   groups: [
     { name: "hero", title: "Hero" },
     { name: "listing", title: "Listing" },
@@ -49,7 +49,7 @@ export const bouquetsPage = defineType({
       "summer",
       "autumn",
       "winter",
-    ].map((name) => ({ ...localized(name, name), group: "listing" })),
+    ].map((name) => ({ ...(["all", "soft", "bright", "natural", "statement", "pending"].includes(name) ? optionalLocalized(name, name) : localized(name, name)), group: "listing" })),
     ...[
       "selector1",
       "selector2",
@@ -65,14 +65,14 @@ export const bouquetsPage = defineType({
       "card7",
       "card8",
       "custom",
-    ].map((name) => ({ ...photo(name, name), group: "listing" })),
+    ].map((name) => ({ ...(name.startsWith("selector") ? optionalPhoto(name, name) : photo(name, name)), group: "listing" })),
     ...[
       ["seasonal", "Seasonal fallback montage (optional)"],
       ["seasonalSpring", "Spring photo"],
       ["seasonalSummer", "Summer photo"],
       ["seasonalAutumn", "Autumn photo"],
       ["seasonalWinter", "Winter photo"],
-    ].map(([name, title]) => ({ ...photo(name, title), group: "listing" })),
+    ].map(([name, title]) => ({ ...(name === "seasonal" ? optionalPhoto(name, title) : photo(name, title)), group: "listing" })),
   ],
   preview: {
     prepare: () => ({ title: "OLA · Bouquets", subtitle: "EN · RU · SR — listing and hero" }),

@@ -7,7 +7,7 @@ vi.mock("@/content/sanity/preview-client", () => ({previewClient: () => state.co
 import {client} from "@/content/sanity/client";
 import {fetchDraft, fetchPublished} from "@/content/sanity/fetch";
 import {resolveCatalogContent, resolveProductContent} from "@/content/sanity/products";
-import {CATALOG_COUNT_QUERY, CATALOG_ITEMS_QUERY, PRODUCT_QUERY} from "@/content/sanity/queries";
+import {CATALOG_COUNT_QUERY, CATALOG_ITEMS_QUERY, PRODUCT_QUERY, BOUQUETS_QUERY, BALLOONS_QUERY, CATALOG_PRICE_DOMAIN_QUERY} from "@/content/sanity/queries";
 import type {CatalogItemQueryResult, CatalogItemsQueryResult} from "@/content/sanity/query-results";
 import {parseCatalogQuery} from "@/content/catalogQuery";
 
@@ -56,6 +56,36 @@ beforeEach(() => {
 });
 
 describe("cookie-owned product transport integration", () => {
+  it.each(["en", "ru", "sr"] as const)("paginates filtered multi-collection count through published and draft adapters in %s", async locale => {
+    const fixtures = Array.from({length: 28}, (_, i) => ({...product,
+      _id:`p${String(i).padStart(2,"0")}`, slug:{current:`product-${i}`},
+      category:i % 2 ? "balloons" : "bouquets", active:i !== 25,
+      collections:[i % 2 ? "balloons-category-sets" : "bouquet-natural-airy"],
+      priceCents:i < 26 ? 1200 : i === 26 ? 1199 : 1301,
+    }));
+    dataset = fixtures;
+    const filters = {collections:["bouquet-natural-airy","balloons-category-sets"] as const, minPrice:1200,maxPrice:1300};
+    for (const draft of [false,true]) {
+      state.draft=draft;
+      const mutable = {...filters,collections:[...filters.collections]};
+      const first=await resolveCatalogContent(locale,"1",mutable,"price-asc");
+      const second=await resolveCatalogContent(locale,"2",mutable,"price-asc");
+      const third=await resolveCatalogContent(locale,"3",mutable,"price-asc");
+      const expected=fixtures.filter(x => (draft || x.active) && x.priceCents>=1200 && x.priceCents<=1300).map(x=>x._id).sort();
+      expect(first.total).toBe(expected.length);expect(second.total).toBe(expected.length);expect(third.total).toBe(expected.length);
+      expect([...first.items,...second.items,...third.items].map(x=>x.id)).toEqual(expected);
+      expect(first.items).toHaveLength(12);expect(second.items).toHaveLength(12);
+      expect(third.pagination.page).toBe(3);
+    }
+  });
+  it("keeps editorial and price metadata on the unauthenticated cached published reader even in preview", async () => {
+    state.draft = true;
+    for (const q of [BOUQUETS_QUERY, BALLOONS_QUERY, CATALOG_PRICE_DOMAIN_QUERY]) {
+      await fetchPublished(q);
+      expect(client.fetch).toHaveBeenLastCalledWith(q, {}, expect.objectContaining({perspective:"published",stega:false,next:{revalidate:60}}));
+    }
+    expect(state.privateFetch).not.toHaveBeenCalled();
+  });
   it.each(["en", "ru", "sr"] as const)("keeps anonymous %s published and active with complete params and DTO", async locale => {
     // URL data cannot enable Draft Mode or request inactive content.
     const parsed = parseCatalogQuery({draft: "true", includeInactive: "true", perspective: "drafts"});

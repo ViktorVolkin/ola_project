@@ -47,6 +47,6 @@ describe("URL normalization", () => {
     expect(parseCatalogQuery({minPrice: value}).filters.minPrice).toBeUndefined();
   });
   it("rejects duplicate parameters and accepts zero", () => {
-    expect(parseCatalogQuery({category: ["gifts", "gifts"], minPrice: "0", sort: ["newest"], page: ["2"]})).toEqual({filters: {category: undefined, minPrice: 0, maxPrice: undefined}, sort: "price-asc", page: undefined});
+    expect(parseCatalogQuery({category: ["gifts", "gifts"], minPrice: "0", sort: ["newest"], page: ["2"]})).toMatchObject({invalid: true, filters: {minPrice: 0}, sort: "price-asc", page: undefined});
   });
 });

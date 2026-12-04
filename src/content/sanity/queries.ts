@@ -36,7 +36,7 @@ export const CATALOG_ITEMS_QUERY = defineQuery(`
     _type == "product" &&
     (active == true || $includeInactive == true) &&
     ($category == null || category == $category) &&
-    ($collection == null || $collection in coalesce(collections, [])) &&
+    ($collection == null || count(coalesce(collections, [])[@ in string::split($collection, ",")]) > 0) &&
     ($minPrice == null || priceCents >= $minPrice) &&
     ($maxPrice == null || priceCents <= $maxPrice)
   ]
@@ -65,11 +65,16 @@ export const CATALOG_COUNT_QUERY = defineQuery(`
     _type == "product" &&
     (active == true || $includeInactive == true) &&
     ($category == null || category == $category) &&
-    ($collection == null || $collection in coalesce(collections, [])) &&
+    ($collection == null || count(coalesce(collections, [])[@ in string::split($collection, ",")]) > 0) &&
     ($minPrice == null || priceCents >= $minPrice) &&
     ($maxPrice == null || priceCents <= $maxPrice)
   ])
 `);
+// Published active product domain, independent of the current selection.
+export const CATALOG_PRICE_DOMAIN_QUERY = defineQuery(`{
+  "min": math::min(*[_type == "product" && active == true && priceCents >= 0].priceCents),
+  "max": math::max(*[_type == "product" && active == true && priceCents >= 0].priceCents)
+}`);
 export const PRODUCT_QUERY = defineQuery(`
   *[_type == "product" && slug.current == $slug && (active == true || $includeInactive == true)][0]{
     _id, _type, title, description, images[]{..., _type == "video" => {"fileAsset": asset->{url, mimeType}}}, category, priceCents,
@@ -89,6 +94,7 @@ export type PageQuery = keyof PageQueryResults;
 export type PageQueryResult<Q extends PageQuery> = PageQueryResults[Q];
 
 export interface PublishedQueryResults extends PageQueryResults {
+  [CATALOG_PRICE_DOMAIN_QUERY]: {min: number | null; max: number | null};
   [PRODUCT_QUERY]: CatalogItemQueryResult | null;
   [CATALOG_ITEMS_QUERY]: CatalogItemsQueryResult;
   [CATALOG_COUNT_QUERY]: CatalogCountQueryResult;
@@ -101,6 +107,7 @@ export type PublishedQueryResult<Q extends PublishedQuery> = PublishedQueryResul
 // Official installed SDK query registry: direct and wrapped fetch share types.
 declare module "@sanity/client" {
   interface SanityQueries {
+    [CATALOG_PRICE_DOMAIN_QUERY]: {min: number | null; max: number | null};
     [PRODUCT_QUERY]: CatalogItemQueryResult | null;
     [HOME_QUERY]: PageQueryResult<typeof HOME_QUERY>;
     [ABOUT_QUERY]: PageQueryResult<typeof ABOUT_QUERY>;

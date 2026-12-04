@@ -1,4 +1,8 @@
-# Local → Sanity: stage-one migration planner
+# RETIRED — local JSON → Sanity migration planner
+
+The owner retired this planner after the move to Sanity-first. `content:migrate` is no longer supported and its implementation and dedicated Node test were removed from active source, not repaired or executed. The earlier missing-core test failure remains historical evidence. The text below is preserved as **historical documentation only**; its commands and proposals are not operational guidance or permission to write/publish. Exact prior bytes are retained in the task's ignored local QA archive `docs/qa/quality/current-project-audit-001/r4-retirement/before/`; historical reports remain untouched. The owner also retired `content:diff` and `content:sync`.
+
+## Historical stage-one planner documentation (superseded)
 
 ```sh
 npm run content:migrate

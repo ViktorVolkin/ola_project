@@ -118,7 +118,8 @@ describe("catalog product Studio schema", () => {
       "balloons",
       "gifts",
     ]);
-    expect(field(fields, "active").initialValue).toBe(false);
+    // New products default visible only after a separate publication action.
+    expect(field(fields, "active").initialValue).toBe(true);
     const collections = field(fields, "collections");
     expect(collections.of[0].options.list.map((item: {value: string}) => item.value).sort()).toEqual(Object.keys(collectionCategories).sort());
     expect(validations(collections).required).toBe(false);

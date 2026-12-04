@@ -1,4 +1,7 @@
 {
+  "HomeSliderUI": {
+    "paginationBullet": "Перейти к слайду {index}"
+  },
   "NotFound": {
     "eyebrow": "ОШИБКА 404",
     "title": "Эта страница\nне цветёт.",

@@ -1,5 +1,9 @@
 # OLA — текущее состояние проекта
 
+## Content maintenance retirement — на независимой проверке
+
+По решению владельца после перехода на Sanity-first команды `content:migrate`, `content:diff` и `content:sync` выведены из поддерживаемого npm-интерфейса; их эксклюзивные реализации и тесты удалены из активного дерева, исходные bytes сохранены в локальном QA-архиве. Общая mapping-фикстура, используемая действующими parser/schema тестами, сохранена; исторические отчёты и планы не изменялись. Это снятие поддержки, а не исправление прежнего missing-core или разрешение на CMS/content writes. Итоговые проверки и обязательный independent Supervisor review: `docs/qa/quality/current-project-audit-001/r4-retirement/FINAL.md`. AUDIT-R3 корзина и PDP-404-R1 остаются открыты; GUI/live Studio не подтверждены.
+
 ## 2026-12-02 — Product gallery media: technical PASS, owner gates pending
 
 Actual [Sol review-1 FAIL](docs/qa/quality/product-gallery-media-001/supervisor-review-1.md) сохранён: native-valid пустой poster отвергал продукт. После узкой коррекции actual [review-2](docs/qa/quality/product-gallery-media-001/supervisor-review-2.md) — bounded technical **PASS**, MEDIA-R1 P2 RESOLVED; 24 synthetic GROQ/parser combinations и 21 compiled SDK cases PASS. Retained root lint/typecheck/build и 73 файла/1694 unit tests PASS; Studio lint/typecheck/native PASS, Studio build reused по 21 идентичному source-файлу. Build `ZE4VvdKK4AUkEMXa9vcVl`. Это не приёмка функции/release: browser geometry/focus/codecs/audio/playback BLOCKED private-address denial, live Studio и Designer unverified, Node24 не тестировался; HIGH no-JS PDP-404-R1 FAIL OPEN/out of scope. CMS publish/deploy не выполнялись. [Executor result](docs/qa/quality/product-gallery-media-001/RESULT.md).

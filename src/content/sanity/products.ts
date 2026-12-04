@@ -178,7 +178,7 @@ export async function resolveCatalogContent(
   const params = {
     includeInactive: draft,
     category: filters.category ?? null,
-    collection: filters.collection ?? null,
+    collection: filters.collections?.join(",") ?? filters.collection ?? null,
     minPrice: filters.minPrice ?? null,
     maxPrice: filters.maxPrice ?? null,
   };

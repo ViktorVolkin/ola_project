@@ -6,6 +6,7 @@ import {Link} from "@/i18n/navigation";
 export type CategoryCardProps = {
   href?: ComponentProps<typeof Link>["href"];
   linkLabel?: string;
+  fullCard?: boolean;
   image: {
     src: ImageProps["src"];
     alt: string;
@@ -14,5 +15,5 @@ export type CategoryCardProps = {
   };
   title: ReactNode;
   description: ReactNode;
-  action: ReactNode;
+  action?: ReactNode;
 };

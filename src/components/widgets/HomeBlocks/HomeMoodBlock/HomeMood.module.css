@@ -41,10 +41,17 @@
       clamp(0px, calc(75vw - 576px), 504px)
   );
 }
-.moodRail {
+.mood > .moodRail {
   flex: 954 1 0;
   min-width: min(100%, 700px);
   padding: 4px 4px 32px;
+}
+/* Swiper's full-width pagination box overlaps the expanded link hit area. */
+.moodRail :global(.swiper-pagination) {
+  pointer-events: none;
+}
+.moodRail :global(.swiper-pagination-bullet) {
+  pointer-events: auto;
 }
 .moodCard {
   min-width: 0;
@@ -92,8 +99,48 @@
   .textLink { transition: color 160ms ease; }
 }
 
+@media (width < 600px) {
+  .mood > .moodRail {
+    padding-bottom: 4px;
+  }
+  /* Let the full link box contribute to the tallest slide's flow height. */
+  .textLink {
+    margin-bottom: 0;
+  }
+  /* Swiper's default 100% wrapper height otherwise pushes the row outside
+     the clipped slider when pagination participates in normal flow. */
+  .moodRail :global(.swiper-wrapper) {
+    height: auto;
+  }
+  /* Reserve a separate row after the slides, including wrapped translations. */
+  .moodRail :global(.swiper-pagination.swiper-pagination-horizontal) {
+    position: static;
+    display: flex;
+    justify-content: center;
+  }
+  .moodRail :global(.swiper-pagination.swiper-pagination-horizontal) :global(.swiper-pagination-bullet) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+  }
+  .moodRail :global(.swiper-pagination-bullet)::before {
+    content: "";
+    width: var(--swiper-pagination-bullet-size);
+    height: var(--swiper-pagination-bullet-size);
+    border-radius: 50%;
+    background: var(--swiper-pagination-bullet-inactive-color);
+  }
+  .moodRail :global(.swiper-pagination-bullet-active)::before {
+    background: var(--swiper-pagination-color);
+  }
+}
+
 @media (min-width: 600px) {
-  .moodRail {
+  .mood > .moodRail {
     padding-bottom: 4px;
   }
 }

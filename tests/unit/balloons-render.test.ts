@@ -24,8 +24,8 @@ describe("Balloons synthetic server render", () => {
     const html = renderToStaticMarkup(createElement(Fragment, null,
       createElement(BalloonsPreviewStatus, {locale, preview: {error: null}, content: data.content, editing}),
       createElement(BalloonsHeroBlock, {content: data.content.hero, pageTitle: data.content.pageTitle, homeLabel: "home", exploreLabel: "explore", images: data.images, editing}),
-      createElement(BalloonsCategoriesBlock, {items: data.content.categories, images: data.images, editing, label: "categories", browseLabel: "browse"}),
-      createElement(BalloonsFavouritesBlock, {content: data.content.favourites, images: data.images, editing, askLabel: "ask", setsSubject: "ask", browseLabel: "browse"}),
+      createElement(BalloonsCategoriesBlock, {items: data.content.categories, images: data.images, editing, label: "categories"}),
+      createElement(BalloonsFavouritesBlock, {content: data.content.favourites, images: data.images, editing, askLabel: "ask", setsSubject: "ask"}),
       createElement(BalloonsPersonalisationBlock, {content: data.content.personalisation, images: data.images, editing, enquireLabel: "enquire"}),
       createElement(BalloonsCtaBlock, {content: data.content.cta, images: data.images, editing, actionLabel: "create", subject: "create"})
     ));
@@ -33,7 +33,7 @@ describe("Balloons synthetic server render", () => {
     for (const path of [`hero.title.${locale}`, `categories.sets.title.${locale}`, `favourites.neutral.imageAlt.${locale}`, `personalisation.teddy.title.${locale}`, `cta.imageAlt.${locale}`, `labels.createGift.${locale}`, "hero.photo", "personalisation.photo"]) expect(html).toContain(`path=${path};`);
     for (const path of data.fallbackPaths) expect(html).toContain(`path=${path};`);
     expect(html).toContain("object-position:75% 40%");
-    expect(html).toContain("browse");
+    expect(html).not.toContain("browse");
   });
   it("omits public annotations", () => {expect(balloonsEditing("en", false)("hero.title")).toBeUndefined();});
 });

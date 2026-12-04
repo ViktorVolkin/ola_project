@@ -5,6 +5,9 @@ import type {CatalogProduct} from "@/content/types/product";
 import type { CartItem } from "@/components/shared/CartState/cartStore";
 import { catalogQueryParams, type CatalogQuery } from "@/content/catalogQuery";
 import styles from "./CatalogCollection.module.css";
+import {CatalogControls} from "./CatalogControls";
+import type {CollectionId} from "@/content/catalogCollections";
+import type {ProductCategory} from "@/content/types/product";
 
 type Labels = {
   title: string;
@@ -39,17 +42,23 @@ type Labels = {
   videoUnavailable: string;
   draftPreview: string;
   exitPreview: string;
+  reset: string; closeFilter: string; categoriesLabel: string; priceLabel: string;
+  priceFrom: string; priceTo: string; priceError: string; updating: string;
 };
 export function CatalogCollection({
   labels,
   cards,
   pagination,
   query,
+  options,
+  priceDomain,
 }: {
   labels: Labels;
   cards: (CatalogCardProps & { id: string; item: CartItem; available: boolean; product: CatalogProduct })[];
   pagination: { page: number; totalPages: number; showPagination: boolean };
   query: CatalogQuery;
+  options: {id:CollectionId; category:ProductCategory; title:string}[];
+  priceDomain: {min:number; max:number} | null;
   preview?: boolean;
 }) {
   return (
@@ -62,26 +71,8 @@ export function CatalogCollection({
         {labels.notice}
       </p>
       <div className={styles.toolbar} aria-describedby="catalog-preview">
-        <div className={styles.categories}>
-          {([null, "bouquets", "balloons", "gifts"] as const).map((category) => (
-            <Link key={category ?? "all"} className={(query.filters.category ?? null) === category ? styles.selected : undefined} aria-current={(query.filters.category ?? null) === category ? "page" : undefined} href={{ pathname: "/catalog", query: catalogQueryParams(query, { category }) }}>
-              {category ? labels[category] : labels.all}
-            </Link>
-          ))}
-        </div>
         <div className={styles.controls}>
-          {query.filters.collection && <Link href={{pathname: "/catalog", query: catalogQueryParams(query, {collection: null})}}>{labels.clearCollection}</Link>}
-          <button disabled>{labels.filter}</button>
-          <form>
-            {Object.entries(catalogQueryParams(query)).filter(([key]) => key !== "sort").map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />)}
-            <label>{labels.sort} <select name="sort" defaultValue={query.sort}>
-              <option value="price-asc">{labels.sortPriceAsc}</option>
-              <option value="price-desc">{labels.sortPriceDesc}</option>
-              <option value="newest">{labels.sortNewest}</option>
-              <option value="name-asc">{labels.sortName}</option>
-            </select></label>
-            <button type="submit">{labels.apply}</button>
-          </form>
+          <CatalogControls labels={labels} query={query} options={options} priceDomain={priceDomain} />
           <span>{labels.count}</span>
         </div>
       </div>

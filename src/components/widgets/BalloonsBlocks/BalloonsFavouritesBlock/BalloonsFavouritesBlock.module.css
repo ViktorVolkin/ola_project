@@ -48,8 +48,6 @@
 
 .card {
   background: #fff;
-  /* Native desktop cards leave 15px below the 73px caption; compact cards do not. */
-  padding-bottom: clamp(0px, calc(2.232143vw - 17.142857px), 15px);
 }
 
 .photo {
@@ -65,6 +63,8 @@
   justify-content: space-between;
   gap: 8px;
   padding-top: 16px;
+  /* Keep the native desktop bottom spacing within the card link. */
+  padding-bottom: clamp(0px, calc(2.232143vw - 17.142857px), 15px);
 }
 
 .title {

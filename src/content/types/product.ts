@@ -29,6 +29,7 @@ export type CatalogProduct = {
 export type CatalogFilters = {
   category?: ProductCategory;
   collection?: CollectionId;
+  collections?: CollectionId[];
   minPrice?: number;
   maxPrice?: number;
 };

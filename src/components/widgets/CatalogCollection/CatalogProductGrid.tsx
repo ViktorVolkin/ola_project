@@ -14,10 +14,15 @@ import styles from "./CatalogProductGrid.module.css";
 type Card = Omit<CatalogCardProps, "action" | "onPreview"> & {id: string; item: CartItem; available: boolean; product: CatalogProduct};
 type Labels = ProductLabels & {unavailable: string; closePreview: string};
 export function CatalogProductGrid({cards, labels}: {cards: Card[]; labels: Labels}) {
-  const [selected, setSelected] = useState<Card | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [instance, setInstance] = useState(0);
-  return <><div className={styles.grid}>{cards.map(({id, item, available, product, ...card}) => <CatalogCard key={id} {...card} onPreview={() => {setSelected({id, item, available, product, ...card}); setInstance(n => n + 1); setOpen(true);}} action={<AddToCartButton item={item} available={available} labels={{add: labels.addToCart, added: labels.added, limit: labels.limit, unavailable: labels.unavailable}} />} />)}</div>
+  const selected = cards.find(card => card.id === selectedId);
+  if (selectedId !== null && !selected) {
+    setSelectedId(null);
+    setOpen(false);
+  }
+  return <><div className={styles.grid}>{cards.map(card => <CatalogCard key={card.id} {...card} onPreview={() => {setSelectedId(card.id); setInstance(n => n + 1); setOpen(true);}} action={<AddToCartButton item={card.item} available={card.available} labels={{add: labels.addToCart, added: labels.added, limit: labels.limit, unavailable: labels.unavailable}} />} />)}</div>
     {selected && <Popup title={selected.title} closeLabel={labels.closePreview} open={open} onOpenChange={setOpen} size="wide" className={styles.popup}><ProductPresentation key={instance} product={selected.product} value={selected.value} labels={labels} popup open={open} /></Popup>}
   </>;
 }
