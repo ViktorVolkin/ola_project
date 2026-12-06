@@ -24,7 +24,7 @@ const state = vi.hoisted(() => ({
 
 const client = createClient({
   projectId: "zhn2ddaj",
-  dataset: "production",
+  dataset: "staging",
   apiVersion: "2025-02-19",
   token: "synthetic-test-read-token",
   useCdn: false,

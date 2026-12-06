@@ -10,14 +10,16 @@ vi.mock("motion/react", () => ({ motion: { button: ({children, ...props}: {child
 import { CartIndicator } from "@/components/widgets/Cart/CartIndicator";
 
 beforeEach(() => { localStorage.clear(); cartStore.getState().clearCart(); });
-it("changes quantity, caps at 99, removes at zero, and renders a trusted CDN image", async () => {
+it.each(["production", "staging"])("restores a %s cart, changes quantity, caps at 99, removes at zero, and renders the migrated image", async dataset => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+  const savedImage = `https://cdn.sanity.io/images/zhn2ddaj/${dataset}/${"a".repeat(40)}-100x200.jpg?w=1920`;
+  localStorage.setItem("ola-cart", JSON.stringify({state: {items: [{productId:"a", variantId:null, title:"Rose", quantity:1, image:savedImage, unitPriceCents:1200}]}, version:1}));
   await cartStore.persist.rehydrate();
-  cartStore.getState().addItem({productId:"a", variantId:null, title:"Rose", quantity:1, image:`https://cdn.sanity.io/images/zhn2ddaj/production/${"a".repeat(40)}-100x200.jpg?w=1920`, unitPriceCents:1200});
   const host = document.createElement("div"); document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => root.render(createElement(CartIndicator, {countLabel:"Cart {count}", locale:"en", labels:{title:"Cart",close:"Close",empty:"Empty",quantity:"Quantity",increase:"Increase {item}",decrease:"Decrease {item}",quote:"Quote",order:"Order",unavailable:"Unavailable"}})));
-  expect(host.querySelector('img[src^="https://cdn.sanity.io"]')).not.toBeNull();
+  expect(host.querySelector('img[src^="https://cdn.sanity.io"]')?.getAttribute("src")).toBe(`https://cdn.sanity.io/images/zhn2ddaj/staging/${"a".repeat(40)}-100x200.jpg?w=1920`);
+  expect(cartStore.getState().items[0].image).toBe(savedImage);
   const plus = host.querySelector<HTMLButtonElement>('[aria-label="Increase Rose"]')!;
   await act(async () => plus.click());
   expect(cartStore.getState().items[0].quantity).toBe(2);

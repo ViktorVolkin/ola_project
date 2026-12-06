@@ -26,7 +26,7 @@ const textPaths = [
 ];
 const imagePaths = ["hero.photo", "story.photo", "style.photo1", "style.photo2", "style.photo3", "why.photo", "cta.photo"];
 const previous = (path: string, locale: string, image = false) => createDataAttribute({
-  id: "aboutPage", type: "aboutPage", projectId: "zhn2ddaj", dataset: "production", baseUrl: studioUrl(),
+  id: "aboutPage", type: "aboutPage", projectId: "zhn2ddaj", dataset: "staging", baseUrl: studioUrl(),
   path: image ? path : `${aboutContentPath(path)}.${locale}`,
 }).toString();
 
@@ -73,9 +73,9 @@ describe("shared Sanity editing compatibility", () => {
     const transform = vi.fn(() => "mapped");
     const config = {documentId: "example", documentType: "example", locale: "ru" as const, enabled: true};
     const page = createPageEditing({...config, contentPath: transform});
-    expect(page.image("photo")).toBe(createDataAttribute({id:"example",type:"example",projectId:"zhn2ddaj",dataset:"production",baseUrl:studioUrl(),path:"photo"}).toString());
+    expect(page.image("photo")).toBe(createDataAttribute({id:"example",type:"example",projectId:"zhn2ddaj",dataset:"staging",baseUrl:studioUrl(),path:"photo"}).toString());
     expect(transform).not.toHaveBeenCalled();
-    expect(page.text("original")).toBe(createDataAttribute({id:"example",type:"example",projectId:"zhn2ddaj",dataset:"production",baseUrl:studioUrl(),path:"mapped.ru"}).toString());
-    expect(createPageEditing(config).text("original")).toBe(createDataAttribute({id:"example",type:"example",projectId:"zhn2ddaj",dataset:"production",baseUrl:studioUrl(),path:"original.ru"}).toString());
+    expect(page.text("original")).toBe(createDataAttribute({id:"example",type:"example",projectId:"zhn2ddaj",dataset:"staging",baseUrl:studioUrl(),path:"mapped.ru"}).toString());
+    expect(createPageEditing(config).text("original")).toBe(createDataAttribute({id:"example",type:"example",projectId:"zhn2ddaj",dataset:"staging",baseUrl:studioUrl(),path:"original.ru"}).toString());
   });
 });

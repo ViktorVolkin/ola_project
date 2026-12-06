@@ -62,12 +62,12 @@ it.each(["en", "ru", "sr"] as const)("native SDK annotations select correct sour
       const textOld=whole ? `${old}.title` : old;
       const image=whole || path.endsWith(".photo");
       if (whole || path.endsWith(".title")) {
-        const expected=createDataAttribute({id:page,type:page,projectId:"zhn2ddaj",dataset:"production",baseUrl:studioUrl(),path:`${path}${whole ? ".title" : ""}.${locale}`}).toString();
+        const expected=createDataAttribute({id:page,type:page,projectId:"zhn2ddaj",dataset:"staging",baseUrl:studioUrl(),path:`${path}${whole ? ".title" : ""}.${locale}`}).toString();
         expect(editing ? editing(textOld) : bouquetEditing.text(textOld)).toBe(expected);
       }
       if (image) {
         const oldImage=whole ? `${old}.photo` : old;
-        const expected=createDataAttribute({id:page,type:page,projectId:"zhn2ddaj",dataset:"production",baseUrl:studioUrl(),path:`${path}${whole ? ".photo" : ""}`}).toString();
+        const expected=createDataAttribute({id:page,type:page,projectId:"zhn2ddaj",dataset:"staging",baseUrl:studioUrl(),path:`${path}${whole ? ".photo" : ""}`}).toString();
         expect(editing ? editing(oldImage,true) : bouquetEditing.image(oldImage)).toBe(expected);
         expect(pilotSourcePath(view.sourcePaths,`${oldImage}.asset`)).toBe(`${path}${whole ? ".photo" : ""}.asset`);
       }

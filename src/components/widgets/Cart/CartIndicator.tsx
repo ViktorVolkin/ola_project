@@ -5,7 +5,7 @@ import { Popup } from "@/components/shared/Popup";
 import { QuantityStepper } from "@/components/shared/QuantityStepper/QuantityStepper";
 import { MAX_CART_QUANTITY, selectCartCount } from "@/components/shared/CartState/cartStore";
 import { useCart, useCartHydration } from "@/components/shared/CartState/useCart";
-import { isSafeCartImage } from "./cartImage";
+import { cartImageSrc } from "./cartImage";
 import styles from "./Cart.module.css";
 import { motion } from "motion/react";
 
@@ -61,31 +61,34 @@ export function CartIndicator({
           <p>{labels.empty}</p>
         ) : (
           <ul>
-            {items.map((item) => (
-              <li className={styles.row} key={JSON.stringify([item.productId, item.variantId])}>
-                <div className={styles.image}>
-                  {isSafeCartImage(item.image) && (
-                      <Image src={item.image} alt="" width={64} height={64} sizes="64px" />
-                    )}
-                </div>
-                <div className={styles.details}>
-                  <div className={styles.itemTitle} title={item.title}>
-                    {item.title}
+            {items.map((item) => {
+              const imageSrc = cartImageSrc(item.image);
+              return (
+                <li className={styles.row} key={JSON.stringify([item.productId, item.variantId])}>
+                  <div className={styles.image}>
+                    {imageSrc !== null && (
+                        <Image src={imageSrc} alt="" width={64} height={64} sizes="64px" />
+                      )}
                   </div>
-                  <div className={styles.quantity}>
-                    <QuantityStepper value={item.quantity} min={0} max={MAX_CART_QUANTITY} labels={{quantity: `${labels.quantity}: ${item.title}`, decrease: labels.decrease.replace("{item}", item.title), increase: labels.increase.replace("{item}", item.title)}} onChange={(next) => {
-                      if (next === 0) listRef.current?.focus();
-                      setQuantity(item.productId, item.variantId, next);
-                    }} />
+                  <div className={styles.details}>
+                    <div className={styles.itemTitle} title={item.title}>
+                      {item.title}
+                    </div>
+                    <div className={styles.quantity}>
+                      <QuantityStepper value={item.quantity} min={0} max={MAX_CART_QUANTITY} labels={{quantity: `${labels.quantity}: ${item.title}`, decrease: labels.decrease.replace("{item}", item.title), increase: labels.increase.replace("{item}", item.title)}} onChange={(next) => {
+                        if (next === 0) listRef.current?.focus();
+                        setQuantity(item.productId, item.variantId, next);
+                      }} />
+                    </div>
+                    <div className={styles.price}>
+                      {item.unitPriceCents === null
+                        ? labels.quote
+                        : `${item.quantity} × ${currency.format(item.unitPriceCents / 100)}`}
+                    </div>
                   </div>
-                  <div className={styles.price}>
-                    {item.unitPriceCents === null
-                      ? labels.quote
-                      : `${item.quantity} × ${currency.format(item.unitPriceCents / 100)}`}
-                  </div>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

@@ -11,7 +11,7 @@ afterEach(() => vi.restoreAllMocks());
 const queries = [HOME_QUERY, ABOUT_QUERY, WEDDINGS_QUERY, BALLOONS_QUERY, BOUQUETS_QUERY, CONTACT_QUERY];
 describe("single Sanity SDK transport", () => {
   it("locks the anonymous base client independently of preview configuration", () => {
-    expect(client.config()).toMatchObject({projectId: "zhn2ddaj", dataset: "production", apiVersion: "2025-02-19", perspective: "published", useCdn: false});
+    expect(client.config()).toMatchObject({projectId: "zhn2ddaj", dataset: "staging", apiVersion: "2025-02-19", perspective: "published", useCdn: false});
     expect(client.config().token).toBeUndefined();
     expect(client.config().stega.enabled).toBe(false);
   });

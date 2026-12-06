@@ -10,7 +10,7 @@ describe("Balloons editing compatibility", () => {
     const field = balloonsEditing(locale, true);
     for (const path of ["hero.title", "categories.garlands.description", "photo"]) {
       for (const image of [false, true]) {
-        const previous = createDataAttribute({id: "balloonsPage", type: "balloonsPage", projectId: "zhn2ddaj", dataset: "production", baseUrl: studioUrl(), path: image ? path : `${path}.${locale}`}).toString();
+        const previous = createDataAttribute({id: "balloonsPage", type: "balloonsPage", projectId: "zhn2ddaj", dataset: "staging", baseUrl: studioUrl(), path: image ? path : `${path}.${locale}`}).toString();
         expect(field(path, image)).toBe(previous);
       }
     }

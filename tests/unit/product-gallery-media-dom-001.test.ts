@@ -14,7 +14,7 @@ import en from "@/i18n/messages/catalog/en.json";
 import ru from "@/i18n/messages/catalog/ru.json";
 import sr from "@/i18n/messages/catalog/sr.json";
 const image = {src: "/rose.jpg", position: "50% 50%"};
-const product: CatalogProduct = {id: "rose", title: "Rose", slug: "rose", category: "bouquets", priceCents: 100, image, imageAlt: "Rose", description: "Rose", images: [{type: "image", image, alt: "Rose"}, {type: "video", src: "https://cdn.sanity.io/files/zhn2ddaj/production/clip.mp4", mimeType: "video/mp4", description: "A rose video", poster: image}]};
+const product: CatalogProduct = {id: "rose", title: "Rose", slug: "rose", category: "bouquets", priceCents: 100, image, imageAlt: "Rose", description: "Rose", images: [{type: "image", image, alt: "Rose"}, {type: "video", src: "https://cdn.sanity.io/files/zhn2ddaj/staging/clip.mp4", mimeType: "video/mp4", description: "A rose video", poster: image}]};
 const labels = {addToCart: "Add", added: "Added", limit: "Limit", quantity: "Quantity", galleryPrevious: "Previous", galleryNext: "Next", galleryPage: "Page", videoUnavailable: "Video unavailable"};
 it("renders native media and pauses inactive, closed and unmounted players (synthetic DOM)", async () => {
   Object.assign(globalThis, {IS_REACT_ACT_ENVIRONMENT: true});
@@ -86,7 +86,7 @@ it("renders WebM without a fabricated poster (synthetic DOM)", async () => {
   Object.assign(globalThis, {IS_REACT_ACT_ENVIRONMENT: true});
   const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   const host = document.createElement("div"); document.body.append(host); const root = createRoot(host);
-  const src = "https://cdn.sanity.io/files/zhn2ddaj/production/clip.webm";
+  const src = "https://cdn.sanity.io/files/zhn2ddaj/staging/clip.webm";
   const webm: CatalogProduct = {...product, images: [product.images[0], {type: "video", src, mimeType: "video/webm", description: "WebM"}, {type: "image", image: {...image, src: "/other.jpg"}, alt: "Other"}]};
   localStorage.clear(); cartStore.getState().clearCart(); await cartStore.persist.rehydrate();
   await act(async () => root.render(createElement(ProductPresentation, {product: webm, value: "1", labels})));

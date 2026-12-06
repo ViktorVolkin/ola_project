@@ -48,7 +48,7 @@ describe("homepage CMS validation", () => {
     const plain = imageUrl(asset, 600);
     const cropped = imageUrl({...asset, crop: {left: 0.1, right: 0.1, top: 0, bottom: 0}, hotspot: {x: 0.7, y: 0.5, width: 0.2, height: 0.5}}, 600);
     expect(cropped).not.toBe(plain);
-    expect(cropped).toMatch(/^https:\/\/cdn\.sanity\.io\/images\/zhn2ddaj\/production\//);
+    expect(cropped).toMatch(/^https:\/\/cdn\.sanity\.io\/images\/zhn2ddaj\/staging\//);
     expect(cropped).toContain("rect=");
     const left = imagePresentation({...asset, hotspot: {x: 0.2, y: 0.5, width: 0.1, height: 0.2}});
     const right = imagePresentation({...asset, hotspot: {x: 0.8, y: 0.5, width: 0.1, height: 0.2}});
@@ -95,7 +95,7 @@ describe("homepage CMS validation", () => {
   const otherRef = `image-${"b".repeat(40)}-1200x800-png`;
   const svgRef = `image-${"b".repeat(40)}-1200x800-svg`;
   const hugeRef = `image-${"b".repeat(40)}-900000x900000-jpg`;
-  const assetUrl = (suffix: string) => `https://cdn.sanity.io/images/zhn2ddaj/production/${"b".repeat(40)}-${suffix}`;
+  const assetUrl = (suffix: string) => `https://cdn.sanity.io/images/zhn2ddaj/staging/${"b".repeat(40)}-${suffix}`;
   it.each([
     ["asset.url SVG override", {asset: {_ref: safeRef, url: assetUrl("1200x800.svg")}}],
     ["asset.url alternate supported image", {asset: {_ref: safeRef, url: assetUrl("1200x800.png")}}],

@@ -58,7 +58,7 @@ describe("category list cards", () => {
         label: "Categories",
         images: {
           [item.id]: {
-            src: "https://cdn.sanity.io/images/zhn2ddaj/production/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-1200x800.jpg",
+            src: "https://cdn.sanity.io/images/zhn2ddaj/staging/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-1200x800.jpg",
             position: "50% 50%",
           },
         },

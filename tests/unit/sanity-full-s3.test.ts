@@ -86,7 +86,7 @@ it("routes real editing helper annotations to keyed slots, including nested medi
     const weddings = weddingsEditing("ru", true, view("weddingsPage"));
     const about = aboutEditing("ru", true, view("aboutPage"));
     const contact = contactEditing("ru", true, view("contactPage"));
-    const expected = (page: string, path: string) => createDataAttribute({id: page, type: page, projectId: "zhn2ddaj", dataset: "production", baseUrl: studioUrl(), path}).toString();
+    const expected = (page: string, path: string) => createDataAttribute({id: page, type: page, projectId: "zhn2ddaj", dataset: "staging", baseUrl: studioUrl(), path}).toString();
     expect(home("services.flowers.title")).toBe(expected("homePage", 'services.items[_key=="flowers"].value.title.ru'));
     expect(home("extras.card.photo", true)).toBe(expected("homePage", 'extras.items[_key=="card"].value.photo'));
     expect(weddings("process.step2.description")).toBe(expected("weddingsPage", 'process.items[_key=="step2"].value.description.ru'));

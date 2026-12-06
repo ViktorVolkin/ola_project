@@ -12,7 +12,7 @@ const text = {en: "Rose", ru: "Роза", sr: "Ruža"};
 const hash = "a".repeat(40);
 const image = {_type: "image", _key: "photo", asset: {_ref: `image-${hash}-100x100-jpg`}, alt: text};
 const video = {_type: "video", _key: "clip", asset: {_ref: `file-${hash}-mp4`}, description: text};
-const asset = {_id: video.asset._ref, _type: "sanity.fileAsset", url: `https://cdn.sanity.io/files/zhn2ddaj/production/${hash}.mp4`, mimeType: "video/mp4"};
+const asset = {_id: video.asset._ref, _type: "sanity.fileAsset", url: `https://cdn.sanity.io/files/zhn2ddaj/staging/${hash}.mp4`, mimeType: "video/mp4"};
 const doc = {_id: "rose", _type: "product", active: true, slug: {current: "rose"}, category: "bouquets", priceCents: 1200, title: text, description: text, images: [image, video]};
 const params = {slug: "rose", includeInactive: false, category: null, collection: null, minPrice: null, maxPrice: null, sort: "price-asc", locale: "en", start: 0, end: 1};
 async function query(q: string) { return (await evaluate(parse(q, {params}), {dataset: [doc, asset], params})).get(); }
@@ -42,7 +42,7 @@ describe("synthetic native GROQ video asset projection and strict decoding", () 
     const first = {...image, crop: {_type: "sanity.imageCrop", left: 0.1, right: 0.2, top: 0.1, bottom: 0.1}, hotspot: {_type: "sanity.imageHotspot", x: 0.6, y: 0.4, width: 0.4, height: 0.4}};
     const second = {...image, _key: "photo2", asset: {_ref: `image-${'b'.repeat(40)}-100x100-jpg`}};
     const webm = {...video, asset: {_ref: `file-${hash}-webm`}};
-    const file = {...asset, _id: webm.asset._ref, url: `https://cdn.sanity.io/files/zhn2ddaj/production/${hash}.webm`, mimeType: "video/webm"};
+    const file = {...asset, _id: webm.asset._ref, url: `https://cdn.sanity.io/files/zhn2ddaj/staging/${hash}.webm`, mimeType: "video/webm"};
     const dataset = [{...doc, images: [first, webm, second]}, file];
     for (const q of [PRODUCT_QUERY, CATALOG_ITEMS_QUERY]) {
       const result = await (await evaluate(parse(q, {params}), {dataset, params})).get();
@@ -78,12 +78,14 @@ describe("synthetic native GROQ video asset projection and strict decoding", () 
   it("rejects mismatched MIME, URL, missing description and video cover", async () => {
     const raw = await query(PRODUCT_QUERY);
     const item = raw.images[1];
+    expect(parseCatalogProduct(raw, "en")).not.toBeNull();
     for (const bad of [
       {...item, fileAsset: {...item.fileAsset, mimeType: "video/webm"}},
       {...item, fileAsset: {...item.fileAsset, url: "https://evil.example/clip.mp4"}},
-      {...item, fileAsset: {...item.fileAsset, url: `https://cdn.sanity.io/files/zhn2ddaj/production/../${hash}.mp4`}},
+      {...item, fileAsset: {...item.fileAsset, url: `https://cdn.sanity.io/files/zhn2ddaj/staging/../${hash}.mp4`}},
       {...item, fileAsset: {...item.fileAsset, url: `https://cdn.sanity.io/files/other/production/${hash}.mp4`}},
       {...item, fileAsset: {...item.fileAsset, url: `https://cdn.sanity.io/files/zhn2ddaj/other/${hash}.mp4`}},
+      {...item, fileAsset: {...item.fileAsset, url: `https://cdn.sanity.io/files/zhn2ddaj/production/${hash}.mp4`}},
       {...item, asset: {_ref: `file-${'b'.repeat(40)}-mp4`}},
       {...item, asset: {_ref: `file-${hash}-mov`}},
       {...item, description: {en: " "}},
