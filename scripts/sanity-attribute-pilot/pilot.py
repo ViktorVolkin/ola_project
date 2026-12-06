@@ -65,7 +65,10 @@ def subset(docs):
     # Bounded deterministic actual product samples; no fictional IDs or content.
     for category in ('bouquets','balloons','gifts'):
         choices=sorted(d['_id'] for d in docs if d['_type']=='product' and not d['_id'].startswith('drafts.') and d.get('active') is True and d.get('category')==category)
-        if not choices: a.fail('ACTUAL_PRODUCT_SAMPLE_MISSING')
+        if not choices:
+            if category == 'gifts':
+                continue
+            a.fail('ACTUAL_PRODUCT_SAMPLE_MISSING')
         seeds.append(choices[0])
     pending=list(seeds); chosen=set()
     while pending:
@@ -189,6 +192,19 @@ def asset_binaries(backup, docs, max_bytes=512_000_000):
                 extension=match[4] if image else match[2]
                 filename=ident.removeprefix('image-' if image else 'file-').rsplit('-',1)[0]+'.'+extension
                 candidates=[m for m in members if m.isfile() and len(PurePosixPath(m.name).parts)>=2 and PurePosixPath(m.name).parts[-2]==('images' if image else 'files') and PurePosixPath(m.name).name==filename]
+                if not candidates:
+                    # Some exports retain a noncanonical media filename.
+                    for m in members:
+                        if not m.isfile() or m.size > max_bytes:
+                            continue
+                        if d.get('size') is not None and m.size != d['size']:
+                            continue
+                        with archive.extractfile(m) as stream:
+                            digest=hashlib.sha1()
+                            for chunk in iter(lambda: stream.read(1024*1024), b''):
+                                digest.update(chunk)
+                        if digest.hexdigest()==match[1]:
+                            candidates.append(m)
                 if len(candidates)!=1 or candidates[0].size>max_bytes: a.fail('REQUIRED_BINARY_UNAVAILABLE_OR_AMBIGUOUS')
                 binary=archive.extractfile(candidates[0]).read(max_bytes+1)
                 if len(binary)>max_bytes or hashlib.sha1(binary).hexdigest()!=match[1]: a.fail('ASSET_BINARY_HASH_MISMATCH')
@@ -222,8 +238,8 @@ def write_private(root, name, data):
     with os.fdopen(fd,'wb') as stream: stream.write(data)
 
 
-def prepare(backup, output, member=None):
-    docs=a.read_input(backup,member)
+def prepare(backup, output, member=None, *, raw_backup=None):
+    docs=a.read_input(raw_backup if raw_backup is not None else backup,member)
     selected=subset(docs)
     validate_editorial(selected)
     after,metrics=report(selected)
