@@ -71,6 +71,23 @@ export function CatalogCollection({
         {labels.notice}
       </p>
       <div className={styles.toolbar} aria-describedby="catalog-preview">
+        <div className={styles.categories}>
+          {([null, "bouquets", "balloons", "gifts"] as const).map(category => (
+            <Link
+              key={category ?? "all"}
+              className={(query.filters.category ?? null) === category
+                ? styles.selected : undefined}
+              aria-current={(query.filters.category ?? null) === category
+                ? "page" : undefined}
+              href={{
+                pathname: "/catalog",
+                query: catalogQueryParams(query, {category}),
+              }}
+            >
+              {category ? labels[category] : labels.all}
+            </Link>
+          ))}
+        </div>
         <div className={styles.controls}>
           <CatalogControls labels={labels} query={query} options={options} priceDomain={priceDomain} />
           <span>{labels.count}</span>

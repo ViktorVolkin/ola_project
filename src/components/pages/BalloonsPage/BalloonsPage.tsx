@@ -52,7 +52,6 @@ export default async function BalloonsPage() {
         editing={editing}
 
         content={content.personalisation}
-        enquireLabel={labels.enquire!}
       />
       <BalloonsCtaBlock
         content={content.cta}
