@@ -80,7 +80,7 @@ describe("category list cards", () => {
       expect(html).toContain(`text:categories.${item.id}.title`);
       expect(html).toContain(`text:categories.${item.id}.description`);
       if (kind === "weddings") { expect(html).toContain('data-subject="CMS title"'); expect(html).toContain('disabled=""'); }
-      else expect(html).toContain('collection=balloons-category-sets');
+      else expect(html).toContain('collection=helium-and-personalised-balloons');
       expect(html).toContain("CMS title");
       expect(html).toContain("<li ");
     },

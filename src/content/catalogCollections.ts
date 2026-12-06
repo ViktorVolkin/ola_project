@@ -36,6 +36,40 @@ export function isCollectionId(value: unknown): value is CollectionId {
   return typeof value === "string" && Object.hasOwn(collectionCategories, value);
 }
 
+
+// Public URLs describe the editorial category; stored IDs remain stable in Sanity.
+export const allArrangementsId = "bouquet-soft-romance" as const;
+export const collectionUrlSlugs = {
+  "bouquet-soft-romance": "all-arrangements",
+  "bouquet-natural-airy": "monobouquets",
+  "bouquet-peachy-mood": "signature-bouquets",
+  "bouquet-wild-beauty": "flowers-in-a-box",
+  "bouquet-sunset": "flowers-in-a-basket",
+  "bouquet-lavender-haze": "flowers-in-a-handbag",
+  "bouquet-garden-style": "flowers-and-gifts",
+  "bouquet-natural-beauty": "bridal-bouquets",
+  "balloons-category-sets": "helium-and-personalised-balloons",
+  "balloons-category-balloons": "surprise-boxes-with-balloons",
+  "balloons-category-gifts": "gender-reveal-party",
+  "balloons-category-personalised": "photo-zones-and-event-decor",
+  "balloons-favourite-blush": "personalised-balloon-bouquets",
+  "balloons-favourite-birthday": "birthday-number-balloons",
+  "balloons-favourite-colourful": "personalised-bobo-balloon",
+  "balloons-favourite-neutral": "romantic-hearts",
+} as const satisfies Record<CollectionId, string>;
+
+export function collectionIdFromUrl(value: unknown): CollectionId | undefined {
+  if (isCollectionId(value)) return value;
+  if (typeof value !== "string") return undefined;
+  return (Object.keys(collectionUrlSlugs) as CollectionId[]).find(id => collectionUrlSlugs[id] === value);
+}
+
+export function editorialCollectionHref(id: CollectionId) {
+  const query: Record<string, string> = {category: collectionCategories[id]};
+  if (id !== allArrangementsId) query.collection = collectionUrlSlugs[id];
+  return {pathname: "/catalog" as const, query};
+}
+
 /** Bounded editorial title lookup through the same page storage adapters. */
 export function collectionEditorialTitle(id: CollectionId, document: unknown): unknown {
   if (collectionCategories[id] === "bouquets") {

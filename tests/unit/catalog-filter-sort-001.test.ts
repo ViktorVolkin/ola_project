@@ -23,7 +23,7 @@ describe("catalogue multi collection contract", () => {
   it("round trips multiple collections without a conflicting legacy category", () => {
     const q = parseCatalogQuery({collections: "bouquet-natural-airy,balloons-category-sets", minPrice: "1.25", sort: "newest", page: "3"});
     expect(q.filters.collections).toEqual(["bouquet-natural-airy", "balloons-category-sets"]);
-    expect(catalogQueryParams(q)).toEqual({collections: "bouquet-natural-airy,balloons-category-sets", minPrice: "1.25", sort: "newest"});
+    expect(catalogQueryParams(q)).toEqual({collections: "monobouquets,helium-and-personalised-balloons", minPrice: "1.25", sort: "newest"});
   });
   it("matches either collection and both price limits while excluding inactive products", async () => {
     const dataset = [

@@ -1,3 +1,4 @@
+import {editorialCollectionHref} from "@/content/catalogCollections";
 import { VerticalCard } from "@/components/shared/VerticalCard";
 import type { BalloonsContent } from "@/content/types/balloons";
 import { Container } from "@/components/shared/Container/Container";
@@ -50,7 +51,7 @@ export function BalloonsFavouritesBlock({
           {content.items.map((item) => (
             <VerticalCard
               key={item.id}
-              href={{pathname: "/catalog", query: {category: "balloons", collection: `balloons-favourite-${item.id}`}}}
+              href={editorialCollectionHref(`balloons-favourite-${item.id}`)}
               linkLabel={item.title}
               className={styles.card}
               captionClassName={styles.caption}

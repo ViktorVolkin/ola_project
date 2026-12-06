@@ -3,22 +3,22 @@ import { localized } from "../shared/fields.js";
 import { PriceInput } from "../../components/PriceInput.js";
 
 const collectionOptions = [
-  { title: "Bouquet — Soft Romance", value: "bouquet-soft-romance" },
-  { title: "Bouquet — Natural & Airy", value: "bouquet-natural-airy" },
-  { title: "Bouquet — Peachy Mood", value: "bouquet-peachy-mood" },
-  { title: "Bouquet — Wild Beauty", value: "bouquet-wild-beauty" },
-  { title: "Bouquet — Sunset", value: "bouquet-sunset" },
-  { title: "Bouquet — Lavender Haze", value: "bouquet-lavender-haze" },
-  { title: "Bouquet — Garden Style", value: "bouquet-garden-style" },
-  { title: "Bouquet — Natural Beauty", value: "bouquet-natural-beauty" },
-  { title: "Balloons category — Sets", value: "balloons-category-sets" },
-  { title: "Balloons category — Balloons", value: "balloons-category-balloons" },
-  { title: "Balloons category — Gifts", value: "balloons-category-gifts" },
-  { title: "Balloons category — Personalised", value: "balloons-category-personalised" },
-  { title: "Balloons favourite — Blush", value: "balloons-favourite-blush" },
-  { title: "Balloons favourite — Birthday", value: "balloons-favourite-birthday" },
-  { title: "Balloons favourite — Colourful", value: "balloons-favourite-colourful" },
-  { title: "Balloons favourite — Neutral", value: "balloons-favourite-neutral" },
+  { title: "All Arrangements (legacy — not needed for all bouquets)", value: "bouquet-soft-romance" },
+  { title: "Single-Variety Bouquets", value: "bouquet-natural-airy" },
+  { title: "Signature Bouquets", value: "bouquet-peachy-mood" },
+  { title: "Flowers in a Box", value: "bouquet-wild-beauty" },
+  { title: "Flowers in a Basket", value: "bouquet-sunset" },
+  { title: "Flowers in a Handbag", value: "bouquet-lavender-haze" },
+  { title: "Flowers & Gifts", value: "bouquet-garden-style" },
+  { title: "Bridal Bouquets", value: "bouquet-natural-beauty" },
+  { title: "Helium & Personalised Balloons", value: "balloons-category-sets" },
+  { title: "Surprise Boxes with Balloons", value: "balloons-category-balloons" },
+  { title: "Gender Reveal Party", value: "balloons-category-gifts" },
+  { title: "Photo Zones & Event Décor", value: "balloons-category-personalised" },
+  { title: "Balloon Bouquet with a Personalised Balloon", value: "balloons-favourite-blush" },
+  { title: "Birthday Balloon Arrangement with a Number", value: "balloons-favourite-birthday" },
+  { title: "Personalised BOBO Balloon", value: "balloons-favourite-colourful" },
+  { title: "Romantic Hearts", value: "balloons-favourite-neutral" },
 ];
 
 export const product = defineType({

@@ -19,10 +19,10 @@ describe("actual card consumer CMS targets", () => {
     expect(html).toContain('<h3 data-sanity="text:moods.romantic.title">R</h3>');
   });
   it("places catalogue annotations on image and heading in the linked card", () => {
-    const html=renderToStaticMarkup(<BouquetsInspiration heading="H" cards={[{id:'target',title:'Rose',image:{src:'/x.jpg',alt:'X',width:10,height:10},imageEdit:'image-key',titleEdit:'title-key'}]}/>);
+    const html=renderToStaticMarkup(<BouquetsInspiration heading="H" cards={[{id:'bouquet-natural-airy',title:'Rose',image:{src:'/x.jpg',alt:'X',width:10,height:10},imageEdit:'image-key',titleEdit:'title-key'}]}/>);
     expect(html).toMatch(/<img[^>]*data-sanity="image-key"/);
     expect(html).toMatch(/<h3[^>]*data-sanity="title-key"/);
     expect(html).toContain('<a');
-    expect(html).toContain('id="target"');
+    expect(html).toContain('id="bouquet-natural-airy"');
   });
 });

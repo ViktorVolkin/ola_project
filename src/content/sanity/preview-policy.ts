@@ -46,8 +46,8 @@ export function previewPath(value: string | null): value is string {
     raw[key] = val;
   }
   const parsed = parseCatalogQuery(raw);
-  return (!raw.category || parsed.filters.category === raw.category) &&
-    (!raw.collection || parsed.filters.collection === raw.collection) &&
+  // The parser validates both canonical slugs and legacy stored IDs.
+  return !parsed.invalid && (!raw.category || parsed.filters.category === raw.category) &&
     (!raw.minPrice || parsed.filters.minPrice !== undefined) &&
     (!raw.maxPrice || parsed.filters.maxPrice !== undefined) &&
     (!raw.sort || parsed.sort === raw.sort) &&

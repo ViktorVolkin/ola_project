@@ -1,3 +1,4 @@
+import {editorialCollectionHref} from "@/content/catalogCollections";
 import type { BalloonsContent } from "@/content/types/balloons";
 import {requireCmsImage} from "@/content/sanity/image";
 import { Container } from "@/components/shared/Container/Container";
@@ -37,7 +38,7 @@ export function BalloonsCategoriesBlock({
           {items.map((item) => (
             <CategoryCard
               key={item.id}
-              href={{pathname: "/catalog", query: {category: item.id === "gifts" ? "gifts" : "balloons", collection: `balloons-category-${item.id}`}}}
+              href={editorialCollectionHref(`balloons-category-${item.id}`)}
               fullCard
               linkLabel={item.title}
               image={{

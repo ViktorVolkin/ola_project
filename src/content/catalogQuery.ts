@@ -1,5 +1,5 @@
 import type { CatalogFilters, ProductCategory } from "@/content/types/product";
-import { collectionCategories, isCollectionId, type CollectionId } from "@/content/catalogCollections";
+import { allArrangementsId, collectionCategories, collectionIdFromUrl, collectionUrlSlugs, type CollectionId } from "@/content/catalogCollections";
 
 export type CatalogSort = "price-asc" | "price-desc" | "newest" | "name-asc";
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
@@ -16,18 +16,26 @@ function price(value: string | string[] | undefined): number | undefined {
 }
 
 export function parseCatalogQuery(params: CatalogSearchParams): CatalogQuery {
-  const category = params.category;
+  const requestedCategory = params.category;
   const sort = params.sort;
   const tokens = typeof params.collections === "string" ? params.collections.split(",") : [];
-  const collections = tokens.length && tokens.every(isCollectionId) && new Set(tokens).size === tokens.length ? tokens as CollectionId[] : undefined;
+  const decoded = tokens.map(collectionIdFromUrl);
+  const collections = decoded.length && decoded.every((id): id is CollectionId => id !== undefined) && new Set(decoded).size === decoded.length ? decoded : undefined;
+  const collection = collectionIdFromUrl(params.collection);
+  // The old "All Arrangements" card was incorrectly a narrow collection filter.
+  // A standalone old link (or its readable alias) now means the whole bouquet category.
+  const allArrangements = collection === allArrangementsId || (collections?.length === 1 && collections[0] === allArrangementsId);
+  const category = allArrangements && requestedCategory === undefined ? "bouquets" : requestedCategory;
   const validCategory = category === "bouquets" || category === "balloons" || category === "gifts";
   const minPrice = price(params.minPrice), maxPrice = price(params.maxPrice);
   const invalid = (category !== undefined && !validCategory) ||
-    (params.collection !== undefined && !isCollectionId(params.collection)) ||
+    (params.collection !== undefined && !collection) ||
     (params.collections !== undefined && !collections) ||
     (params.collection !== undefined && params.collections !== undefined) ||
-    (isCollectionId(params.collection) && validCategory && collectionCategories[params.collection] !== category) ||
+    (!!collection && validCategory && collectionCategories[collection] !== category) ||
     (!!collections && validCategory && collections.some(id => collectionCategories[id] !== category)) ||
+    // "All" is a category scope, not an OR-able collection. Fail closed on old mixed links.
+    (!!collections && collections.length > 1 && collections.includes(allArrangementsId)) ||
     (params.minPrice !== undefined && minPrice === undefined) ||
     (params.maxPrice !== undefined && maxPrice === undefined) ||
     (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice);
@@ -35,8 +43,10 @@ export function parseCatalogQuery(params: CatalogSearchParams): CatalogQuery {
     ...(invalid ? {invalid: true as const} : {}),
     filters: {
       category: category === "bouquets" || category === "balloons" || category === "gifts" ? category : undefined,
-      collection: isCollectionId(params.collection) && (category === undefined || collectionCategories[params.collection] === category) ? params.collection : undefined,
-      ...(collections ? {collections} : {}),
+      ...(allArrangements ? {} : {
+        collection: collection && (category === undefined || collectionCategories[collection] === category) ? collection : undefined,
+        ...(collections ? {collections} : {}),
+      }),
       minPrice,
       maxPrice,
     },
@@ -54,7 +64,7 @@ export function catalogQueryParams(query: CatalogQuery, overrides: { category?: 
   const result: Record<string, string> = {};
   if (category) result.category = category;
   const collection = overrides.collection === undefined ? query.filters.collection : overrides.collection;
-  if (collection && (overrides.category === undefined || (category && collectionCategories[collection] === category))) result.collection = collection;
+  if (collection && (overrides.category === undefined || (category && collectionCategories[collection] === category))) result.collection = collectionUrlSlugs[collection];
   const collections = overrides.category === undefined
     ? query.filters.collections
     : query.filters.collections?.filter(
@@ -62,7 +72,7 @@ export function catalogQueryParams(query: CatalogQuery, overrides: { category?: 
       );
 
   if (collections?.length) {
-    result.collections = collections.join(",");
+    result.collections = collections.map(id => collectionUrlSlugs[id]).join(",");
   }
   if (query.filters.minPrice !== undefined) result.minPrice = euros(query.filters.minPrice);
   if (query.filters.maxPrice !== undefined) result.maxPrice = euros(query.filters.maxPrice);

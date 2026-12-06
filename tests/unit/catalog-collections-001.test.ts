@@ -1,12 +1,12 @@
 import {describe, expect, it, vi} from "vitest";
 import {parse, evaluate} from "groq-js";
-import {collectionCategories} from "@/content/catalogCollections";
+import {allArrangementsId, collectionCategories, collectionUrlSlugs, editorialCollectionHref, type CollectionId} from "@/content/catalogCollections";
 import {parseCatalogQuery, catalogQueryParams} from "@/content/catalogQuery";
 import {CATALOG_COUNT_QUERY, CATALOG_ITEMS_QUERY} from "@/content/sanity/queries";
 vi.mock("server-only", () => ({}));
 import {parseCatalogProduct} from "@/content/sanity/products";
 
-const tag = "bouquet-soft-romance";
+const tag = "bouquet-natural-airy";
 const dataset = Array.from({length: 26}, (_, i) => ({_id: `p${String(i).padStart(2,"0")}`, _type: "product", active: true, category: "bouquets", priceCents: 100, title: {en: `A${i}`, ru: `Б${i}`, sr: `C${i}`}, collections: i === 25 ? undefined : [tag, "bouquet-sunset"]}));
 async function query(q: string, params: Record<string, string | number | null>) {return (await evaluate(parse(q, {params}), {dataset, params})).get();}
 describe("collection filtering", () => {
@@ -15,9 +15,40 @@ describe("collection filtering", () => {
     expect(parseCatalogQuery({collection: "bad"}).filters.collection).toBeUndefined();
     expect(parseCatalogQuery({category: "gifts", collection: tag}).filters.collection).toBeUndefined();
     const q = parseCatalogQuery({category: "bouquets", collection: tag, minPrice: "1", sort: "newest"});
-    expect(catalogQueryParams(q, {page: 2})).toEqual({category: "bouquets", collection: tag, minPrice: "1.00", sort: "newest", page: "2"});
+    expect(catalogQueryParams(q, {page: 2})).toEqual({category: "bouquets", collection: "monobouquets", minPrice: "1.00", sort: "newest", page: "2"});
     expect(catalogQueryParams(q, {category: null})).toEqual({minPrice: "1.00", sort: "newest"});
     expect(catalogQueryParams(q, {category: "gifts"})).toEqual({category: "gifts", minPrice: "1.00", sort: "newest"});
+  });
+  it("round trips every readable category slug to the exact stored ID", () => {
+    expect(new Set(Object.values(collectionUrlSlugs)).size).toBe(16);
+    for (const id of Object.keys(collectionCategories) as CollectionId[]) {
+      if (id === allArrangementsId) continue;
+      const href = editorialCollectionHref(id);
+      expect(href.query).toEqual({category: collectionCategories[id], collection: collectionUrlSlugs[id]});
+      const q = parseCatalogQuery(href.query);
+      expect(q.invalid).toBeUndefined();
+      expect(q.filters.collection).toBe(id);
+      expect(parseCatalogQuery({collection: id}).filters.collection).toBe(id);
+      expect(catalogQueryParams(q)).toEqual(href.query);
+    }
+    expect(parseCatalogQuery({collections:"monobouquets,bouquet-natural-airy"}).invalid).toBe(true);
+    expect(parseCatalogQuery({collections:"all-arrangements,monobouquets"}).invalid).toBe(true);
+    expect(parseCatalogQuery({category:"gifts",collection:"all-arrangements"}).invalid).toBe(true);
+  });
+  it("shows all active bouquets, including untagged products, from All Arrangements", async () => {
+    const href = editorialCollectionHref(allArrangementsId);
+    expect(href.query).toEqual({category:"bouquets"});
+    for (const raw of [href.query, {collection: allArrangementsId}, {collection:"all-arrangements"}, {collections:"all-arrangements"}]) {
+      const q = parseCatalogQuery(raw);
+      expect(q.invalid).toBeUndefined();
+      expect(q.filters.category).toBe("bouquets");
+      expect(q.filters.collection).toBeUndefined();
+      expect(q.filters.collections).toBeUndefined();
+      expect(catalogQueryParams(q)).toEqual(href.query);
+      const params = {category:q.filters.category ?? null, collection:q.filters.collection ?? null, minPrice:null, maxPrice:null,sort:"price-asc",locale:"en",start:0,end:30};
+      expect(await query(CATALOG_COUNT_QUERY, params)).toBe(26);
+      expect((await query(CATALOG_ITEMS_QUERY, params)).map((x: {_id:string}) => x._id)).toContain("p25");
+    }
   });
   it.each(["en", "ru", "sr"])("matches count and stable pages in %s", async locale => {
     const p = {collection: tag, category: "bouquets", minPrice: 100, maxPrice: 100, sort: "price-asc", locale, start: 0, end: 12};

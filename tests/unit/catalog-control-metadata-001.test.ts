@@ -28,7 +28,7 @@ describe("published control metadata boundary",()=>{
   it("uses only published reader even during draft product preview and never exposes technical IDs as titles",async()=>{
     const props=collection(await CatalogPage({query}));
     expect(state.calls).toEqual([BOUQUETS_QUERY,BALLOONS_QUERY,CATALOG_PRICE_DOMAIN_QUERY]);
-    expect(props.options).toHaveLength(16); expect(props.options.map(x=>x.title)).toEqual(Array(16).fill("Synthetic")); expect(props.options.every(x=>x.title!==x.id)).toBe(true);
+    expect(props.options).toHaveLength(15); expect(props.options.map(x=>x.title)).toEqual(Array(15).fill("Synthetic")); expect(props.options.every(x=>x.title!==x.id)).toBe(true);
     expect(props.priceDomain).toEqual({min:100,max:900}); expect(props.preview).toBe(true);
   });
   it("does not fetch products or metadata for invalid filters",async()=>{
@@ -37,7 +37,7 @@ describe("published control metadata boundary",()=>{
     expect(JSON.stringify(view.props.children)).toContain(en.invalidFilters);
   });
   it("keeps numeric filters if public price metadata fails",async()=>{
-    state.failure="domain";const props=collection(await CatalogPage({query}));expect(props.priceDomain).toBeNull();expect(props.options).toHaveLength(16);
+    state.failure="domain";const props=collection(await CatalogPage({query}));expect(props.priceDomain).toBeNull();expect(props.options).toHaveLength(15);
   });
   it("fails closed for missing canonical English text",async()=>{state.failure="missing";await expect(CatalogPage({query})).rejects.toThrow("CMS content is unavailable");});
   it("sanitizes editorial transport failures",async()=>{state.failure="label";await expect(CatalogPage({query})).rejects.toThrow(/^CMS content is unavailable$/);});

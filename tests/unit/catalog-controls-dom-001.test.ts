@@ -27,7 +27,7 @@ describe("catalogue controls", () => {
     expect([...document.querySelectorAll<HTMLInputElement>('[role="dialog"] input[type="checkbox"]')].map(x=>x.checked)).toEqual([true,false]);
     await click(document.querySelectorAll('[role="dialog"] input[type="checkbox"]')[1]);
     await click(button("Apply"));
-    expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{collections:"bouquet-natural-airy,balloons-category-sets",minPrice:"1.25",sort:"newest"}},{scroll:false});
+    expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{collections:"monobouquets,helium-and-personalised-balloons",minPrice:"1.25",sort:"newest"}},{scroll:false});
     await click(trigger); await click(button("Reset"));
     expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{sort:"newest"}},{scroll:false});
   });
@@ -41,7 +41,7 @@ describe("catalogue controls", () => {
     await click(trigger); await act(async () => document.body.dispatchEvent(new Event("pointerdown",{bubbles:true})));
     expect(host.querySelector('input[type="radio"]')).toBeNull();
     await click(trigger); await click(host.querySelectorAll('input[type="radio"]')[1]);
-    expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{collection:"bouquet-natural-airy",minPrice:"1.25",sort:"price-desc"}},{scroll:false});
+    expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{collection:"monobouquets",minPrice:"1.25",sort:"price-desc"}},{scroll:false});
   });
   it("synchronizes range and price, rejects inverted prices and preserves outside-domain input", async () => {
     await click(button("Filter"));
@@ -68,7 +68,7 @@ describe("catalogue controls", () => {
     expect([...document.querySelectorAll<HTMLInputElement>('[role="dialog"] input[type="checkbox"]')].map(x=>x.checked)).toEqual([false,true]);
     expect(document.querySelector<HTMLInputElement>('[role="dialog"] input[type="text"]')?.value).toBe("90071992547409.91");
     await click(button("Apply"));
-    expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{collections:"balloons-category-sets",minPrice:"90071992547409.91",sort:"name-asc"}},{scroll:false});
+    expect(push).toHaveBeenLastCalledWith({pathname:"/catalog",query:{collections:"helium-and-personalised-balloons",minPrice:"90071992547409.91",sort:"name-asc"}},{scroll:false});
   });
   it("contains focus in the modal and returns focus to its trigger", async () => {
     const trigger=button("Filter"); trigger?.focus(); await click(trigger);

@@ -5,7 +5,7 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {describe, expect, it, vi} from "vitest";
 import {mergeDocument} from "./cms-document.fixture";
 import {bouquetCards} from "@/content/bouquets";
-import {collectionCategories} from "@/content/catalogCollections";
+import {allArrangementsId, collectionCategories, collectionUrlSlugs} from "@/content/catalogCollections";
 vi.mock("server-only", () => ({}));
 vi.mock("@/components/widgets/EnquiryLink/EnquiryLink", () => ({EnquiryLink: ({children}: {children: ReactNode}) => createElement("span", null, children)}));
 vi.mock("next/image", () => ({default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt})}));
@@ -29,7 +29,12 @@ describe.each(["en", "ru", "sr"] as const)("editorial collections in %s", locale
     const root = document.createElement("div"); root.innerHTML = html;
     const links = [...root.querySelectorAll<HTMLAnchorElement>('a[href^="/catalog?"]')];
     for (const [id, category] of Object.entries(collectionCategories)) {
-      const matching = links.filter(link => new URL(link.href).searchParams.get("collection") === id);
+      const matching = links.filter(link => {
+        const params = new URL(link.href).searchParams;
+        return id === allArrangementsId
+          ? params.get("category") === "bouquets" && !params.has("collection")
+          : params.get("collection") === collectionUrlSlugs[id as keyof typeof collectionUrlSlugs];
+      });
       expect(matching).toHaveLength(1);
       expect(matching.every(link => new URL(link.href).searchParams.get("category") === category)).toBe(true);
       const link = matching[0];
