@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "cdn.sanity.io",
-        pathname: "/images/zhn2ddaj/production/**",
+        pathname: "/images/zhn2ddaj/staging/**",
       },
     ],
   },

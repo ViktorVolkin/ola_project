@@ -17,7 +17,7 @@ export function createPageEditing({documentId, documentType, locale, enabled, co
     id: documentId,
     type: documentType,
     projectId: "zhn2ddaj",
-    dataset: "production",
+    dataset: "staging",
     baseUrl: studioUrl(),
     path: sourcePath ? sourcePath(path) : path,
   }).toString() : undefined;

@@ -22,7 +22,7 @@ export default defineConfig({
   name: "default",
   title: "OLA Home",
   projectId: "zhn2ddaj",
-  dataset: "production",
+  dataset: "staging",
   plugins: [
     ...presentationPlugins(previewUrl),
     createStructurePlugin(previewUrl),

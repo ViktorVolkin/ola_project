@@ -37,7 +37,7 @@ function canonicalImage(value: unknown): CanonicalImage | null {
 }
 function buildImageUrl(source: CanonicalImage, width: number): string | null {
   try {
-    const url = imageUrlBuilder({projectId: "zhn2ddaj", dataset: "production"}).image(source).width(width).url();
+    const url = imageUrlBuilder({projectId: "zhn2ddaj", dataset: "staging"}).image(source).width(width).url();
     const rect = new URL(url).searchParams.get("rect")?.split(",").map(Number);
     return rect && (rect[2] < 1 || rect[3] < 1) ? null : url;
   } catch { return null; }

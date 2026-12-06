@@ -102,7 +102,7 @@ export function parseCatalogProduct(value: unknown, locale: Locale, editingEnabl
       const ref = entry.asset._ref;
       const match = typeof ref === "string" ? /^file-([a-f0-9]{40})-(mp4|webm)$/.exec(ref) : null;
       const mimeType = match?.[2] === "mp4" ? "video/mp4" : "video/webm";
-      const url = match ? `https://cdn.sanity.io/files/zhn2ddaj/production/${match[1]}.${match[2]}` : null;
+      const url = match ? `https://cdn.sanity.io/files/zhn2ddaj/staging/${match[1]}.${match[2]}` : null;
       const description = localizedText(entry.description, locale);
       if (!url || entry.fileAsset.url !== url || entry.fileAsset.mimeType !== mimeType || !description) return reject("invalid-video-content");
       const emptyPoster = isObject(entry.poster) && entry.poster._type === "image" && Object.keys(entry.poster).length === 1;

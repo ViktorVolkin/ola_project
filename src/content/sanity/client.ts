@@ -4,7 +4,7 @@ import {createClient} from "next-sanity";
 /** Public reads never inherit an editor credential or mutable request config. */
 export const client = createClient({
   projectId: "zhn2ddaj",
-  dataset: "production",
+  dataset: "staging",
   apiVersion: "2025-02-19",
   useCdn: false,
   perspective: "published",
