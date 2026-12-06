@@ -48,7 +48,7 @@ export function CatalogControls({labels, query, options, priceDomain}: {labels:L
   function apply() {
     const low = cents(min), high = cents(max);
     if (low === null || high === null || (low !== undefined && high !== undefined && low > high)) {setError(true); return;}
-    navigate({...query, filters: { ...(selected.length ? {collections:selected} : query.filters.category && !query.filters.collection && !query.filters.collections ? {category:query.filters.category} : {}), minPrice:low, maxPrice:high}});
+    navigate({...query, filters: { category: query.filters.category, ...(selected.length ? {collections:selected} : {}), minPrice:low, maxPrice:high}});
     setModal(false);
   }
   return <div className={styles.controls}>
@@ -58,14 +58,57 @@ export function CatalogControls({labels, query, options, priceDomain}: {labels:L
     </div>
     <Popup title={labels.filter} closeLabel={labels.closeFilter} open={modal} onOpenChange={openChange} className={styles.modal} overlayClassName={styles.overlay} trigger={<button type="button" className={styles.button} disabled={pending}>{labels.filter}</button>}>
       <div className={styles.body}>
-        <fieldset className={styles.collections}><legend>{labels.categoriesLabel}</legend>{(["bouquets","balloons","gifts"] as const).map(category => <div key={category}><h3>{labels[category]}</h3>{options.filter(option => option.category === category).map(option => <label key={option.id}><input type="checkbox" checked={selected.includes(option.id)} onChange={event => setSelected(event.target.checked ? [...selected, option.id] : selected.filter(id => id !== option.id))} />{option.title}</label>)}</div>)}</fieldset>
+        <div className={styles.collectionGroups}>
+          {(["bouquets", "balloons", "gifts"] as const)
+            .filter(category =>
+              !query.filters.category ||
+              query.filters.category === category
+            )
+            .map(category => {
+              const items = options.filter(
+                option => option.category === category
+              );
+              const count = items.filter(
+                option => selected.includes(option.id)
+              ).length;
+
+              if (!items.length) return null;
+
+              return (
+                <details key={category} className={styles.accordion}>
+                  <summary>
+                    {labels[category]}{count ? ` (${count})` : ""}
+                  </summary>
+                  <fieldset className={styles.collections}>
+                    <legend className={styles.hiddenLegend}>
+                      {labels[category]}
+                    </legend>
+                    {items.map(option => (
+                      <label key={option.id}>
+                        <input
+                          type="checkbox"
+                          checked={selected.includes(option.id)}
+                          onChange={event =>
+                            setSelected(event.target.checked
+                              ? [...selected, option.id]
+                              : selected.filter(id => id !== option.id))
+                          }
+                        />
+                        {option.title}
+                      </label>
+                    ))}
+                  </fieldset>
+                </details>
+              );
+            })}
+        </div>
         <fieldset className={styles.price}><legend>{labels.priceLabel}</legend><label>{labels.priceFrom}<input type="text" inputMode="decimal" value={min} onChange={event => setMin(event.target.value)} aria-invalid={error} aria-describedby={error ? "catalog-price-error" : undefined}/></label><label>{labels.priceTo}<input type="text" inputMode="decimal" value={max} onChange={event => setMax(event.target.value)} aria-invalid={error} aria-describedby={error ? "catalog-price-error" : undefined}/></label></fieldset>
         {showRanges && <div className={styles.ranges}>
           <input type="range" aria-label={`${labels.priceLabel} ${labels.priceFrom}`} min={priceDomain.min} max={priceDomain.max} step={1} value={low ?? priceDomain.min} aria-valuetext={`€${euro(low ?? priceDomain.min)}`} onChange={event => setMin(euro(Number(event.target.value)))} />
           <input type="range" aria-label={`${labels.priceLabel} ${labels.priceTo}`} min={priceDomain.min} max={priceDomain.max} step={1} value={high ?? priceDomain.max} aria-valuetext={`€${euro(high ?? priceDomain.max)}`} onChange={event => setMax(euro(Number(event.target.value)))} />
         </div>}
         {error && <p id="catalog-price-error" role="alert">{labels.priceError}</p>}
-        <div className={styles.footer}><button type="button" onClick={() => {setSelected([]);setMin("");setMax("");setError(false);navigate({...query,filters:{}});setModal(false);}}>{labels.reset}</button><button type="button" onClick={apply}>{labels.apply}</button></div>
+        <div className={styles.footer}><button type="button" onClick={() => {setSelected([]);setMin("");setMax("");setError(false);navigate({...query,filters:{category:query.filters.category}});setModal(false);}}>{labels.reset}</button><button type="button" onClick={apply}>{labels.apply}</button></div>
       </div>
     </Popup>
     {pending && <span role="status">{labels.updating}</span>}

@@ -70,8 +70,7 @@
       clamp(0px, calc(5.059524vw - 38.857143px), 34px)
   );
 }
-.caption {
-}
+
 .extraLabel {
   display: flex;
   align-items: center;
@@ -88,9 +87,7 @@
   font-weight: 500;
   padding-inline: 12px;
 }
-.desktopAction {
-  display: none;
-}
+
 .visuallyHidden {
   composes: visuallyHidden from "../BalloonsCommon.module.css";
 }
@@ -108,11 +105,7 @@
   }
   .extra {
   }
-  .caption {
-    align-items: flex-start;
-    gap: 8px;
-    padding: 12px;
-  }
+
   .section .enquire {
     padding-inline: 0;
   }
@@ -129,16 +122,7 @@
   .extras {
     justify-content: start;
   }
-  .caption {
-    padding: 12px 0 0;
-  }
-  .extraLabel,
-  .compactAction {
-    display: none;
-  }
-  .desktopAction {
-    display: inline;
-  }
+
   .section .enquire {
     font-weight: 400;
     color: var(--color-ink);

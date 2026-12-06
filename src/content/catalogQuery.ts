@@ -55,7 +55,15 @@ export function catalogQueryParams(query: CatalogQuery, overrides: { category?: 
   if (category) result.category = category;
   const collection = overrides.collection === undefined ? query.filters.collection : overrides.collection;
   if (collection && (overrides.category === undefined || (category && collectionCategories[collection] === category))) result.collection = collection;
-  if (query.filters.collections?.length) result.collections = query.filters.collections.join(",");
+  const collections = overrides.category === undefined
+    ? query.filters.collections
+    : query.filters.collections?.filter(
+        id => category && collectionCategories[id] === category
+      );
+
+  if (collections?.length) {
+    result.collections = collections.join(",");
+  }
   if (query.filters.minPrice !== undefined) result.minPrice = euros(query.filters.minPrice);
   if (query.filters.maxPrice !== undefined) result.maxPrice = euros(query.filters.maxPrice);
   const sort = overrides.sort ?? query.sort;
