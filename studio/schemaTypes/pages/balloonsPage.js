@@ -1,4 +1,5 @@
 import { defineType } from "sanity";
+import {pilotArray} from "../shared/pilotArrays.js";
 import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo } from "../shared/fields.js";
 
 export const balloonsPage = defineType({
@@ -27,25 +28,12 @@ export const balloonsPage = defineType({
     section(
       "categories",
       "Categories",
-      ["sets", "balloons", "gifts", "personalised"].map((name) =>
-        section(name, name[0].toUpperCase() + name.slice(1), [
-          localized("title", "Title"),
-          localized("description", "Description", true),
-          localized("imageAlt", "Photo description"),
-          photo("photo", "Photo"),
-        ]),
-      ),
+      [pilotArray("categories")],
     ),
     section("favourites", "Favourites", [
       localized("eyebrow", "Small heading"),
       localized("title", "Heading", true),
-      ...["blush", "birthday", "colourful", "neutral"].map((name) =>
-        section(name, name[0].toUpperCase() + name.slice(1), [
-          localized("title", "Title"),
-          localized("imageAlt", "Photo description"),
-          photo("photo", "Photo"),
-        ]),
-      ),
+      pilotArray("favourites"),
     ]),
     section("personalisation", "Personalisation", [
       localized("eyebrow", "Small heading"),
@@ -53,13 +41,7 @@ export const balloonsPage = defineType({
       localized("body", "Body", true),
       localized("imageAlt", "Photo description"),
       photo("photo", "Photo"),
-      ...["chocolates", "teddy", "card", "personalisation"].map((name) =>
-        section(name, name[0].toUpperCase() + name.slice(1), [
-          localized("title", "Title"),
-          localized("imageAlt", "Photo description"),
-          photo("photo", "Photo"),
-        ]),
-      ),
+      pilotArray("personalisation"),
     ]),
     section("cta", "Final invitation", [
       localized("title", "Heading", true),

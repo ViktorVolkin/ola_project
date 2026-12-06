@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from "vitest";
 vi.mock("server-only", () => ({}));
-import {readFileSync} from "node:fs";
+import {studioConfig} from "./studio-config.fixture";
 import {bouquetTextKeys, parseBouquets, type BouquetCopy} from "@/content/sanity/bouquets";
 import {mergeDocument} from "./cms-document.fixture";
 
@@ -12,7 +12,10 @@ describe("independent seasonal CMS photos", () => {
   it("accepts four distinct validated images and exposes four Studio upload fields", () => {
     const result = parseBouquets(mergeDocument("bouquets", photos), "en", local)!;
     for (const [i, key] of keys.entries()) expect(result.images).toHaveProperty(key, expect.objectContaining({src: expect.stringContaining(String(i + 1).repeat(40))}));
-    const studio = readFileSync("studio/schemaTypes/pages/bouquetsPage.js", "utf8");
-    for (const key of keys) expect(studio).toContain(key);
+    const seasons = studioConfig.schema.types.find(type=>type.name==="bouquetsPage")!.fields!.find(field=>field.name==="seasons")!;
+    expect(seasons.type).toBe("array");
+    expect(seasons.of![0].name).toBe("editorialSeasonsItem");
+    expect(seasons.of![0].fields!.find(field=>field.name==="photo")?.type).toBe("image");
+    expect(seasons.of![0].fields!.find(field=>field.name==="title")?.fields!.map(field=>field.name)).toEqual(["en","ru","sr"]);
   });
 });

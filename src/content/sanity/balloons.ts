@@ -4,6 +4,7 @@ import { BALLOONS_QUERY } from "./queries";
 import type { BalloonsContent } from "@/content/types/balloons";
 import {balloonsShape} from "./shapes";
 import { imagePresentation, type CmsImage } from "./image";
+import {balloonsStorageView, type PilotSourcePaths} from "./pilot-arrays";
 
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -42,6 +43,7 @@ export type CmsBalloons = {
   content: BalloonsContent;
   images: BalloonsImages;
   labels: Partial<Record<(typeof balloonsLabelKeys)[number], string>>;
+  sourcePaths: PilotSourcePaths;
 };
 
 function parse(value: unknown, locale: Locale, published: CmsBalloons | null, draft: boolean) {
@@ -54,6 +56,9 @@ function parse(value: unknown, locale: Locale, published: CmsBalloons | null, dr
       : value._id !== "balloonsPage")
   )
     return null;
+  const view = balloonsStorageView(value);
+  if (!view) return null;
+  value = view.value;
   const fallback = balloonsShape();
   const fallbackPaths: string[] = [];
   function text(path: string, existing: string): string {
@@ -117,11 +122,11 @@ function parse(value: unknown, locale: Locale, published: CmsBalloons | null, dr
     if (validText(candidate)) labels[key] = candidate;
     else fallbackPaths.push(path);
   }
-  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths, sourcePaths: view.sourcePaths };
 }
 export function parseBalloons(value: unknown, locale: Locale): CmsBalloons | null {
   const result = parse(value, locale, null, false);
-  return result ? { content: result.content, images: result.images, labels: result.labels } : null;
+  return result ? { content: result.content, images: result.images, labels: result.labels, sourcePaths: result.sourcePaths } : null;
 }
 export function parsePreviewBalloons(
   value: unknown,

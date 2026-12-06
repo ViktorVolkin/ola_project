@@ -9,16 +9,17 @@ type PageEditingConfig = {
   locale: Locale;
   enabled: boolean;
   contentPath?: (path: string) => string;
+  sourcePath?: (path: string) => string;
 };
 
-export function createPageEditing({documentId, documentType, locale, enabled, contentPath}: PageEditingConfig) {
+export function createPageEditing({documentId, documentType, locale, enabled, contentPath, sourcePath}: PageEditingConfig) {
   const attribute = (path: string) => enabled ? createDataAttribute({
     id: documentId,
     type: documentType,
     projectId: "zhn2ddaj",
     dataset: "production",
     baseUrl: studioUrl(),
-    path,
+    path: sourcePath ? sourcePath(path) : path,
   }).toString() : undefined;
   return {
     text: (path: string) => enabled ? attribute(`${contentPath ? contentPath(path) : path}.${locale}`) : undefined,

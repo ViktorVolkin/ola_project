@@ -2,6 +2,7 @@ import type { Locale } from "next-intl";
 import { loadPage } from "./fetch";
 import { BOUQUETS_QUERY } from "./queries";
 import { imagePresentation, type CmsImage } from "./image";
+import {bouquetsStorageView, type PilotSourcePaths} from "./pilot-arrays";
 
 // Only these listing fields are read, even if a document contains other data.
 export const bouquetTextKeys = [
@@ -70,6 +71,7 @@ const unusedImageKeys: readonly string[] = ["selector1", "selector2", "selector3
 export type CmsBouquets = {
   content: BouquetCopy;
   images: Partial<Record<BouquetImageKey, CmsImage>>;
+  sourcePaths: PilotSourcePaths;
 };
 const object = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
@@ -89,22 +91,25 @@ function parse(
       : value._id !== "bouquetsPage")
   )
     return null;
+  const view = bouquetsStorageView(value);
+  if (!view) return null;
+  value = view.value;
   const content = {} as BouquetCopy;
   const images: CmsBouquets["images"] = {};
   const fallbackPaths: string[] = [];
   for (const key of bouquetTextKeys) {
-    const field = value[key];
+    const field = view.value[key];
     const text = object(field) ? field[locale] : undefined;
     if (typeof text === "string" && text.trim() && text.length <= 10000 && !/[<>]/.test(text))
       content[key] = text;
     else if (!unusedTextKeys.includes(key)) fallbackPaths.push(`${key}.${locale}`);
   }
   for (const key of bouquetImageKeys) {
-    const image = imagePresentation(value[key]);
+    const image = imagePresentation(view.value[key]);
     if (image) images[key] = image;
     else if (key !== "seasonal" && !unusedImageKeys.includes(key)) fallbackPaths.push(key);
   }
-  return fallbackPaths.length ? null : { content, images, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, fallbackPaths, sourcePaths: view.sourcePaths };
 }
 export function parseBouquets(
   value: unknown,
@@ -112,7 +117,7 @@ export function parseBouquets(
   local: BouquetCopy,
 ): CmsBouquets | null {
   const result = parse(value, locale, local, null, false);
-  return result && { content: result.content, images: result.images };
+  return result && { content: result.content, images: result.images, sourcePaths: result.sourcePaths };
 }
 export function parsePreviewBouquets(
   value: unknown,

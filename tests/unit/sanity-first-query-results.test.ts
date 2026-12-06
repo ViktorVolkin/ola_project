@@ -15,6 +15,7 @@ import {parseContact} from "@/content/sanity/contact";
 import bouquetCopy from "@/i18n/messages/bouquets/en.json";
 import contactCopy from "@/i18n/messages/contact/en.json";
 import mapping from "../../scripts/content-diff/mapping.json";
+import {syntheticPilotDocument, legacyPilotDocument} from "./sanity-attribute-pilot.fixture";
 
 // Existing installed GROQ engine is a local test oracle, never a network mock
 // claimed as live CMS evidence. No TypeGen/CLI or environment-file loading.
@@ -65,7 +66,9 @@ describe("six result-typed GROQ projections", () => {
   it.each(Object.keys(queryFor) as (keyof typeof queryFor)[])("retains every schema field, mapped locale and image geometry: %s", async page => {
     const type = schema.find(field => field.name === `${page}Page`);
     if (!type?.fields) throw Error("Missing page schema");
-    const document = {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(type.fields, page)};
+    const document = page === "bouquets" || page === "balloons" ? syntheticPilotDocument(`${page}Page`) : {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(type.fields, page)};
+    delete (document as Record<string, unknown>)._rev;
+    const semanticView = page === "bouquets" || page === "balloons" ? legacyPilotDocument(document) : document;
     const tree = parse(queryFor[page]);
     const projected = await (await evaluate(tree, {dataset: [document]})).get();
     // Named projection must retain the full nested data, not only title samples.
@@ -78,7 +81,7 @@ describe("six result-typed GROQ projections", () => {
       for (const [localPath, cmsPath] of Object.entries(pageMapping)) {
         const actual = localPath.startsWith("content.") ? at(decoded?.content, localPath.slice(8)) :
           ["bouquets", "contact"].includes(page) ? at(decoded?.content, localPath) : at(decoded, `labels.${localPath}`);
-        expect(actual, `${page}.${cmsPath}.${locale}`).toBe(at(document, `${cmsPath}.${locale}`));
+        expect(actual, `${page}.${cmsPath}.${locale}`).toBe(at(semanticView, `${cmsPath}.${locale}`));
       }
     }
   });

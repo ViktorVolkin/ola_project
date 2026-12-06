@@ -1,4 +1,5 @@
 import { defineType } from "sanity";
+import {pilotArray} from "../shared/pilotArrays.js";
 import { editorialLocalized as localized, editorialPhoto as photo, localized as optionalLocalized, photo as optionalPhoto } from "../shared/fields.js";
 
 export const bouquetsPage = defineType({
@@ -28,14 +29,7 @@ export const bouquetsPage = defineType({
       "bright",
       "natural",
       "statement",
-      "cardSoft",
-      "cardNatural",
-      "cardPeachy",
-      "cardWild",
-      "cardSunset",
-      "cardLavender",
-      "cardGarden",
-      "cardBeauty",
+
       "enquire",
       "pending",
       "customEyebrow",
@@ -45,10 +39,7 @@ export const bouquetsPage = defineType({
       "seasonalEyebrow",
       "seasonalTitle",
       "seasonalBody",
-      "spring",
-      "summer",
-      "autumn",
-      "winter",
+
     ].map((name) => ({ ...(["all", "soft", "bright", "natural", "statement", "pending"].includes(name) ? optionalLocalized(name, name) : localized(name, name)), group: "listing" })),
     ...[
       "selector1",
@@ -56,23 +47,15 @@ export const bouquetsPage = defineType({
       "selector3",
       "selector4",
       "selector5",
-      "card1",
-      "card2",
-      "card3",
-      "card4",
-      "card5",
-      "card6",
-      "card7",
-      "card8",
+
       "custom",
     ].map((name) => ({ ...(name.startsWith("selector") ? optionalPhoto(name, name) : photo(name, name)), group: "listing" })),
     ...[
       ["seasonal", "Seasonal fallback montage (optional)"],
-      ["seasonalSpring", "Spring photo"],
-      ["seasonalSummer", "Summer photo"],
-      ["seasonalAutumn", "Autumn photo"],
-      ["seasonalWinter", "Winter photo"],
+
     ].map(([name, title]) => ({ ...(name === "seasonal" ? optionalPhoto(name, title) : photo(name, title)), group: "listing" })),
+    {...pilotArray("cards"), group: "listing"},
+    {...pilotArray("seasons"), group: "listing"},
   ],
   preview: {
     prepare: () => ({ title: "OLA · Bouquets", subtitle: "EN · RU · SR — listing and hero" }),

@@ -10,31 +10,24 @@ import { createPageEditing } from "@/content/sanity/editing";
 import { type BouquetImageKey } from "@/content/sanity/bouquets";
 import { CmsPreviewStatus } from "@/components/shared/CmsPreviewStatus";
 import {requireCmsImage} from "@/content/sanity/image";
+import {pilotSourcePath, bouquetCardSources} from "@/content/sanity/pilot-arrays";
 
 export default async function BouquetsPage() {
   const locale = await getLocale();
 
-  const { content, images, source, preview } = await resolveBouquetsContent(locale);
+  const { content, images, source, preview, sourcePaths } = await resolveBouquetsContent(locale);
   const editing = createPageEditing({
     documentId: "bouquetsPage",
     documentType: "bouquetsPage",
     locale,
+    sourcePath: path => pilotSourcePath(sourcePaths, path),
     enabled:
       source === "preview" &&
       !!process.env.SANITY_API_READ_TOKEN &&
       !!process.env.SANITY_PREVIEW_ORIGIN,
   });
 
-  const cardKeys = [
-    "cardSoft",
-    "cardNatural",
-    "cardPeachy",
-    "cardWild",
-    "cardSunset",
-    "cardLavender",
-    "cardGarden",
-    "cardBeauty",
-  ] as const;
+
   const seasons = [
     ["spring", "seasonalSpring"],
     ["summer", "seasonalSummer"],
@@ -81,12 +74,12 @@ export default async function BouquetsPage() {
         heading={content.heading}
         headingEdit={editing.text("heading")}
 
-        cards={bouquetCards.map((item, index) => ({
+        cards={bouquetCards.map((item) => ({
           ...item,
-          image: image(`card${index + 1}` as BouquetImageKey, item.image),
-          imageEdit: editing.image(`card${index + 1}`),
-          title: content[cardKeys[index]],
-          titleEdit: editing.text(cardKeys[index]),
+          image: image(bouquetCardSources[item.id][1], item.image),
+          imageEdit: editing.image(bouquetCardSources[item.id][1]),
+          title: content[bouquetCardSources[item.id][0]],
+          titleEdit: editing.text(bouquetCardSources[item.id][0]),
 
         }))}
 

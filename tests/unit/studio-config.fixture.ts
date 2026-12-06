@@ -8,6 +8,7 @@ export type StudioField = {
   name: string;
   type: string;
   fields?: StudioField[];
+  of?: StudioField[];
   group?: string;
 };
 

@@ -1,4 +1,5 @@
 import type { ProductCategory } from "@/content/types/product";
+import {balloonsStorageView, bouquetsStorageView, pilotGroups} from "./sanity/pilot-arrays";
 
 export const collectionCategories = {
   "bouquet-soft-romance": "bouquets",
@@ -19,7 +20,8 @@ export const collectionCategories = {
   "balloons-favourite-neutral": "balloons",
 } as const satisfies Record<string, ProductCategory>;
 export type CollectionId = keyof typeof collectionCategories;
-/** Paths of the editorial cards that link to each stable collection ID. */
+/** Semantic VIEW paths, not storage paths. Use collectionEditorialTitle for
+ * native array storage; do not split selector strings or change business IDs. */
 export const collectionCardPaths: Record<CollectionId, string> = {
   "bouquet-soft-romance": "cardSoft", "bouquet-natural-airy": "cardNatural",
   "bouquet-peachy-mood": "cardPeachy", "bouquet-wild-beauty": "cardWild",
@@ -32,4 +34,23 @@ export const collectionCardPaths: Record<CollectionId, string> = {
 };
 export function isCollectionId(value: unknown): value is CollectionId {
   return typeof value === "string" && Object.hasOwn(collectionCategories, value);
+}
+
+/** Bounded editorial title lookup through the same page storage adapters. */
+export function collectionEditorialTitle(id: CollectionId, document: unknown): unknown {
+  if (collectionCategories[id] === "bouquets") {
+    const view = bouquetsStorageView(document);
+    const index = (pilotGroups.cards.ids as readonly string[]).indexOf(id);
+    return view && index >= 0 ? view.value[pilotGroups.cards.keys[index]] : undefined;
+  }
+  const view = balloonsStorageView(document);
+  if (!view) return undefined;
+  for (const group of ["categories", "favourites"] as const) {
+    const spec = pilotGroups[group];
+    const key = spec.keys.find(key => id === `balloons-${group === "categories" ? "category" : "favourite"}-${key}`);
+    if (!key) continue;
+    const section = view.value[group] as Record<string, {title?: unknown}>;
+    return section[key]?.title;
+  }
+  return undefined;
 }

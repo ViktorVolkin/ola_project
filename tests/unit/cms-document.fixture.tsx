@@ -1,5 +1,6 @@
 import {studioConfig} from "./studio-config.fixture";
 import captured from "../fixtures/sanity-first-cms-published.json";
+import {syntheticPilotDocument, legacyPilotDocument} from "./sanity-attribute-pilot.fixture";
 
 /** Captured anonymous SDK response, cross-checked by MCP; not a synthetic API reply. */
 export function publishedDocument(page: Page): Record<string, unknown> {
@@ -19,6 +20,21 @@ function fieldsValue(fields: Field[], page: Page, prefix = ""): Record<string, u
   }));
 }
 export function completeDocument(page: Page): Record<string, unknown> {
+  // Keep the existing OLD-format strict parser contract; dedicated pilot tests
+  // separately exercise the current native arrays and reject mixed formats.
+  if (page === "bouquets" || page === "balloons") {
+    const doc = legacyPilotDocument(syntheticPilotDocument(`${page}Page`));
+    function originalMarker(value: unknown, prefix: string): void {
+      if (!value || typeof value !== "object" || Array.isArray(value)) return;
+      const object = value as Record<string, unknown>;
+      for (const [key, child] of Object.entries(object)) {
+        if (["en", "ru", "sr"].includes(key)) object[key] = `CMS ${page} ${prefix}.${key}`;
+        else originalMarker(child, prefix ? `${prefix}.${key}` : key);
+      }
+    }
+    originalMarker(doc, "");
+    return doc;
+  }
   const type = cmsSchema.find(type => type.name === `${page}Page`);
   if (!type?.fields) throw Error("Missing fixture fields");
   return {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(type.fields, page)};

@@ -23,6 +23,9 @@ type HomeCard = TextFields<"title" | "description" | "alt"> & Photo;
 type Extra = TextFields<"title" | "alt"> & Photo;
 type EventCard = TextFields<"title" | "description" | "imageAlt"> & Photo;
 type TitledPhoto = TextFields<"title" | "imageAlt"> & Photo;
+/** Storage contracts retain native keys and payloads; decoder rejects mixed data. */
+type PilotItem<T extends string, V> = {_key: string; _type: T; id: string; value: V};
+type PilotPhotoItem<T extends string> = {_key: string; _type: T; id: string; title: LocalizedText; photo: QueryImage};
 type Step = TextFields<"title" | "description">;
 
 export type HomeQueryResult =
@@ -122,14 +125,14 @@ export type BalloonsQueryResult =
           balloons: EventCard;
           gifts: EventCard;
           personalised: EventCard;
-        }>;
+        }> & {items?: PilotItem<"editorialCategoryCard", EventCard>[] | null};
         favourites: TextFields<"eyebrow" | "title"> &
           Sections<{
             blush: TitledPhoto;
             birthday: TitledPhoto;
             colourful: TitledPhoto;
             neutral: TitledPhoto;
-          }>;
+          }> & {items?: PilotItem<"editorialFavouriteCard", TitledPhoto>[] | null};
         personalisation: TextFields<"eyebrow" | "title" | "body" | "imageAlt"> &
           Photo &
           Sections<{
@@ -137,7 +140,7 @@ export type BalloonsQueryResult =
             teddy: TitledPhoto;
             card: TitledPhoto;
             personalisation: TitledPhoto;
-          }>;
+          }> & {items?: PilotItem<"editorialGiftOption", TitledPhoto>[] | null};
         cta: TextFields<"title" | "body" | "imageAlt"> & Photo;
         labels: TextFields<
           "home" | "exploreSets" | "categoriesLabel" | "enquire" | "askSets" | "createGift"
@@ -147,6 +150,7 @@ export type BalloonsQueryResult =
 
 export type BouquetsQueryResult =
   | (Identity<"bouquetsPage"> &
+      {cards?: PilotPhotoItem<"editorialCardsItem">[] | null; seasons?: PilotPhotoItem<"editorialSeasonsItem">[] | null} &
       TextFields<
         | "breadcrumb"
         | "title"

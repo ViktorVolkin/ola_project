@@ -1,4 +1,11 @@
-// Synthetic editorial documents for page-composition tests; not CMS content.
+// Complete SYNTHETIC OLD editorial documents for page composition. Caption-only
+// fixtures no longer represent the strict array boundary's required media data.
+import {syntheticPilotDocument, legacyPilotDocument} from "../unit/sanity-attribute-pilot.fixture";
 const title = {en:"Synthetic", ru:"Синтетический", sr:"Sintetički"};
-export const bouquetLabels = Object.fromEntries(["cardSoft","cardNatural","cardPeachy","cardWild","cardSunset","cardLavender","cardGarden","cardBeauty"].map(key => [key,title]));
-export const balloonLabels = {categories:Object.fromEntries(["sets","balloons","gifts","personalised"].map(key => [key,{title}])),favourites:Object.fromEntries(["blush","birthday","colourful","neutral"].map(key => [key,{title}]))};
+export const bouquetLabels = legacyPilotDocument(syntheticPilotDocument("bouquetsPage"));
+for (const key of ["cardSoft","cardNatural","cardPeachy","cardWild","cardSunset","cardLavender","cardGarden","cardBeauty"]) bouquetLabels[key] = title;
+export const balloonLabels = legacyPilotDocument(syntheticPilotDocument("balloonsPage"));
+for (const [group,keys] of [["categories",["sets","balloons","gifts","personalised"]],["favourites",["blush","birthday","colourful","neutral"]]] as const) {
+  const section=balloonLabels[group] as Record<string, Record<string, unknown>>;
+  for (const key of keys) section[key].title = title;
+}

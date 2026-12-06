@@ -5,7 +5,7 @@ import { resolveCatalogContent } from "@/content/sanity/products";
 import { CatalogCollection } from "@/components/widgets/CatalogCollection/CatalogCollection";
 import type { CatalogQuery } from "@/content/catalogQuery";
 import {productPath} from "@/content/productPath";
-import {collectionCardPaths, collectionCategories, type CollectionId} from "@/content/catalogCollections";
+import {collectionCardPaths, collectionCategories, collectionEditorialTitle, type CollectionId} from "@/content/catalogCollections";
 import {fetchPublished, CmsContentError} from "@/content/sanity/fetch";
 import {BOUQUETS_QUERY, BALLOONS_QUERY, CATALOG_PRICE_DOMAIN_QUERY} from "@/content/sanity/queries";
 import {Link} from "@/i18n/navigation";
@@ -31,8 +31,7 @@ export default async function CatalogPage({
   ]);
   const options = (Object.keys(collectionCardPaths) as CollectionId[]).map((id) => {
     const source: unknown = id.startsWith("bouquet-") ? bouquets : balloons;
-    const field = collectionCardPaths[id].split(".").reduce<unknown>((value, key) =>
-      value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>)[key] : undefined, source);
+    const field = collectionEditorialTitle(id, source);
     const titles = field && typeof field === "object" ? field as Record<string, unknown> : {};
     if (typeof titles.en !== "string" || !titles.en.trim() || titles.en.length > 10000 || /[<>]/.test(titles.en)) throw new CmsContentError();
     const title = titles[locale] ?? titles.en;

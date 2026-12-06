@@ -10,7 +10,7 @@ vi.mock("@/content/sanity/client", () => import("./cms-client.fixture"));
 vi.mock("next/image", () => ({default: (props: Record<string, unknown>) => createElement("img", props)}));
 vi.mock("next-sanity", () => ({defineQuery: (query: string) => query, createDataAttribute: ({path}: {path: string}) => ({toString: () => path})}));
 vi.mock("next-intl/server", () => ({getLocale: async () => state.locale, getMessages: async () => ({Bouquets: {}}), getTranslations: async () => () => "Browse"}));
-vi.mock("@/content/sanity/bouquets", async importOriginal => ({...await importOriginal<typeof import("@/content/sanity/bouquets")>(), resolveBouquetsContent: async () => ({source: "preview", preview: null, images: state.images, content: Object.fromEntries(bouquetTextKeys.map(k => [k, `${state.locale}-${k}`]))})}));
+vi.mock("@/content/sanity/bouquets", async importOriginal => ({...await importOriginal<typeof import("@/content/sanity/bouquets")>(), resolveBouquetsContent: async () => ({source: "preview", preview: null, sourcePaths: {}, images: state.images, content: Object.fromEntries(bouquetTextKeys.map(k => [k, `${state.locale}-${k}`]))})}));
 vi.mock("@/components/widgets/BouquetBlocks/BouquetsHero/BouquetsHero", () => ({BouquetsHero: () => null}));
 vi.mock("@/components/widgets/BouquetBlocks/BouquetsInspiration/BouquetsInspiration", () => ({BouquetsInspiration: () => null}));
 vi.mock("@/components/widgets/EnquiryLink/EnquiryLink", () => ({EnquiryLink: () => null}));

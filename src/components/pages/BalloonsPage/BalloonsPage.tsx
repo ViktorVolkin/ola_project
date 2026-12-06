@@ -12,13 +12,14 @@ import clsx from "clsx";
 export default async function BalloonsPage() {
   const locale = await getLocale();
 
-  const { content, images, labels, source, preview } = await resolveBalloonsContent(locale);
+  const { content, images, labels, source, preview, sourcePaths } = await resolveBalloonsContent(locale);
 
   const editing = balloonsEditing(
     locale,
     source === "preview" &&
       !!process.env.SANITY_API_READ_TOKEN &&
       !!process.env.SANITY_PREVIEW_ORIGIN,
+    sourcePaths,
   );
   return (
     <main id="main-content" className={clsx(styles.page, "layout-full")} data-locale={locale}>

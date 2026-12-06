@@ -10,6 +10,8 @@ import {parseBouquets, type BouquetCopy} from "@/content/sanity/bouquets";
 import {parseContact} from "@/content/sanity/contact";
 import {parseWeddings} from "@/content/sanity/weddings";
 import {contactShape} from "@/content/sanity/shapes";
+import {syntheticPilotDocument} from "./sanity-attribute-pilot.fixture";
+import {pilotGroups} from "@/content/sanity/pilot-arrays";
 
 // Synthetic offline data only; the legacy parser arguments are not content sources.
 const decoders = {
@@ -21,7 +23,7 @@ const locales = ["en", "ru", "sr"] as const;
 type Locale = typeof locales[number];
 type Doc = Record<string, unknown>;
 type Entry = {name: string; document: Doc; valid: boolean; paths?: string[]; assetMissing?: boolean; badMime?: boolean};
-type Result = {name: string; valid: boolean; complete: boolean; errors: {path: (string | number)[]; message: string}[]};
+type Result = {name: string; valid: boolean; complete: boolean; errors: {path: (string | number | {_key: string})[]; message: string}[]};
 const evidence = "docs/qa/quality/current-project-audit-001/r1-authoring";
 const image = {_type: "image", asset: {_type: "reference", _ref: `image-${"a".repeat(40)}-1200x800-jpg`}};
 function fieldsValue(fields: StudioField[]): Doc {
@@ -29,7 +31,10 @@ function fieldsValue(fields: StudioField[]): Doc {
 }
 function set(doc: Doc, path: string, value: unknown) {
   const keys = path.split("."), last = keys.pop()!;
-  const parent = keys.reduce<Doc>((node, key) => node[key] as Doc, doc);
+  const parent = keys.reduce<Doc>((node, key) => {
+    const selector = /^(\w+)\[_key=="([^"]+)"\]$/.exec(key);
+    return selector ? (node[selector[1]] as Doc[]).find(item => item._key === selector[2])! : node[key] as Doc;
+  }, doc);
   if (value === undefined) delete parent[last]; else parent[last] = value;
 }
 function paths(fields: StudioField[], prefix = ""): {text: string[]; image: string[]; section: string[]} {
@@ -37,6 +42,14 @@ function paths(fields: StudioField[], prefix = ""): {text: string[]; image: stri
   for (const field of fields) {
     const path = prefix ? `${prefix}.${field.name}` : field.name;
     if (field.type === "image") result.image.push(path);
+    else if (field.type === "array") {
+      result.section.push(path);
+      const member = field.of![0], spec = Object.values(pilotGroups).find(spec => spec.type === member.name)!;
+      for (const key of spec.keys) {
+        const nested = paths(member.fields!.filter(field => field.name !== "id"), `${path}[_key=="${key}"]`);
+        for (const kind of ["text", "image", "section"] as const) result[kind].push(...nested[kind]);
+      }
+    }
     else if (field.fields?.some(child => child.name === "en")) result.text.push(path);
     else if (field.fields) {
       result.section.push(path);
@@ -48,7 +61,7 @@ function paths(fields: StudioField[], prefix = ""): {text: string[]; image: stri
 }
 const pages = Object.entries(decoders).map(([page, decode]) => {
   const fields = studioConfig.schema.types.find(type => type.name === `${page}Page`)!.fields!;
-  const document: Doc = {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(fields)};
+  const document: Doc = page === "bouquets" || page === "balloons" ? syntheticPilotDocument(`${page}Page`) : {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(fields)};
   const slots = paths(fields);
   // Discover consumed slots through the actual strict decoders, not the new schema rules.
   const required = (path: string) => {
@@ -182,11 +195,15 @@ describe("AUDIT-R1 native authoring/runtime regression", () => {
     const result = results.find(item => item.name === entry.name)!;
     expect(result.complete).toBe(true);
     expect(result.valid, JSON.stringify(result.errors)).toBe(entry.valid);
-    for (const path of entry.paths ?? []) expect(result.errors.some(error => error.path.join(".") === path), `${entry.name}: missing error at ${path}`).toBe(true);
+    const sourcePath = (segments: Result["errors"][number]["path"]) => segments.reduce<string>((path, segment) => typeof segment === "object" ? `${path}[_key=="${segment._key}"]` : `${path}${path ? "." : ""}${segment}`, "");
+    for (const path of entry.paths ?? []) expect(result.errors.some(error => sourcePath(error.path) === path), `${entry.name}: missing error at ${path}`).toBe(true);
     const page = pages.find(page => entry.name.startsWith(`${page.page}:`));
     if (page && !entry.assetMissing && !entry.badMime) for (const locale of locales) {
       const changedLocale = /:text:(en|ru|sr):/.exec(entry.name)?.[1];
-      const shouldReject = !entry.valid && (!changedLocale || changedLocale === locale);
+      // Array payload readiness validates all required locales together; the
+      // unchanged fields keep their requested-locale-only parser behavior.
+      const movedLocale = page.page === "balloons" || page.page === "bouquets" ? entry.paths?.some(path => path.includes("[_key==")) : false;
+      const shouldReject = !entry.valid && (!changedLocale || changedLocale === locale || movedLocale);
       expect(page.decode(entry.document, locale) === null, `${entry.name} / ${locale}`).toBe(shouldReject);
     }
   });

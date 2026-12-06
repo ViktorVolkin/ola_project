@@ -25,7 +25,10 @@ export const BALLOONS_QUERY = defineQuery(
   '*[_id == "balloonsPage" && _type == "balloonsPage"][0]{_id, _type, pageTitle, hero, categories, favourites, personalisation, cta, labels}',
 );
 export const BOUQUETS_QUERY = defineQuery(
-  '*[_id == "bouquetsPage" && _type == "bouquetsPage"][0]{_id, _type, breadcrumb, title, subtitle, body, script, explore, heading, all, soft, bright, natural, statement, cardSoft, cardNatural, cardPeachy, cardWild, cardSunset, cardLavender, cardGarden, cardBeauty, enquire, pending, customEyebrow, customTitle, customBody, customAction, seasonalEyebrow, seasonalTitle, seasonalBody, spring, summer, autumn, winter, hero, selector1, selector2, selector3, selector4, selector5, card1, card2, card3, card4, card5, card6, card7, card8, custom, seasonal, seasonalSpring, seasonalSummer, seasonalAutumn, seasonalWinter}',
+  // Preserve actual field presence: named absent old leaves project as null,
+  // making an absent field indistinguishable from invalid mixed old+new data.
+  // Server-only decoder still exposes only its finite view contract.
+  '*[_id == "bouquetsPage" && _type == "bouquetsPage"][0]{...}',
 );
 export const CONTACT_QUERY = defineQuery(
   '*[_id == "contactPage" && _type == "contactPage"][0]{_id, _type, home, page, heroTitle, heroBody, heroAction, heroScript, geoEyebrow, geoTitle, geoBody, row1Title, row1Body, row2Title, row2Body, row3Title, row3Body, panelEyebrow, panelTitle, panelBody, panelAction, topic1Title, topic1Body, topic2Title, topic2Body, topic3Title, topic3Body, processEyebrow, processTitle, step1Title, step1Body, step2Title, step2Body, step3Title, step3Body, step4Title, step4Body, caption, faqEyebrow, faqTitle, q1, a1, q2, a2, q3, a3, q4, a4, q5, a5, q6, a6, q7, a7, hero, geography, question, custom, events, editorial}',
