@@ -10,7 +10,7 @@ export function publishedDocument(page: Page): Record<string, unknown> {
 }
 
 type Field = {name: string; type: string; fields?: Field[]};
-export const cmsSchema = studioConfig.schema.types;
+export const cmsSchema = studioConfig.schema.types.map(type => studioConfig.legacyTypes?.find(legacy => legacy.name === type.name) ?? type);
 export type Page = "home" | "about" | "weddings" | "balloons" | "bouquets" | "contact";
 export const fixturePhoto = {asset: {_type: "reference", _ref: `image-${"a".repeat(40)}-1200x800-jpg`}, crop: {left: 0, right: 0, top: 0, bottom: 0}, hotspot: {x: 0.5, y: 0.5, width: 1, height: 1}};
 function fieldsValue(fields: Field[], page: Page, prefix = ""): Record<string, unknown> {

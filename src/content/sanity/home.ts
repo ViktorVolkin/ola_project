@@ -1,3 +1,5 @@
+import {s3StorageView} from "./s3-arrays";
+import type {PilotSourcePaths} from "./pilot-arrays";
 import type {Locale} from "next-intl";
 import type { HomeCopy as HomePageContent } from "@/content/types/home";
 import {homeShape} from "./shapes";
@@ -27,7 +29,7 @@ export const imagePaths = {
 const labelKeys = ["shopBouquets", "letOlaChoose", "servicesLabel", "viewAllBouquets", "viewBouquet", "moodRailLabel", "letOlaCreate", "aboutOla", "exploreEvents"] as const;
 export type CmsImages = Partial<Record<keyof typeof imagePaths, CmsImage>>;
 export type CmsLabels = Partial<Record<(typeof labelKeys)[number], string>>;
-export type CmsHome = {content: HomePageContent; images: CmsImages; labels: CmsLabels};
+export type CmsHome = {content: HomePageContent; images: CmsImages; labels: CmsLabels; sourcePaths: PilotSourcePaths};
 const extrasPaths: Record<string, string> = {
   balloons: "balloons.title", card: "card.title", chocolates: "chocolates.title",
   balloonAlt: "balloons.alt", cardAlt: "card.alt", chocolateAlt: "chocolates.alt",
@@ -39,7 +41,9 @@ export function homeContentPath(path: string): string {
 
 /** One decoder and path map for published and draft documents. */
 function parse(value: unknown, locale: Locale, published: CmsHome | null, draft: boolean) {
-  const doc = object(value);
+  const view = s3StorageView(value, "homePage");
+  if (!view) return null;
+  const doc = object(view.value);
   if (!doc || !["en", "ru", "sr"].includes(locale) || doc._type !== "homePage" ||
     (draft ? !["homePage", "drafts.homePage"].includes(String(doc._id)) : doc._id !== "homePage")) return null;
   const content = homeShape();
@@ -71,11 +75,11 @@ function parse(value: unknown, locale: Locale, published: CmsHome | null, draft:
     if (validText(candidate)) labels[key] = candidate;
     else fallbackPaths.push(source);
   }
-  return fallbackPaths.length ? null : {content, images, labels, fallbackPaths};
+  return fallbackPaths.length ? null : {content, images, labels, fallbackPaths, sourcePaths: view.sourcePaths};
 }
 export function parseHome(value: unknown, locale: Locale): CmsHome | null {
   const result = parse(value, locale, null, false);
-  return result && {content: result.content, images: result.images, labels: result.labels};
+  return result && {content: result.content, images: result.images, labels: result.labels, sourcePaths: result.sourcePaths};
 }
 export function parsePreviewHome(value: unknown, locale: Locale, published: CmsHome | null) {
   const result = parse(value, locale, published, true);

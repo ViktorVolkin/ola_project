@@ -1,7 +1,8 @@
 import { defineType } from "sanity";
+import {s3Fields} from "../shared/s3Fields.js";
 import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo } from "../shared/fields.js";
 
-export const contactPage = defineType({
+export const contactLegacyDefinition = {
   name: "contactPage",
   title: "Contact / Контакты / Kontakt",
   type: "document",
@@ -95,4 +96,6 @@ export const contactPage = defineType({
       subtitle: "EN · RU · SR — six shared photos",
     }),
   },
-});
+};
+
+export const contactPage = defineType({...contactLegacyDefinition, fields: s3Fields("contactPage", contactLegacyDefinition.fields)});

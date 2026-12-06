@@ -26,6 +26,7 @@ type TitledPhoto = TextFields<"title" | "imageAlt"> & Photo;
 /** Storage contracts retain native keys and payloads; decoder rejects mixed data. */
 type PilotItem<T extends string, V> = {_key: string; _type: T; id: string; value: V};
 type PilotPhotoItem<T extends string> = {_key: string; _type: T; id: string; title: LocalizedText; photo: QueryImage};
+type NativeItem<T extends string, V> = {_key: string; _type: T; id: string} & V;
 type Step = TextFields<"title" | "description">;
 
 export type HomeQueryResult =
@@ -37,12 +38,12 @@ export type HomeQueryResult =
           balloons: HomeCard;
           weddings: HomeCard;
           weddingsMobile: QueryImage;
-        }>;
+        }> & {items?: PilotItem<"editorialServiceCard", HomeCard>[] | null};
         mood: TextFields<"eyebrow" | "title" | "description">;
-        moods: Sections<{ romantic: Extra; bright: Extra; natural: Extra }>;
+        moods: Sections<{ romantic: Extra; bright: Extra; natural: Extra }> & {items?: PilotItem<"editorialMoodCard", Extra>[] | null};
         custom: Editorial & Photo;
         extras: TextFields<"title" | "description"> &
-          Sections<{ balloons: Extra; card: Extra; chocolates: Extra }>;
+          Sections<{ balloons: Extra; card: Extra; chocolates: Extra }> & {items?: PilotItem<"editorialExtraCard", Extra>[] | null};
         meet: Editorial & TextFields<"handwritten"> & Photo;
         events: Editorial & Photo;
         labels: TextFields<
@@ -66,18 +67,18 @@ export type AboutQueryResult =
         story: TextFields<
           "eyebrow" | "title" | "paragraph1" | "paragraph2" | "signature" | "imageAlt"
         > &
-          Photo;
+          Photo & {paragraphs?: NativeItem<"editorialParagraphsItem", TextFields<"text">>[] | null};
         principles: Sections<{
           item1: TextFields<"label">;
           item2: TextFields<"label">;
           item3: TextFields<"label">;
           item4: TextFields<"label">;
-        }>;
+        }> & {items?: PilotItem<"editorialPrinciple", TextFields<"label">>[] | null};
         style: TextFields<"eyebrow" | "title" | "body" | "alt1" | "alt2" | "alt3"> &
-          Sections<{ photo1: QueryImage; photo2: QueryImage; photo3: QueryImage }>;
+          Sections<{ photo1: QueryImage; photo2: QueryImage; photo3: QueryImage }> & {items?: NativeItem<"editorialStyleItem", TextFields<"alt"> & Photo>[] | null};
         why: TextFields<"eyebrow" | "title" | "body" | "imageOverlay" | "imageAlt"> &
           Photo &
-          Sections<{ reason1: Step; reason2: Step; reason3: Step; reason4: Step }>;
+          Sections<{ reason1: Step; reason2: Step; reason3: Step; reason4: Step }> & {items?: PilotItem<"editorialReason", Step>[] | null};
         cta: TextFields<"eyebrow" | "title" | "body" | "imageOverlay" | "imageAlt"> & Photo;
         labels: TextFields<"ourStory" | "exploreBouquets" | "messageUs" | "principlesLabel">;
       }>)
@@ -92,17 +93,17 @@ export type WeddingsQueryResult =
           private: EventCard;
           corporate: EventCard;
           rentals: EventCard;
-        }>;
+        }> & {items?: PilotItem<"editorialCategoryCard", EventCard>[] | null};
         approach: TextFields<"eyebrow" | "title" | "body" | "imageAlt"> & Photo;
         process: TextFields<"eyebrow" | "title"> &
-          Sections<{ step1: Step; step2: Step; step3: Step; step4: Step }>;
+          Sections<{ step1: Step; step2: Step; step3: Step; step4: Step }> & {items?: PilotItem<"editorialProcessStep", Step>[] | null};
         inspiration: TextFields<"eyebrow" | "title"> &
           Sections<{
             ceremony: TextFields<"caption" | "imageAlt"> & Photo;
             dinner: TextFields<"caption" | "imageAlt"> & Photo;
             engagement: TextFields<"caption" | "imageAlt"> & Photo;
             gathering: TextFields<"caption" | "imageAlt"> & Photo;
-          }>;
+          }> & {items?: PilotItem<"editorialInspirationCard", TextFields<"caption" | "imageAlt"> & Photo>[] | null};
         cta: TextFields<"eyebrow" | "title" | "body" | "handwritten" | "imageAlt">;
         labels: TextFields<
           | "home"
@@ -211,7 +212,12 @@ export type BouquetsQueryResult =
   | null;
 
 export type ContactQueryResult =
-  | (Identity<"contactPage"> &
+  | (Identity<"contactPage"> & {
+        rows?: NativeItem<"editorialRowsItem", TextFields<"title" | "body">>[] | null;
+        topics?: NativeItem<"editorialTopicsItem", TextFields<"title" | "body"> & {media?: Photo | null}>[] | null;
+        steps?: NativeItem<"editorialStepsItem", TextFields<"title" | "body">>[] | null;
+        faqItems?: NativeItem<"editorialFaqItem", TextFields<"question" | "answer">>[] | null;
+      } &
       TextFields<
         | "home"
         | "page"

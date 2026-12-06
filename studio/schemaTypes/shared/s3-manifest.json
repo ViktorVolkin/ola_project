@@ -1,0 +1,841 @@
+[
+  {
+    "name": "balloonsPage.categories",
+    "page": "balloonsPage",
+    "target": "categories.items",
+    "item_type": "editorialCategoryCard",
+    "level": 2,
+    "entries": [
+      {
+        "key": "sets",
+        "fields": {
+          "value": "categories.sets"
+        },
+        "id": "sets"
+      },
+      {
+        "key": "balloons",
+        "fields": {
+          "value": "categories.balloons"
+        },
+        "id": "balloons"
+      },
+      {
+        "key": "gifts",
+        "fields": {
+          "value": "categories.gifts"
+        },
+        "id": "gifts"
+      },
+      {
+        "key": "personalised",
+        "fields": {
+          "value": "categories.personalised"
+        },
+        "id": "personalised"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "description",
+      "imageAlt",
+      "photo"
+    ],
+    "keep": []
+  },
+  {
+    "name": "balloonsPage.favourites",
+    "page": "balloonsPage",
+    "target": "favourites.items",
+    "item_type": "editorialFavouriteCard",
+    "level": 2,
+    "entries": [
+      {
+        "key": "blush",
+        "fields": {
+          "value": "favourites.blush"
+        },
+        "id": "blush"
+      },
+      {
+        "key": "birthday",
+        "fields": {
+          "value": "favourites.birthday"
+        },
+        "id": "birthday"
+      },
+      {
+        "key": "colourful",
+        "fields": {
+          "value": "favourites.colourful"
+        },
+        "id": "colourful"
+      },
+      {
+        "key": "neutral",
+        "fields": {
+          "value": "favourites.neutral"
+        },
+        "id": "neutral"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "imageAlt",
+      "photo"
+    ],
+    "keep": [
+      "eyebrow",
+      "title"
+    ]
+  },
+  {
+    "name": "balloonsPage.personalisation",
+    "page": "balloonsPage",
+    "target": "personalisation.items",
+    "item_type": "editorialGiftOption",
+    "level": 2,
+    "entries": [
+      {
+        "key": "chocolates",
+        "fields": {
+          "value": "personalisation.chocolates"
+        },
+        "id": "chocolates"
+      },
+      {
+        "key": "teddy",
+        "fields": {
+          "value": "personalisation.teddy"
+        },
+        "id": "teddy"
+      },
+      {
+        "key": "card",
+        "fields": {
+          "value": "personalisation.card"
+        },
+        "id": "card"
+      },
+      {
+        "key": "personalisation",
+        "fields": {
+          "value": "personalisation.personalisation"
+        },
+        "id": "personalisation"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "imageAlt",
+      "photo"
+    ],
+    "keep": [
+      "eyebrow",
+      "title",
+      "body",
+      "imageAlt",
+      "photo"
+    ]
+  },
+  {
+    "name": "homePage.services",
+    "page": "homePage",
+    "target": "services.items",
+    "item_type": "editorialServiceCard",
+    "level": 3,
+    "entries": [
+      {
+        "key": "flowers",
+        "fields": {
+          "value": "services.flowers"
+        },
+        "id": "flowers"
+      },
+      {
+        "key": "balloons",
+        "fields": {
+          "value": "services.balloons"
+        },
+        "id": "balloons"
+      },
+      {
+        "key": "weddings",
+        "fields": {
+          "value": "services.weddings"
+        },
+        "id": "weddings"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "description",
+      "alt",
+      "photo"
+    ],
+    "keep": [
+      "weddingsMobile"
+    ]
+  },
+  {
+    "name": "homePage.moods",
+    "page": "homePage",
+    "target": "moods.items",
+    "item_type": "editorialMoodCard",
+    "level": 3,
+    "entries": [
+      {
+        "key": "romantic",
+        "fields": {
+          "value": "moods.romantic"
+        },
+        "id": "romantic"
+      },
+      {
+        "key": "bright",
+        "fields": {
+          "value": "moods.bright"
+        },
+        "id": "bright"
+      },
+      {
+        "key": "natural",
+        "fields": {
+          "value": "moods.natural"
+        },
+        "id": "natural"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "alt",
+      "photo"
+    ],
+    "keep": []
+  },
+  {
+    "name": "homePage.extras",
+    "page": "homePage",
+    "target": "extras.items",
+    "item_type": "editorialExtraCard",
+    "level": 3,
+    "entries": [
+      {
+        "key": "balloons",
+        "fields": {
+          "value": "extras.balloons"
+        },
+        "id": "balloons"
+      },
+      {
+        "key": "card",
+        "fields": {
+          "value": "extras.card"
+        },
+        "id": "card"
+      },
+      {
+        "key": "chocolates",
+        "fields": {
+          "value": "extras.chocolates"
+        },
+        "id": "chocolates"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "alt",
+      "photo"
+    ],
+    "keep": [
+      "title",
+      "description"
+    ]
+  },
+  {
+    "name": "weddingsPage.categories",
+    "page": "weddingsPage",
+    "target": "categories.items",
+    "item_type": "editorialCategoryCard",
+    "level": 3,
+    "entries": [
+      {
+        "key": "weddings",
+        "fields": {
+          "value": "categories.weddings"
+        },
+        "id": "weddings"
+      },
+      {
+        "key": "private",
+        "fields": {
+          "value": "categories.private"
+        },
+        "id": "private"
+      },
+      {
+        "key": "corporate",
+        "fields": {
+          "value": "categories.corporate"
+        },
+        "id": "corporate"
+      },
+      {
+        "key": "rentals",
+        "fields": {
+          "value": "categories.rentals"
+        },
+        "id": "rentals"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "description",
+      "imageAlt",
+      "photo"
+    ],
+    "keep": []
+  },
+  {
+    "name": "weddingsPage.process",
+    "page": "weddingsPage",
+    "target": "process.items",
+    "item_type": "editorialProcessStep",
+    "level": 3,
+    "entries": [
+      {
+        "key": "step1",
+        "fields": {
+          "value": "process.step1"
+        },
+        "id": "step1"
+      },
+      {
+        "key": "step2",
+        "fields": {
+          "value": "process.step2"
+        },
+        "id": "step2"
+      },
+      {
+        "key": "step3",
+        "fields": {
+          "value": "process.step3"
+        },
+        "id": "step3"
+      },
+      {
+        "key": "step4",
+        "fields": {
+          "value": "process.step4"
+        },
+        "id": "step4"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "description"
+    ],
+    "keep": [
+      "eyebrow",
+      "title"
+    ]
+  },
+  {
+    "name": "weddingsPage.inspiration",
+    "page": "weddingsPage",
+    "target": "inspiration.items",
+    "item_type": "editorialInspirationCard",
+    "level": 3,
+    "entries": [
+      {
+        "key": "ceremony",
+        "fields": {
+          "value": "inspiration.ceremony"
+        },
+        "id": "ceremony"
+      },
+      {
+        "key": "dinner",
+        "fields": {
+          "value": "inspiration.dinner"
+        },
+        "id": "dinner"
+      },
+      {
+        "key": "engagement",
+        "fields": {
+          "value": "inspiration.engagement"
+        },
+        "id": "engagement"
+      },
+      {
+        "key": "gathering",
+        "fields": {
+          "value": "inspiration.gathering"
+        },
+        "id": "gathering"
+      }
+    ],
+    "whole_fields": [
+      "caption",
+      "imageAlt",
+      "photo"
+    ],
+    "keep": [
+      "eyebrow",
+      "title"
+    ]
+  },
+  {
+    "name": "aboutPage.principles",
+    "page": "aboutPage",
+    "target": "principles.items",
+    "item_type": "editorialPrinciple",
+    "level": 3,
+    "entries": [
+      {
+        "key": "item1",
+        "fields": {
+          "value": "principles.item1"
+        },
+        "id": "item1"
+      },
+      {
+        "key": "item2",
+        "fields": {
+          "value": "principles.item2"
+        },
+        "id": "item2"
+      },
+      {
+        "key": "item3",
+        "fields": {
+          "value": "principles.item3"
+        },
+        "id": "item3"
+      },
+      {
+        "key": "item4",
+        "fields": {
+          "value": "principles.item4"
+        },
+        "id": "item4"
+      }
+    ],
+    "whole_fields": [
+      "label"
+    ],
+    "keep": []
+  },
+  {
+    "name": "aboutPage.why",
+    "page": "aboutPage",
+    "target": "why.items",
+    "item_type": "editorialReason",
+    "level": 3,
+    "entries": [
+      {
+        "key": "reason1",
+        "fields": {
+          "value": "why.reason1"
+        },
+        "id": "reason1"
+      },
+      {
+        "key": "reason2",
+        "fields": {
+          "value": "why.reason2"
+        },
+        "id": "reason2"
+      },
+      {
+        "key": "reason3",
+        "fields": {
+          "value": "why.reason3"
+        },
+        "id": "reason3"
+      },
+      {
+        "key": "reason4",
+        "fields": {
+          "value": "why.reason4"
+        },
+        "id": "reason4"
+      }
+    ],
+    "whole_fields": [
+      "title",
+      "description"
+    ],
+    "keep": [
+      "eyebrow",
+      "title",
+      "body",
+      "imageOverlay",
+      "imageAlt",
+      "photo"
+    ]
+  },
+  {
+    "name": "aboutPage.style",
+    "page": "aboutPage",
+    "target": "style.items",
+    "entries": [
+      {
+        "key": "photo1",
+        "fields": {
+          "alt": "style.alt1",
+          "photo": "style.photo1"
+        },
+        "id": "photo1"
+      },
+      {
+        "key": "photo2",
+        "fields": {
+          "alt": "style.alt2",
+          "photo": "style.photo2"
+        },
+        "id": "photo2"
+      },
+      {
+        "key": "photo3",
+        "fields": {
+          "alt": "style.alt3",
+          "photo": "style.photo3"
+        },
+        "id": "photo3"
+      }
+    ],
+    "item_type": "editorialStyleItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "aboutPage.paragraphs",
+    "page": "aboutPage",
+    "target": "story.paragraphs",
+    "entries": [
+      {
+        "key": "paragraph1",
+        "fields": {
+          "text": "story.paragraph1"
+        },
+        "id": "paragraph1"
+      },
+      {
+        "key": "paragraph2",
+        "fields": {
+          "text": "story.paragraph2"
+        },
+        "id": "paragraph2"
+      }
+    ],
+    "item_type": "editorialParagraphsItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "bouquetsPage.cards",
+    "page": "bouquetsPage",
+    "target": "cards",
+    "entries": [
+      {
+        "key": "cardSoft",
+        "fields": {
+          "title": "cardSoft",
+          "photo": "card1"
+        },
+        "id": "bouquet-soft-romance"
+      },
+      {
+        "key": "cardNatural",
+        "fields": {
+          "title": "cardNatural",
+          "photo": "card2"
+        },
+        "id": "bouquet-natural-airy"
+      },
+      {
+        "key": "cardPeachy",
+        "fields": {
+          "title": "cardPeachy",
+          "photo": "card3"
+        },
+        "id": "bouquet-peachy-mood"
+      },
+      {
+        "key": "cardWild",
+        "fields": {
+          "title": "cardWild",
+          "photo": "card4"
+        },
+        "id": "bouquet-wild-beauty"
+      },
+      {
+        "key": "cardSunset",
+        "fields": {
+          "title": "cardSunset",
+          "photo": "card5"
+        },
+        "id": "bouquet-sunset"
+      },
+      {
+        "key": "cardLavender",
+        "fields": {
+          "title": "cardLavender",
+          "photo": "card6"
+        },
+        "id": "bouquet-lavender-haze"
+      },
+      {
+        "key": "cardGarden",
+        "fields": {
+          "title": "cardGarden",
+          "photo": "card7"
+        },
+        "id": "bouquet-garden-style"
+      },
+      {
+        "key": "cardBeauty",
+        "fields": {
+          "title": "cardBeauty",
+          "photo": "card8"
+        },
+        "id": "bouquet-natural-beauty"
+      }
+    ],
+    "item_type": "editorialCardsItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "bouquetsPage.seasons",
+    "page": "bouquetsPage",
+    "target": "seasons",
+    "entries": [
+      {
+        "key": "spring",
+        "fields": {
+          "title": "spring",
+          "photo": "seasonalSpring"
+        },
+        "id": "spring"
+      },
+      {
+        "key": "summer",
+        "fields": {
+          "title": "summer",
+          "photo": "seasonalSummer"
+        },
+        "id": "summer"
+      },
+      {
+        "key": "autumn",
+        "fields": {
+          "title": "autumn",
+          "photo": "seasonalAutumn"
+        },
+        "id": "autumn"
+      },
+      {
+        "key": "winter",
+        "fields": {
+          "title": "winter",
+          "photo": "seasonalWinter"
+        },
+        "id": "winter"
+      }
+    ],
+    "item_type": "editorialSeasonsItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "contactPage.rows",
+    "page": "contactPage",
+    "target": "rows",
+    "entries": [
+      {
+        "key": "row1",
+        "fields": {
+          "title": "row1Title",
+          "body": "row1Body"
+        },
+        "id": "row1"
+      },
+      {
+        "key": "row2",
+        "fields": {
+          "title": "row2Title",
+          "body": "row2Body"
+        },
+        "id": "row2"
+      },
+      {
+        "key": "row3",
+        "fields": {
+          "title": "row3Title",
+          "body": "row3Body"
+        },
+        "id": "row3"
+      }
+    ],
+    "item_type": "editorialRowsItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "contactPage.topics",
+    "page": "contactPage",
+    "target": "topics",
+    "entries": [
+      {
+        "key": "question",
+        "fields": {
+          "title": "topic1Title",
+          "body": "topic1Body",
+          "media": "question"
+        },
+        "id": "question"
+      },
+      {
+        "key": "custom",
+        "fields": {
+          "title": "topic2Title",
+          "body": "topic2Body",
+          "media": "custom"
+        },
+        "id": "custom"
+      },
+      {
+        "key": "events",
+        "fields": {
+          "title": "topic3Title",
+          "body": "topic3Body",
+          "media": "events"
+        },
+        "id": "events"
+      }
+    ],
+    "item_type": "editorialTopicsItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "contactPage.steps",
+    "page": "contactPage",
+    "target": "steps",
+    "entries": [
+      {
+        "key": "step1",
+        "fields": {
+          "title": "step1Title",
+          "body": "step1Body"
+        },
+        "id": "step1"
+      },
+      {
+        "key": "step2",
+        "fields": {
+          "title": "step2Title",
+          "body": "step2Body"
+        },
+        "id": "step2"
+      },
+      {
+        "key": "step3",
+        "fields": {
+          "title": "step3Title",
+          "body": "step3Body"
+        },
+        "id": "step3"
+      },
+      {
+        "key": "step4",
+        "fields": {
+          "title": "step4Title",
+          "body": "step4Body"
+        },
+        "id": "step4"
+      }
+    ],
+    "item_type": "editorialStepsItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  },
+  {
+    "name": "contactPage.faq",
+    "page": "contactPage",
+    "target": "faqItems",
+    "entries": [
+      {
+        "key": "q1",
+        "fields": {
+          "question": "q1",
+          "answer": "a1"
+        },
+        "id": "q1"
+      },
+      {
+        "key": "q2",
+        "fields": {
+          "question": "q2",
+          "answer": "a2"
+        },
+        "id": "q2"
+      },
+      {
+        "key": "q3",
+        "fields": {
+          "question": "q3",
+          "answer": "a3"
+        },
+        "id": "q3"
+      },
+      {
+        "key": "q4",
+        "fields": {
+          "question": "q4",
+          "answer": "a4"
+        },
+        "id": "q4"
+      },
+      {
+        "key": "q5",
+        "fields": {
+          "question": "q5",
+          "answer": "a5"
+        },
+        "id": "q5"
+      },
+      {
+        "key": "q6",
+        "fields": {
+          "question": "q6",
+          "answer": "a6"
+        },
+        "id": "q6"
+      },
+      {
+        "key": "q7",
+        "fields": {
+          "question": "q7",
+          "answer": "a7"
+        },
+        "id": "q7"
+      }
+    ],
+    "item_type": "editorialFaqItem",
+    "level": 3,
+    "whole_fields": null,
+    "keep": []
+  }
+]

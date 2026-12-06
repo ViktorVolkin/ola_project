@@ -14,6 +14,7 @@ export type StudioField = {
 
 export type StudioConfig = {
   schema: { types: StudioField[] };
+  legacyTypes?: StudioField[];
   document: { singletons: string[] };
   plugins: Array<{ structure?: (S: unknown) => unknown }>;
 };
@@ -50,6 +51,7 @@ export function loadStudioConfig(): StudioConfig {
     if (cached) return cached;
 
     const source = readFileSync(file, "utf8");
+    if (file.endsWith(".json")) return {default: JSON.parse(source)};
 
     const { outputText } = ts.transpileModule(source, {
       fileName: file,
@@ -110,7 +112,9 @@ export function loadStudioConfig(): StudioConfig {
     throw Error("Invalid Studio fixture configuration");
   }
 
-  return config;
+  const legacyTypes = ["home", "about", "weddings", "contact"].map(page =>
+    load(resolve(studioRoot, `schemaTypes/pages/${page}Page.js`))[`${page}LegacyDefinition`] as StudioField);
+  return {...config, legacyTypes};
 }
 
 export const studioConfig = loadStudioConfig();

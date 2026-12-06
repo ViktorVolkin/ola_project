@@ -13,12 +13,13 @@ import styles from "./AboutPage.module.css";
 
 export default async function AboutPage() {
   const locale = await getLocale();
-  const { content, images, labels, source, preview } = await resolveAboutContent(locale);
+  const { content, images, labels, source, preview, sourcePaths } = await resolveAboutContent(locale);
   const editing = aboutEditing(
     locale,
     source === "preview" &&
       !!process.env.SANITY_API_READ_TOKEN &&
       !!process.env.SANITY_PREVIEW_ORIGIN,
+    sourcePaths,
   );
 
   return (

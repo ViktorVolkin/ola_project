@@ -20,16 +20,8 @@ import {syntheticPilotDocument, legacyPilotDocument} from "./sanity-attribute-pi
 // Existing installed GROQ engine is a local test oracle, never a network mock
 // claimed as live CMS evidence. No TypeGen/CLI or environment-file loading.
 const {parse, evaluate} = createRequire(import.meta.url)("groq-js");
-type Field = {name: string; type: string; fields?: Field[]};
 const schema = studioConfig.schema.types;
 const queryFor = {home: queries.HOME_QUERY, about: queries.ABOUT_QUERY, weddings: queries.WEDDINGS_QUERY, balloons: queries.BALLOONS_QUERY, bouquets: queries.BOUQUETS_QUERY, contact: queries.CONTACT_QUERY};
-const image = {asset: {_type: "reference", _ref: `image-${"a".repeat(40)}-1200x800-jpg`}, crop: {top: 0.1, bottom: 0.2, left: 0.1, right: 0.2}, hotspot: {x: 0.4, y: 0.4, width: 0.2, height: 0.2}};
-function fieldsValue(fields: Field[], page: string, prefix = ""): Record<string, unknown> {
-  return Object.fromEntries(fields.map(field => {
-    const path = prefix ? `${prefix}.${field.name}` : field.name;
-    return [field.name, field.type === "image" ? image : field.fields ? fieldsValue(field.fields, page, path) : `CMS ${page} ${path}`];
-  }));
-}
 function at(value: unknown, path: string): unknown {
   return path.split(".").reduce<unknown>((node, key) => node !== null && typeof node === "object" ? Reflect.get(node, key) : undefined, value);
 }
@@ -66,9 +58,9 @@ describe("six result-typed GROQ projections", () => {
   it.each(Object.keys(queryFor) as (keyof typeof queryFor)[])("retains every schema field, mapped locale and image geometry: %s", async page => {
     const type = schema.find(field => field.name === `${page}Page`);
     if (!type?.fields) throw Error("Missing page schema");
-    const document = page === "bouquets" || page === "balloons" ? syntheticPilotDocument(`${page}Page`) : {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(type.fields, page)};
+    const document = syntheticPilotDocument(`${page}Page`);
     delete (document as Record<string, unknown>)._rev;
-    const semanticView = page === "bouquets" || page === "balloons" ? legacyPilotDocument(document) : document;
+    const semanticView = legacyPilotDocument(document);
     const tree = parse(queryFor[page]);
     const projected = await (await evaluate(tree, {dataset: [document]})).get();
     // Named projection must retain the full nested data, not only title samples.

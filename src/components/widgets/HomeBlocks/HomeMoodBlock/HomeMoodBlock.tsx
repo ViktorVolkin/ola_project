@@ -16,8 +16,8 @@ import { cmsImageProps } from "../HomeCommon/cmsImageProps";
 import { homeHeadingIds } from "../HomeCommon/headingIds";
 import { homeEditing, HomeEditable } from "../HomeCommon/homeEditing";
 
-export async function HomeMoodBlock({ content, moods, labels, images }: HomeMoodBlockProps) {
-  const [field, t] = await Promise.all([homeEditing(), getTranslations("HomeSliderUI")]);
+export async function HomeMoodBlock({ content, moods, labels, images, sourcePaths }: HomeMoodBlockProps) {
+  const [field, t] = await Promise.all([homeEditing(sourcePaths), getTranslations("HomeSliderUI")]);
   return (
     <Container as="section" className={styles.mood} aria-labelledby={homeHeadingIds.mood}>
       <div className={clsx(common.editorial, styles.moodIntro)}>

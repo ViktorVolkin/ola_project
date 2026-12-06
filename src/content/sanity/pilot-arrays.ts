@@ -21,11 +21,11 @@ export type PilotView = {value: Record<string, unknown>; sourcePaths: PilotSourc
 const record = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
 const own = (v: object, key: string) => Object.hasOwn(v, key);
 const text = (v: unknown) => typeof v === "string" && !!v.trim() && v.length <= 10000 && !/[<>]/.test(v);
-function localized(v: unknown) {
+export function localized(v: unknown) {
   return record(v) && Object.keys(v).every(k => ["en", "ru", "sr", "_type"].includes(k)) &&
     (!own(v, "_type") || typeof v._type === "string") && ["en", "ru", "sr"].every(k => text(v[k]));
 }
-function imagePayload(v: unknown): boolean {
+export function imagePayload(v: unknown): boolean {
   if (!record(v) || Object.keys(v).some(k => !["_type", "_key", "asset", "crop", "hotspot"].includes(k)) ||
     (own(v, "_type") && v._type !== "image") || (own(v, "_key") && typeof v._key !== "string")) return false;
   for (const [field, type, keys] of [

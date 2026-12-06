@@ -15,8 +15,9 @@ export async function HomeCustomExtrasBlock({
   extrasContent,
   createLabel,
   images,
+  sourcePaths,
 }: HomeCustomExtrasBlockProps) {
-  const field = await homeEditing();
+  const field = await homeEditing(sourcePaths);
   const extras = [
     {
       id: "balloons",

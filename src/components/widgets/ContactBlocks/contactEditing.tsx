@@ -1,3 +1,4 @@
+import {pilotSourcePath, type PilotSourcePaths} from "@/content/sanity/pilot-arrays";
 
 import "server-only";
 import type {Locale} from "next-intl";
@@ -11,13 +12,15 @@ export type ContactEditing = (
 
 export function contactEditing(
   locale: Locale,
-  enabled: boolean
+  enabled: boolean,
+  sourcePaths: PilotSourcePaths = {}
 ): ContactEditing {
   const editing = createPageEditing({
     documentId: "contactPage",
     documentType: "contactPage",
     locale,
     enabled,
+    sourcePath: path => pilotSourcePath(sourcePaths, path),
     contentPath: contactContentPath,
   });
 

@@ -11,7 +11,7 @@ import {parseContact} from "@/content/sanity/contact";
 import {parseWeddings} from "@/content/sanity/weddings";
 import {contactShape} from "@/content/sanity/shapes";
 import {syntheticPilotDocument} from "./sanity-attribute-pilot.fixture";
-import {pilotGroups} from "@/content/sanity/pilot-arrays";
+import {s3Groups} from "@/content/sanity/s3-arrays";
 
 // Synthetic offline data only; the legacy parser arguments are not content sources.
 const decoders = {
@@ -26,9 +26,6 @@ type Entry = {name: string; document: Doc; valid: boolean; paths?: string[]; ass
 type Result = {name: string; valid: boolean; complete: boolean; errors: {path: (string | number | {_key: string})[]; message: string}[]};
 const evidence = "docs/qa/quality/current-project-audit-001/r1-authoring";
 const image = {_type: "image", asset: {_type: "reference", _ref: `image-${"a".repeat(40)}-1200x800-jpg`}};
-function fieldsValue(fields: StudioField[]): Doc {
-  return Object.fromEntries(fields.map(field => [field.name, field.type === "image" ? structuredClone(image) : field.fields ? fieldsValue(field.fields) : "Synthetic editorial text"]));
-}
 function set(doc: Doc, path: string, value: unknown) {
   const keys = path.split("."), last = keys.pop()!;
   const parent = keys.reduce<Doc>((node, key) => {
@@ -37,32 +34,33 @@ function set(doc: Doc, path: string, value: unknown) {
   }, doc);
   if (value === undefined) delete parent[last]; else parent[last] = value;
 }
-function paths(fields: StudioField[], prefix = ""): {text: string[]; image: string[]; section: string[]} {
+function paths(fields: StudioField[], page: string, prefix = ""): {text: string[]; image: string[]; section: string[]} {
   const result = {text: [] as string[], image: [] as string[], section: [] as string[]};
   for (const field of fields) {
     const path = prefix ? `${prefix}.${field.name}` : field.name;
     if (field.type === "image") result.image.push(path);
     else if (field.type === "array") {
       result.section.push(path);
-      const member = field.of![0], spec = Object.values(pilotGroups).find(spec => spec.type === member.name)!;
-      for (const key of spec.keys) {
-        const nested = paths(member.fields!.filter(field => field.name !== "id"), `${path}[_key=="${key}"]`);
+      const member = field.of![0], spec = s3Groups.find(spec => spec.page === page && spec.target === path && spec.item_type === member.name)!;
+      for (const {key} of spec.entries) {
+        const nested = paths(member.fields!.filter(field => field.name !== "id"), page, `${path}[_key=="${key}"]`);
         for (const kind of ["text", "image", "section"] as const) result[kind].push(...nested[kind]);
       }
     }
     else if (field.fields?.some(child => child.name === "en")) result.text.push(path);
     else if (field.fields) {
       result.section.push(path);
-      const nested = paths(field.fields, path);
+      const nested = paths(field.fields, page, path);
       for (const kind of ["text", "image", "section"] as const) result[kind].push(...nested[kind]);
     }
   }
   return result;
 }
-const pages = Object.entries(decoders).map(([page, decode]) => {
+const pages = (Object.keys(decoders) as (keyof typeof decoders)[]).map(page => {
+  const decode = decoders[page];
   const fields = studioConfig.schema.types.find(type => type.name === `${page}Page`)!.fields!;
-  const document: Doc = page === "bouquets" || page === "balloons" ? syntheticPilotDocument(`${page}Page`) : {_id: `${page}Page`, _type: `${page}Page`, ...fieldsValue(fields)};
-  const slots = paths(fields);
+  const document: Doc = syntheticPilotDocument(`${page}Page`);
+  const slots = paths(fields, `${page}Page`);
   // Discover consumed slots through the actual strict decoders, not the new schema rules.
   const required = (path: string) => {
     const missing = structuredClone(document); set(missing, path, undefined);
@@ -202,7 +200,7 @@ describe("AUDIT-R1 native authoring/runtime regression", () => {
       const changedLocale = /:text:(en|ru|sr):/.exec(entry.name)?.[1];
       // Array payload readiness validates all required locales together; the
       // unchanged fields keep their requested-locale-only parser behavior.
-      const movedLocale = page.page === "balloons" || page.page === "bouquets" ? entry.paths?.some(path => path.includes("[_key==")) : false;
+      const movedLocale = entry.paths?.some(path => path.includes("[_key=="));
       const shouldReject = !entry.valid && (!changedLocale || changedLocale === locale || movedLocale);
       expect(page.decode(entry.document, locale) === null, `${entry.name} / ${locale}`).toBe(shouldReject);
     }

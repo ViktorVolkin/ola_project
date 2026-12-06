@@ -12,13 +12,14 @@ import clsx from "clsx";
 
 export default async function WeddingsPage() {
   const locale = await getLocale();
-  const { content, images, labels, source, preview } = await resolveWeddingsContent(locale);
+  const { content, images, labels, source, preview, sourcePaths } = await resolveWeddingsContent(locale);
   const subject = content.hero.title.replace(/\n/g, " ");
   const editing = weddingsEditing(
     locale,
     source === "preview" &&
       !!process.env.SANITY_API_READ_TOKEN &&
       !!process.env.SANITY_PREVIEW_ORIGIN,
+    sourcePaths,
   );
   return (
     <main id="main-content" className={clsx(styles.page, "layout-full")} data-locale={locale}>

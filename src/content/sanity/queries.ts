@@ -31,7 +31,8 @@ export const BOUQUETS_QUERY = defineQuery(
   '*[_id == "bouquetsPage" && _type == "bouquetsPage"][0]{...}',
 );
 export const CONTACT_QUERY = defineQuery(
-  '*[_id == "contactPage" && _type == "contactPage"][0]{_id, _type, home, page, heroTitle, heroBody, heroAction, heroScript, geoEyebrow, geoTitle, geoBody, row1Title, row1Body, row2Title, row2Body, row3Title, row3Body, panelEyebrow, panelTitle, panelBody, panelAction, topic1Title, topic1Body, topic2Title, topic2Body, topic3Title, topic3Body, processEyebrow, processTitle, step1Title, step1Body, step2Title, step2Body, step3Title, step3Body, step4Title, step4Body, caption, faqEyebrow, faqTitle, q1, a1, q2, a2, q3, a3, q4, a4, q5, a5, q6, a6, q7, a7, hero, geography, question, custom, events, editorial}',
+  // Contact also moves root-level fields; preserve true field absence.
+  '*[_id == "contactPage" && _type == "contactPage"][0]{...}',
 );
 
 export const CATALOG_ITEMS_QUERY = defineQuery(`

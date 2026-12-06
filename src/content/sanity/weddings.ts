@@ -1,3 +1,5 @@
+import {s3StorageView} from "./s3-arrays";
+import type {PilotSourcePaths} from "./pilot-arrays";
 import type { Locale } from "next-intl";
 import { loadPage, type CmsPreview } from "./fetch";
 import { WEDDINGS_QUERY } from "./queries";
@@ -38,6 +40,7 @@ export type CmsWeddings = {
   content: WeddingsContent;
   images: WeddingsImages;
   labels: Partial<Record<(typeof weddingsLabelKeys)[number], string>>;
+  sourcePaths: PilotSourcePaths;
 };
 
 function parse(value: unknown, locale: Locale, published: CmsWeddings | null, draft: boolean) {
@@ -50,6 +53,9 @@ function parse(value: unknown, locale: Locale, published: CmsWeddings | null, dr
       : value._id !== "weddingsPage")
   )
     return null;
+  const view = s3StorageView(value, "weddingsPage");
+  if (!view) return null;
+  value = view.value;
   const fallback = weddingsShape();
   const fallbackPaths: string[] = [];
   function text(path: string, existing: string): string {
@@ -117,11 +123,11 @@ function parse(value: unknown, locale: Locale, published: CmsWeddings | null, dr
     if (validText(candidate)) labels[key] = candidate;
     else fallbackPaths.push(path);
   }
-  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths };
+  return fallbackPaths.length ? null : { content, images, labels, fallbackPaths, sourcePaths: view.sourcePaths };
 }
 export function parseWeddings(value: unknown, locale: Locale): CmsWeddings | null {
   const result = parse(value, locale, null, false);
-  return result ? { content: result.content, images: result.images, labels: result.labels } : null;
+  return result ? { content: result.content, images: result.images, labels: result.labels, sourcePaths: result.sourcePaths } : null;
 }
 export function parsePreviewWeddings(
   value: unknown,

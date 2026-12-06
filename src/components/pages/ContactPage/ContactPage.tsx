@@ -9,8 +9,8 @@ import {ContactLower} from "@/components/widgets/ContactBlocks/ContactLower/Cont
 
 export default async function ContactPage() {
   const locale = await getLocale();
-  const {content, images, source, preview} = await resolveContactContent(locale);
-  const editing = contactEditing(locale, source === "preview" && !!process.env.SANITY_API_READ_TOKEN && !!process.env.SANITY_PREVIEW_ORIGIN);
+  const {content, images, source, preview, sourcePaths} = await resolveContactContent(locale);
+  const editing = contactEditing(locale, source === "preview" && !!process.env.SANITY_API_READ_TOKEN && !!process.env.SANITY_PREVIEW_ORIGIN, sourcePaths);
   return (
     <main id="main-content" data-locale={locale}>
       {source === "preview" && <ContactPreviewStatus locale={locale} preview={preview} />}

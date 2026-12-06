@@ -11,8 +11,8 @@ import common from "../HomeCommon/HomeCommon.module.css";
 import { cmsImageProps } from "../HomeCommon/cmsImageProps";
 import { homeEditing } from "../HomeCommon/homeEditing";
 
-export async function HomeServicesBlock({ content, label, images }: HomeServicesBlockProps) {
-  const field = await homeEditing();
+export async function HomeServicesBlock({ content, label, images, sourcePaths }: HomeServicesBlockProps) {
+  const field = await homeEditing(sourcePaths);
   const serviceImageSizes =
     "(min-width: 1440px) 411px, (min-width: 1200px) calc((100vw - 208px) / 3), (min-width: 600px) calc((100vw - 88px) / 2), calc(100vw - 40px)";
   return (

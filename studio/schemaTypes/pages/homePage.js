@@ -1,4 +1,5 @@
 import { defineType } from "sanity";
+import {s3Fields} from "../shared/s3Fields.js";
 import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo, photo as optionalPhoto, editorial, card } from "../shared/fields.js";
 
 const groups = [
@@ -11,7 +12,7 @@ const groups = [
   { name: "labels", title: "Buttons & accessibility / Кнопки и доступность" },
 ];
 
-export const homePage = defineType({
+export const homeLegacyDefinition = {
   name: "homePage",
   title: "Home page / Главная / Početna",
   type: "document",
@@ -67,4 +68,6 @@ export const homePage = defineType({
       subtitle: "EN · RU · SR — six sections, fourteen photos",
     }),
   },
-});
+};
+
+export const homePage = defineType({...homeLegacyDefinition, fields: s3Fields("homePage", homeLegacyDefinition.fields)});

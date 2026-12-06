@@ -1,3 +1,5 @@
+import {s3StorageView} from "./s3-arrays";
+import type {PilotSourcePaths} from "./pilot-arrays";
 import type {Locale} from "next-intl";
 import { loadPage, type CmsPreview } from "./fetch";
 import {CONTACT_QUERY} from "./queries";
@@ -38,6 +40,7 @@ export type CmsContact = {
   content: ContactContent;
   images: ContactImages;
   labels: Record<string, never>;
+  sourcePaths: PilotSourcePaths;
 };
 
 function parse(
@@ -46,7 +49,9 @@ function parse(
   local: ContactContent,
   draft: boolean,
 ) {
-  const doc = object(value);
+  const view = s3StorageView(value, "contactPage");
+  if (!view) return null;
+  const doc = object(view.value);
   if (
     !doc ||
     !["en", "ru", "sr"].includes(locale) ||
@@ -76,7 +81,7 @@ function parse(
     if (image) images[key as keyof ContactImages] = image;
     else fallbackPaths.push(path);
   }
-  return fallbackPaths.length ? null : {content, images, labels: {}, fallbackPaths};
+  return fallbackPaths.length ? null : {content, images, labels: {}, fallbackPaths, sourcePaths: view.sourcePaths};
 }
 
 export function parseContact(
@@ -85,7 +90,7 @@ export function parseContact(
   local: ContactContent,
 ): CmsContact | null {
   const result = parse(value, locale, local, false);
-  return result ? {content: result.content, images: result.images, labels: {}} : null;
+  return result ? {content: result.content, images: result.images, labels: {}, sourcePaths: result.sourcePaths} : null;
 }
 
 export function parsePreviewContact(
@@ -102,6 +107,7 @@ export function parsePreviewContact(
     images: result.images,
     labels: {},
     fallbackPaths: result.fallbackPaths,
+    sourcePaths: result.sourcePaths,
   };
 }
 

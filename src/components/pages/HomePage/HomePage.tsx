@@ -13,14 +13,15 @@ import {CmsPreviewStatus} from "@/components/shared/CmsPreviewStatus";
 
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Home")]);
-  const {content, images, labels, source, preview} = await resolveHomeContent(locale);
+  const {content, images, labels, source, preview, sourcePaths} = await resolveHomeContent(locale);
 
   return (
     <main id="main-content" className={styles.page} data-locale={locale}>
       {source === "preview" && <CmsPreviewStatus locale={locale} route="" preview={preview} testId="data-home-preview" />}
       <HomeHeroBlock images={images} content={content.hero} shopLabel={labels.shopBouquets!} chooseLabel={labels.letOlaChoose!} />
-      <HomeServicesBlock images={images} content={content.services} label={labels.servicesLabel!} />
+      <HomeServicesBlock sourcePaths={sourcePaths} images={images} content={content.services} label={labels.servicesLabel!} />
       <HomeMoodBlock
+        sourcePaths={sourcePaths}
         images={images}
         content={content.mood}
         moods={content.moods}
@@ -36,7 +37,7 @@ export default async function HomePage() {
           }
         }}
       />
-      <HomeCustomExtrasBlock images={images} content={content.custom} extrasContent={content.extras} createLabel={labels.letOlaCreate!} />
+      <HomeCustomExtrasBlock sourcePaths={sourcePaths} images={images} content={content.custom} extrasContent={content.extras} createLabel={labels.letOlaCreate!} />
       <HomeMeetBlock images={images} content={content.meet} aboutLabel={labels.aboutOla!} />
       <HomeEventsBlock images={images} content={content.events} exploreLabel={labels.exploreEvents!} />
 

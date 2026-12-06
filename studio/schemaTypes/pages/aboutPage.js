@@ -1,7 +1,8 @@
 import { defineType } from "sanity";
+import {s3Fields} from "../shared/s3Fields.js";
 import { editorialLocalized as localized, editorialSection as section, editorialPhoto as photo } from "../shared/fields.js";
 
-export const aboutPage = defineType({
+export const aboutLegacyDefinition = {
   name: "aboutPage",
   title: "About OLA / О студии / O studiju",
   type: "document",
@@ -81,4 +82,6 @@ export const aboutPage = defineType({
       subtitle: "EN · RU · SR — six sections, seven photos",
     }),
   },
-});
+};
+
+export const aboutPage = defineType({...aboutLegacyDefinition, fields: s3Fields("aboutPage", aboutLegacyDefinition.fields)});

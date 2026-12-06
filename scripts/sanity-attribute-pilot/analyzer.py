@@ -180,7 +180,7 @@ def remove(node,path):
 # S1 deliberately has no deletion candidates confirmed by a current raw export.
 CLEANUP_ALLOWLIST = []
 MANIFEST=[]
-def group(page,parent,ids,fields,level=3,keep=()):
+def group(page,parent,ids,fields,level=3,keep=(),*,manifest=None):
     mapping=[dict(key=k,fields={'value': (parent+'.' if parent else '')+k}) for k in ids]
     semantic_types = {
         ('balloonsPage','categories'):'editorialCategoryCard',
@@ -195,7 +195,7 @@ def group(page,parent,ids,fields,level=3,keep=()):
         ('aboutPage','principles'):'editorialPrinciple',
         ('aboutPage','why'):'editorialReason',
     }
-    MANIFEST.append(dict(name=page+'.'+parent, page=page, target=parent+'.items',
+    (MANIFEST if manifest is None else manifest).append(dict(name=page+'.'+parent, page=page, target=parent+'.items',
                          item_type=semantic_types[page,parent],level=level,
                          entries=mapping,whole_fields=fields.split(),keep=list(keep)))
 def flat(page,name,target,entries,level=3):
@@ -209,10 +209,16 @@ group('balloonsPage','personalisation',['chocolates','teddy','card','personalisa
 card_names=['cardSoft','cardNatural','cardPeachy','cardWild','cardSunset','cardLavender','cardGarden','cardBeauty']
 flat('bouquetsPage','cards','cards',[entry(k,title=k,photo='card'+str(i+1)) for i,k in enumerate(card_names)])
 flat('bouquetsPage','seasons','seasons',[entry(k,title=k,photo='seasonal'+k.title()) for k in ('spring','summer','autumn','winter')])
+# Home candidates are opt-in until the schema, runtime and editing paths land.
+# Default five-group preparation and its staging allowlist remain unchanged.
+HOME_MANIFEST = []
+group('homePage','services',['flowers','balloons','weddings'],'title description alt photo',keep=('weddingsMobile',),manifest=HOME_MANIFEST)
+group('homePage','moods',['romantic','bright','natural'],'title alt photo',manifest=HOME_MANIFEST)
+group('homePage','extras',['balloons','card','chocolates'],'title alt photo',keep=('title','description'),manifest=HOME_MANIFEST)
 # Explicit domain identity is separate from the technical source key.
 # Bouquet collection IDs are proven by src/content/bouquets.ts; balloons IDs
 # are existing semantic IDs in balloonsShape. Seasons use the existing seasons.
-for spec in MANIFEST:
+for spec in MANIFEST + HOME_MANIFEST:
     ids = ['bouquet-soft-romance','bouquet-natural-airy','bouquet-peachy-mood',
            'bouquet-wild-beauty','bouquet-sunset','bouquet-lavender-haze',
            'bouquet-garden-style','bouquet-natural-beauty'] if spec['target']=='cards' else [e['key'] for e in spec['entries']]
@@ -320,13 +326,17 @@ def check_known_schema(doc):
 
 def transform(docs,level,specs=None):
     specs=MANIFEST if specs is None else specs
+    # Canonical validation must recognize explicitly enabled specs as well as
+    # the default pilot groups (including previously normalized documents).
+    canonical_specs = {s['name']: s for s in MANIFEST}
+    canonical_specs.update((s['name'], s) for s in specs)
     result=copy.deepcopy(docs)
     for n,d in enumerate(result,1):
         try:
             if level >= 2:
                 # Validate canonical inverse view so already-normalized native arrays
                 # remain idempotent while unknown dataset-only fields fail closed.
-                canonical = restore([d], 4)[0]
+                canonical = restore([d], 4,list(canonical_specs.values()))[0]
                 check_known_schema(canonical)
             for spec in specs:
                 if level>=spec['level'] and d['_type']==spec['page']:
@@ -401,9 +411,9 @@ def simulate(docs,expected=2080,reserve=0):
         except AuditError as exc:out['groups'].append(dict(group=spec['name'],status='FAIL',diagnostic=json.loads(str(exc))))
     return out
 
-def mapped_path(page,path):
+def mapped_path(page,path,specs=None):
     """Manual annotation map; _key selector, never numeric identity."""
-    for spec in MANIFEST:
+    for spec in MANIFEST if specs is None else specs:
         if spec['page']!=page:continue
         for e in spec['entries']:
             for field,old in e['fields'].items():
