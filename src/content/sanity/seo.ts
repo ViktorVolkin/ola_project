@@ -2,10 +2,11 @@ import "server-only";
 import imageUrlBuilder from "@sanity/image-url";
 import type {SanityImageSource} from "@sanity/image-url/lib/types/types";
 import {hasLocale} from "next-intl";
+import {draftMode} from "next/headers";
 import {getMessages} from "next-intl/server";
 import {routing} from "@/i18n/routing";
 import {isProductSlug} from "@/content/productPath";
-import {createPageMetadata, seoOrigin, seoPaths, seoText, seoDescription, type SeoPage, type SeoLocale} from "@/content/seo";
+import {createPageMetadata, seoOrigin, seoIndexingEnabled, seoPaths, seoText, seoDescription, type SeoPage, type SeoLocale} from "@/content/seo";
 import {client} from "./client";
 import {imageUrl} from "./image";
 import type {Metadata} from "next";
@@ -37,6 +38,16 @@ function socialImage(raw: unknown): string | undefined {
 }
 
 async function readMetadata(query: string, locale: SeoLocale, path: string, params: Record<string, string>, variant = false, catalog = false): Promise<Metadata> {
+  const origin = seoOrigin(process.env.SITE_URL);
+  const indexing = seoIndexingEnabled(origin, {
+    NODE_ENV: process.env.NODE_ENV,
+    SEO_INDEXING_ENABLED: process.env.SEO_INDEXING_ENABLED,
+    VERCEL: process.env.VERCEL,
+    VERCEL_ENV: process.env.VERCEL_ENV,
+  });
+  // Avoid consulting editor cookies when launch is disabled. In production,
+  // draft requests must never inherit public index/follow directives.
+  const draft = indexing && (await draftMode()).isEnabled;
   try {
     const raw: unknown = await client.fetch<unknown>(query, params, {
       perspective: "published", stega: false,
@@ -47,11 +58,14 @@ async function readMetadata(query: string, locale: SeoLocale, path: string, para
     const doc = obj(raw), seo = obj(doc.seo);
     // Catalog UI copy is already localized in next-intl; do not duplicate it.
     const catalogCopy = catalog ? (await getMessages({locale})).Catalog : undefined;
+    const manualImage = socialImage(seo.ogImage);
+    const image = manualImage ?? socialImage(doc.image);
     return createPageMetadata({
-      locale, path, origin: seoOrigin(process.env.SITE_URL), variant,
+      locale, path, origin, variant, indexing, draft,
       title: localized(seo.title, locale) ?? (catalog ? seoText(catalogCopy?.title) : localized(doc.title, locale)),
       description: localized(seo.description, locale) ?? seoDescription(catalog ? catalogCopy?.description : localized(doc.description, locale)),
-      image: socialImage(seo.ogImage) ?? socialImage(doc.image),
+      image,
+      imageAlt: localized(obj(manualImage ? seo.ogImage : doc.image).alt, locale),
     });
   } catch {
     // Optional SEO failure must not take down the page; existing CMS resolver owns content errors.

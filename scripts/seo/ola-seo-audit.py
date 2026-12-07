@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse, json, sys, re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import urlencode, urlsplit
@@ -9,6 +10,8 @@ LOCALES={'en':'en','ru':'ru','sr':'sr-Latn'}
 BRAND='OLA Floral Studio'
 PATHS=['','/bouquets','/balloons','/weddings-events','/about','/contact','/catalog']
 API='https://zhn2ddaj.api.sanity.io/v2025-02-19/data/query/staging'
+VARIANTS=['/catalog?category=bouquets','/catalog?sort=price-desc','/catalog?page=2']
+NS={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
 class Parser(HTMLParser):
     def __init__(self):
         super().__init__(); self.titles=[]; self.in_title=False; self.meta={}; self.links={}; self.lang=None
@@ -31,19 +34,65 @@ def get(url):
 def query(q):
     with get(API+'?'+urlencode({'query':q,'perspective':'published'})) as r: return json.load(r)['result']
 
+def valid_origin(value, schemes):
+    try:
+        u=urlsplit(value)
+        return bool(u.scheme in schemes and u.hostname and not u.username and not u.password and not u.path and not u.query and not u.fragment and (u.port is None or 0 < u.port <= 65535))
+    except ValueError:
+        return False
+
+
+def check_discovery(base, origin, indexing, paths):
+    issues=[]
+    try:
+        with get(base+'/robots.txt') as r:
+            if r.status != 200: raise ValueError(f'HTTP {r.status}')
+            robots=r.read().decode()
+        directives=[(m[0].strip().lower(),m[1].strip()) for line in robots.splitlines() if ':' in line and not line.lstrip().startswith('#') for m in [line.split(':',1)]]
+        if ('user-agent','*') not in directives or ('allow','/') not in directives or ('disallow','/api/') not in directives: issues.append('robots.txt rules mismatch')
+        if ('disallow','/') in directives: issues.append('robots.txt hides noindex from crawler')
+        if [v for k,v in directives if k=='sitemap'] != ([origin+'/sitemap.xml'] if indexing else []): issues.append('robots.txt sitemap directive mismatch')
+    except Exception as e: issues.append('robots.txt: '+str(e))
+    try:
+        with get(base+'/sitemap.xml') as r:
+            if r.status != 200: raise ValueError(f'HTTP {r.status}')
+            xml=ET.fromstring(r.read())
+        if xml.tag != '{'+NS['s']+'}urlset': issues.append('sitemap root mismatch')
+        entries=xml.findall('s:url',NS)
+        expected={origin+'/'+locale+path for locale in LOCALES for path in paths} if indexing else set()
+        actual=[e.findtext('s:loc',namespaces=NS) for e in entries]
+        if len(actual)!=len(set(actual)): issues.append('duplicate sitemap URLs')
+        if set(actual)!=expected: issues.append(f'sitemap inventory mismatch: missing={len(expected-set(actual))}, unexpected={len(set(actual)-expected)}')
+        if indexing:
+            for e,loc in zip(entries,actual):
+                if loc not in expected: continue
+                path=loc[len(origin)+3:]
+                wanted={tag:origin+'/'+locale+path for locale,tag in LOCALES.items()}
+                wanted['x-default']=origin+'/en'+path
+                links=e.findall('x:link',NS)
+                got={link.get('hreflang'):link.get('href') for link in links if link.get('rel')=='alternate'}
+                if got!=wanted or len(links)!=len(wanted): issues.append('sitemap hreflang mismatch: '+loc)
+        print(f'Sitemap entries: {len(entries)}',flush=True)
+    except Exception as e: issues.append('sitemap.xml: '+str(e))
+    print(('FAIL' if issues else 'PASS')+' discovery'+(' | '+'; '.join(issues) if issues else ''),flush=True)
+    return len(issues)
+
+
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--base',default='http://localhost:3000'); ap.add_argument('--origin'); ap.add_argument('--images',action='store_true'); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--base',default='http://localhost:3000'); ap.add_argument('--origin'); ap.add_argument('--images',action='store_true'); ap.add_argument('--expect-indexing',action='store_true',help='Expect production index/follow and populated sitemap'); args=ap.parse_args()
     base=args.base.rstrip('/'); origin=args.origin.rstrip('/') if args.origin else None
-    if origin and (urlsplit(origin).scheme!='https' or urlsplit(origin).path): ap.error('origin must be HTTPS origin without path')
+    if not valid_origin(base, ('http','https')): ap.error('base must be a nonempty HTTP(S) origin without path')
+    if args.origin is not None and not valid_origin(origin or '', ('https',)): ap.error('origin must be a nonempty HTTPS origin without path')
+    if args.expect_indexing and not origin: ap.error('--expect-indexing requires --origin')
     slugs=query('*[_type == "product" && active == true]{"slug":slug.current}')
     if not isinstance(slugs,list) or not all(isinstance(x.get('slug'),str) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,95}',x['slug']) for x in slugs): raise ValueError('Invalid product slugs')
     slugs=[x['slug'] for x in slugs]
     if len(set(slugs))!=len(slugs): raise ValueError('Duplicate active product slugs')
     paths=PATHS+['/catalog/'+s for s in sorted(slugs)]
     errors=0; warnings=0; seen_titles={}; seen_desc={}; image_cache={}
-    print(f'Checking {len(paths)*3} public routes + 3 preview + 3 filtered catalogue routes; {len(slugs)} active products',flush=True)
+    print(f'Checking {len(paths)*3} public routes + 3 preview + {len(VARIANTS)*3} catalogue variants; {len(slugs)} active products',flush=True)
     for locale,lang in LOCALES.items():
-        for path in paths+['/preview/bouquet','/catalog?category=bouquets']:
+        for path in paths+['/preview/bouquet']+VARIANTS:
             route='/'+locale+path; issues=[]; warn=[]
             preview=path.startswith('/preview/'); variant='?' in path
             try:
@@ -58,7 +107,9 @@ def main():
                 if len(p.titles)!=1 or not p.titles[0].strip(): issues.append('missing/duplicate title')
                 title=p.titles[0] if p.titles else ''
                 robots=one('robots').lower()
-                if not {'noindex','nofollow'} <= set(re.split(r'[,\s]+',robots)): issues.append('indexing guard missing')
+                tokens=set(re.split(r'[,\s]+',robots))
+                expected_robots={'noindex','nofollow'} if preview or not args.expect_indexing else ({'noindex','follow'} if variant else {'index','follow'})
+                if not expected_robots <= tokens or (tokens & {'index','noindex','follow','nofollow'}) != expected_robots: issues.append(f'robots mismatch: {robots!r}, expected {sorted(expected_robots)}')
                 if not preview:
                     desc=one('description'); ogtitle=one('og:title'); ogdesc=one('og:description'); img=one('og:image')
                     if title.count(BRAND)!=1: issues.append('brand missing/duplicated')
@@ -95,6 +146,7 @@ def main():
             except Exception as e: issues.append(str(e))
             errors+=len(issues); warnings+=len(warn)
             print(('FAIL' if issues else 'PASS')+' '+route+(' | '+'; '.join(issues+warn) if issues or warn else ''),flush=True)
+    errors+=check_discovery(base,origin,args.expect_indexing,paths)
     print(f'\nErrors: {errors}; warnings: {warnings}; unique OG images fetched: {len(image_cache)}')
     return int(errors>0)
 if __name__=='__main__': sys.exit(main())

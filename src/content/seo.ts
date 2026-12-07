@@ -34,9 +34,17 @@ export function seoOrigin(value: string | undefined): string | undefined {
   return undefined;
 }
 
+/** A valid origin and an explicit production launch are both required. */
+export function seoIndexingEnabled(origin: string | undefined, env: Readonly<Record<string, string | undefined>>): boolean {
+  return !!seoOrigin(origin) && env.SEO_INDEXING_ENABLED === "true" &&
+    env.NODE_ENV === "production" &&
+    (env.VERCEL_ENV === undefined || env.VERCEL_ENV === "production") &&
+    (env.VERCEL !== "1" || env.VERCEL_ENV === "production");
+}
+
 export function createPageMetadata(input: {
   locale: SeoLocale; path: string; title?: string; description?: string; image?: string;
-  origin?: string; variant?: boolean;
+  origin?: string; variant?: boolean; indexing?: boolean; draft?: boolean; imageAlt?: string;
 }): Metadata {
   const title = seoText(input.title);
   const description = seoText(input.description);
@@ -49,16 +57,17 @@ export function createPageMetadata(input: {
       "x-default": `${input.origin}/${routing.defaultLocale}${input.path}`,
     },
   } : undefined;
+  const crawl = !!url && input.indexing === true && !input.draft;
   return {
     title: {absolute: fullTitle},
     ...(description ? {description} : {}),
     ...(alternates ? {alternates} : {}),
-    // Remain closed to indexing until the explicit launch task.
-    robots: {index: false, follow: false},
+    // Query variants may be followed after launch, but never indexed.
+    robots: {index: crawl, follow: crawl || (!!input.origin && input.indexing === true && !input.draft && input.variant === true)},
     openGraph: {
       type: "website", siteName: site.name, title: fullTitle,
       ...(url ? {url} : {}), ...(description ? {description} : {}),
-      ...(input.image ? {images: [{url: input.image, width: 1200, height: 630, alt: title ?? site.name}]} : {}),
+      ...(input.image ? {images: [{url: input.image, width: 1200, height: 630, alt: seoText(input.imageAlt) ?? title ?? site.name}]} : {}),
     },
     twitter: {
       card: input.image ? "summary_large_image" : "summary", title: fullTitle,

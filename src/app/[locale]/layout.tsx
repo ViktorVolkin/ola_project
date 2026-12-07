@@ -12,11 +12,15 @@ import {MotionScrollProvider} from "@/components/shared/MotionScroll/MotionScrol
 import {HomeVisualEditing} from "@/components/widgets/HomeBlocks/HomeCommon/HomeVisualEditing";
 
 import {site} from "@/content/site";
+import {seoOrigin} from "@/content/seo";
 import {languageTags, routing} from "@/i18n/routing";
 import {cormorant, greatVibes, manrope} from "@/styles/fonts";
 import styles from "@/styles/Application.module.css";
 
+const origin = seoOrigin(process.env.SITE_URL);
+
 export const metadata: Metadata = {
+  ...(origin ? {metadataBase: new URL(origin)} : {}),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,
