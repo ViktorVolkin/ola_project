@@ -1,6 +1,8 @@
 import type {Metadata} from "next";
 import {site} from "@/content/site";
 import {languageTags, routing} from "@/i18n/routing";
+import {seoText, seoFullTitle} from "../../studio/lib/seo-copy.js";
+export {seoText, seoDescription, resolveSeoCopy} from "../../studio/lib/seo-copy.js";
 
 export type SeoLocale = (typeof routing.locales)[number];
 export type SeoPage = "home" | "bouquets" | "balloons" | "weddings" | "about" | "contact" | "catalog";
@@ -8,21 +10,6 @@ export const seoPaths: Record<SeoPage, string> = {
   home: "", bouquets: "/bouquets", balloons: "/balloons", weddings: "/weddings-events",
   about: "/about", contact: "/contact", catalog: "/catalog",
 };
-
-export function seoText(value: unknown): string | undefined {
-  if (typeof value !== "string" || /[<>]/.test(value)) return undefined;
-  const text = value.trim().replace(/\s+/g, " ");
-  return text || undefined;
-}
-
-// Keep automatic snippets concise; never cut a word in the middle.
-export function seoDescription(value: unknown): string | undefined {
-  const text = seoText(value);
-  if (!text || text.length <= 160) return text;
-  const head = text.slice(0, 159);
-  const boundary = head.lastIndexOf(" ");
-  return boundary > 0 ? `${head.slice(0, boundary).trimEnd()}…` : undefined;
-}
 
 export function seoOrigin(value: string | undefined): string | undefined {
   if (!value) return undefined;
@@ -48,7 +35,7 @@ export function createPageMetadata(input: {
 }): Metadata {
   const title = seoText(input.title);
   const description = seoText(input.description);
-  const fullTitle = title ? (title.toLowerCase().includes(site.name.toLowerCase()) ? title : `${title} | ${site.name}`) : site.name;
+  const fullTitle = seoFullTitle(title, site.name);
   const url = input.origin && !input.variant ? `${input.origin}/${input.locale}${input.path}` : undefined;
   const alternates = url && input.origin ? {
     canonical: url,

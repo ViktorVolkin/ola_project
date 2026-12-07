@@ -6,7 +6,7 @@ import {draftMode} from "next/headers";
 import {getMessages} from "next-intl/server";
 import {routing} from "@/i18n/routing";
 import {isProductSlug} from "@/content/productPath";
-import {createPageMetadata, seoOrigin, seoIndexingEnabled, seoPaths, seoText, seoDescription, type SeoPage, type SeoLocale} from "@/content/seo";
+import {createPageMetadata, seoOrigin, seoIndexingEnabled, seoPaths, seoText, resolveSeoCopy, type SeoPage, type SeoLocale} from "@/content/seo";
 import {client} from "./client";
 import {imageUrl} from "./image";
 import type {Metadata} from "next";
@@ -58,12 +58,17 @@ async function readMetadata(query: string, locale: SeoLocale, path: string, para
     const doc = obj(raw), seo = obj(doc.seo);
     // Catalog UI copy is already localized in next-intl; do not duplicate it.
     const catalogCopy = catalog ? (await getMessages({locale})).Catalog : undefined;
+    const copy = resolveSeoCopy(
+      localized(seo.title, locale), localized(seo.description, locale),
+      catalog ? catalogCopy?.title : localized(doc.title, locale),
+      catalog ? catalogCopy?.description : localized(doc.description, locale),
+    );
     const manualImage = socialImage(seo.ogImage);
     const image = manualImage ?? socialImage(doc.image);
     return createPageMetadata({
       locale, path, origin, variant, indexing, draft,
-      title: localized(seo.title, locale) ?? (catalog ? seoText(catalogCopy?.title) : localized(doc.title, locale)),
-      description: localized(seo.description, locale) ?? seoDescription(catalog ? catalogCopy?.description : localized(doc.description, locale)),
+      title: copy.title,
+      description: copy.description,
       image,
       imageAlt: localized(obj(manualImage ? seo.ogImage : doc.image).alt, locale),
     });

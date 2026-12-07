@@ -6,6 +6,7 @@ import { contactPage } from "./pages/contactPage.js";
 import { bouquetsPage } from "./pages/bouquetsPage.js";
 import { product } from "./pages/productItem.js";
 import {seoSettings, seoField} from "./shared/seoSettings.js";
+import {ProductSeoInput} from "../components/ProductSeoInput.js";
 
 const editorialPages = [
   homePage,
@@ -26,6 +27,6 @@ export const schemaTypes = [
       ...(page.name === "homePage" ? [{...seoField("catalogSeo", "Catalog SEO"), group: "seo"}] : []),
     ],
   })),
-  {...product, fields: [...product.fields, seoField()]},
+  {...product, fields: [...product.fields, {...seoField(), components: {input: ProductSeoInput}}]},
   seoSettings,
 ];
