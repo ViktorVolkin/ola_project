@@ -5,12 +5,27 @@ import { balloonsPage } from "./pages/balloonsPage.js";
 import { contactPage } from "./pages/contactPage.js";
 import { bouquetsPage } from "./pages/bouquetsPage.js";
 import { product } from "./pages/productItem.js";
-export const schemaTypes = [
+import {seoSettings, seoField} from "./shared/seoSettings.js";
+
+const editorialPages = [
   homePage,
   aboutPage,
   weddingsPage,
   balloonsPage,
   contactPage,
   bouquetsPage,
-  product,
+];
+
+export const schemaTypes = [
+  ...editorialPages.map(page => ({
+    ...page,
+    groups: [...page.groups, {name: "seo", title: "SEO"}],
+    fields: [
+      ...page.fields,
+      {...seoField(), group: "seo"},
+      ...(page.name === "homePage" ? [{...seoField("catalogSeo", "Catalog SEO"), group: "seo"}] : []),
+    ],
+  })),
+  {...product, fields: [...product.fields, seoField()]},
+  seoSettings,
 ];

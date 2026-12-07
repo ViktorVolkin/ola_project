@@ -14,7 +14,7 @@ export const cmsSchema = studioConfig.schema.types.map(type => studioConfig.lega
 export type Page = "home" | "about" | "weddings" | "balloons" | "bouquets" | "contact";
 export const fixturePhoto = {asset: {_type: "reference", _ref: `image-${"a".repeat(40)}-1200x800-jpg`}, crop: {left: 0, right: 0, top: 0, bottom: 0}, hotspot: {x: 0.5, y: 0.5, width: 1, height: 1}};
 function fieldsValue(fields: Field[], page: Page, prefix = ""): Record<string, unknown> {
-  return Object.fromEntries(fields.map(field => {
+  return Object.fromEntries(fields.filter(field => field.type !== "seoSettings").map(field => {
     const path = prefix ? `${prefix}.${field.name}` : field.name;
     return [field.name, field.type === "image" ? structuredClone(fixturePhoto) : field.fields ? fieldsValue(field.fields, page, path) : `CMS ${page} ${path}`];
   }));

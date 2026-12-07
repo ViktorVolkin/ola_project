@@ -8,7 +8,7 @@ const syntheticImage = () => ({_type: "image", asset: {_type: "reference", _ref:
 export function syntheticPilotDocument(page: "bouquetsPage" | "balloonsPage" | "homePage" | "weddingsPage" | "aboutPage" | "contactPage"): Obj {
   const schema = studioConfig.schema.types.find(type => type.name === page) as Field;
   function fields(definitions: Field[], path = ""): Obj {
-    return Object.fromEntries(definitions.map(field => {
+    return Object.fromEntries(definitions.filter(field => field.type !== "seoSettings").map(field => {
       const p = path ? `${path}.${field.name}` : field.name;
       if (field.type === "array") {
         const member = field.of![0];

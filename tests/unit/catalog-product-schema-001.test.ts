@@ -111,6 +111,7 @@ describe("catalog product Studio schema", () => {
       "images",
       "active",
       "description",
+      "seo",
     ]);
     expect(field(fields, "slug").options.source).toBe("title.en");
     expect(field(fields, "category").options.list.map((item: any) => item.value)).toEqual([
