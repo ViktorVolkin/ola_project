@@ -4,6 +4,7 @@ import {getMessages} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {resolveProductContent} from "@/content/sanity/products";
 import {ProductDetailSection} from "@/components/widgets/ProductPresentation/ProductDetailSection";
+import {productStructuredData, serializeJsonLd} from "@/content/seo-structured";
 import {Footer} from "@/components/widgets/Footer/Footer";
 
 export default async function ProductPage({locale, slug}: {locale: Locale; slug: string}) {
@@ -11,9 +12,14 @@ export default async function ProductPage({locale, slug}: {locale: Locale; slug:
   // Deliberately outside the resolver's CMS error boundary: null is a real 404,
   // while transport/required-content errors reach the native localized error UI.
   if (!result) notFound();
-  const {Catalog: labels} = await getMessages({locale});
+  const {Catalog: labels, Navigation: navigation} = await getMessages({locale});
+  const structuredData = productStructuredData({
+    origin: process.env.SITE_URL, locale, product: result.product,
+    draft: result.preview, catalogLabel: navigation?.catalog,
+  });
   const value = new Intl.NumberFormat(locale, {style: "currency", currency: "EUR"}).format(result.product.priceCents / 100);
   return <>
+    {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(structuredData)}} />}
     <main id="main-content" data-locale={locale}>
       <>
       {result.preview && (

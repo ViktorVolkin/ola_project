@@ -14,10 +14,11 @@ VARIANTS=['/catalog?category=bouquets','/catalog?sort=price-desc','/catalog?page
 NS={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
 class Parser(HTMLParser):
     def __init__(self):
-        super().__init__(); self.titles=[]; self.in_title=False; self.meta={}; self.links={}; self.lang=None
+        super().__init__(); self.titles=[]; self.in_title=False; self.meta={}; self.links={}; self.lang=None; self.jsonld=[]; self.in_jsonld=False
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='html': self.lang=a.get('lang')
+        if tag=='script' and a.get('type')=='application/ld+json': self.in_jsonld=True; self.jsonld.append('')
         if tag=='title': self.in_title=True; self.titles.append('')
         if tag=='meta':
             key=a.get('name') or a.get('property')
@@ -26,8 +27,10 @@ class Parser(HTMLParser):
             self.links.setdefault((a['rel'],a.get('hreflang','')),[]).append(a.get('href',''))
     def handle_endtag(self,tag):
         if tag=='title': self.in_title=False
+        if tag=='script': self.in_jsonld=False
     def handle_data(self,data):
         if self.in_title: self.titles[-1]+=data
+        if self.in_jsonld: self.jsonld[-1]+=data
 
 def get(url):
     return urlopen(Request(url,headers={'User-Agent':'Googlebot','Accept':'*/*'}),timeout=35)
@@ -78,14 +81,52 @@ def check_discovery(base, origin, indexing, paths):
     return len(issues)
 
 
+def check_structured(parser, origin, locale, path, products):
+    issues=[]
+    expected_types = ({'Organization','WebSite'} if path=='' else
+                      {'Product','BreadcrumbList'} if path.startswith('/catalog/') else set()) if origin else set()
+    if not expected_types:
+        return ['unexpected JSON-LD'] if parser.jsonld else []
+    if len(parser.jsonld)!=1: return ['missing/duplicate JSON-LD']
+    try:
+        data=json.loads(parser.jsonld[0]); graph=data['@graph']
+        if data.get('@context')!='https://schema.org' or not isinstance(graph,list): raise ValueError('invalid JSON-LD graph')
+        nodes={node['@type']:node for node in graph}
+        if set(nodes)!=expected_types or len(nodes)!=len(graph): raise ValueError('wrong JSON-LD types')
+        if path=='':
+            org,web=nodes['Organization'],nodes['WebSite']
+            if (org.get('name'),org.get('url'),org.get('@id'))!=(BRAND,origin,origin+'/#organization'): issues.append('Organization mismatch')
+            if (web.get('name'),web.get('url'),web.get('@id'),web.get('publisher'))!=(BRAND,origin,origin+'/#website',{'@id':origin+'/#organization'}): issues.append('WebSite mismatch')
+        else:
+            doc=products[path.split('/')[-1]]; node=nodes['Product']; url=origin+'/'+locale+path; offer=node['offers']
+            if (node.get('name'),node.get('description'),node.get('url'),node.get('@id'))!=(doc['title'][locale],doc['description'][locale],url,url+'#product'): issues.append('Product content mismatch')
+            if offer.get('@type')!='Offer' or offer.get('priceCurrency')!='EUR' or offer.get('url')!=url or type(offer.get('price')) not in (int,float) or round(offer['price']*100)!=doc['priceCents']: issues.append('Offer price/currency mismatch')
+            if any(k in offer for k in ('availability','priceValidUntil','shippingDetails','hasMerchantReturnPolicy')) or any(k in node for k in ('aggregateRating','review','gtin','brand')): issues.append('unverified Product/Offer claims')
+            expected_images=[]
+            for ref in doc['imageRefs']:
+                match=re.fullmatch(r'image-([a-f0-9]{40}-[1-9]\d*x[1-9]\d*)-(jpg|png|webp)',ref or '')
+                if not match: raise ValueError('invalid CMS image ref')
+                asset='https://cdn.sanity.io/images/zhn2ddaj/staging/'+match[1]+'.'+match[2]
+                if asset not in expected_images: expected_images.append(asset)
+            images=node.get('image',[])
+            # Compare asset identity, not crop/width transformation parameters.
+            actual_images=list(dict.fromkeys(img.split('?')[0] for img in images))
+            if not images or actual_images!=expected_images: issues.append('Product image mismatch')
+            items=nodes['BreadcrumbList']['itemListElement']
+            if len(items)!=2 or [(i.get('position'),i.get('item')) for i in items]!=[(1,origin+'/'+locale+'/catalog'),(2,url)] or not items[0].get('name') or items[1].get('name')!=doc['title'][locale]: issues.append('BreadcrumbList mismatch')
+    except (ValueError, TypeError, KeyError, AttributeError, IndexError) as e: issues.append('JSON-LD: '+str(e))
+    return issues
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--base',default='http://localhost:3000'); ap.add_argument('--origin'); ap.add_argument('--images',action='store_true'); ap.add_argument('--expect-indexing',action='store_true',help='Expect production index/follow and populated sitemap'); args=ap.parse_args()
     base=args.base.rstrip('/'); origin=args.origin.rstrip('/') if args.origin else None
     if not valid_origin(base, ('http','https')): ap.error('base must be a nonempty HTTP(S) origin without path')
     if args.origin is not None and not valid_origin(origin or '', ('https',)): ap.error('origin must be a nonempty HTTPS origin without path')
     if args.expect_indexing and not origin: ap.error('--expect-indexing requires --origin')
-    slugs=query('*[_type == "product" && active == true]{"slug":slug.current}')
+    slugs=query('*[_type == "product" && active == true]{"slug":slug.current,title,description,priceCents,"imageRefs":images[_type == "image" || !defined(_type)].asset._ref}')
     if not isinstance(slugs,list) or not all(isinstance(x.get('slug'),str) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,95}',x['slug']) for x in slugs): raise ValueError('Invalid product slugs')
+    products={x['slug']:x for x in slugs}
     slugs=[x['slug'] for x in slugs]
     if len(set(slugs))!=len(slugs): raise ValueError('Duplicate active product slugs')
     paths=PATHS+['/catalog/'+s for s in sorted(slugs)]
@@ -141,6 +182,7 @@ def main():
                         for l,tag in LOCALES.items():
                             if p.links.get(('alternate',tag))!=[origin+'/'+l+path]: issues.append('hreflang '+tag)
                         if p.links.get(('alternate','x-default'))!=[origin+'/en'+path]: issues.append('hreflang x-default')
+                issues.extend(check_structured(p, origin, locale, path, products))
                 if preview or variant or not origin:
                     if any(k[0]=='canonical' or (k[0]=='alternate' and k[1]) for k in p.links): issues.append('unexpected canonical/hreflang')
             except Exception as e: issues.append(str(e))
