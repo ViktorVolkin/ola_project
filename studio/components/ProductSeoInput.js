@@ -8,12 +8,35 @@ const textStyle = {margin: 0, lineHeight: 1.45};
 const smallStyle = {...textStyle, fontSize: 12};
 
 // Preview the source asset, not the server's final 1200 x 630 crop.
+/**
+ * @param {unknown} value
+ * @returns {Record<string, unknown> | undefined}
+ */
+function asRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? /** @type {Record<string, unknown>} */ (value)
+    : undefined;
+}
+
+/**
+ * @param {unknown} image
+ * @param {{projectId?: string, dataset?: string}} config
+ */
 function sourceImageUrl(image, config) {
-  const match = typeof image?.asset?._ref === "string" && /^image-([a-f0-9]{40})-([1-9]\d{0,4}x[1-9]\d{0,4})-(jpg|png|webp)$/.exec(image.asset._ref);
+  const ref = asRecord(asRecord(image)?.asset)?._ref;
+  const match = typeof ref === "string" && /^image-([a-f0-9]{40})-([1-9]\d{0,4}x[1-9]\d{0,4})-(jpg|png|webp)$/.exec(ref);
   if (!match || !/^[a-z0-9]+$/.test(config.projectId ?? "") || !/^[a-z0-9_-]+$/.test(config.dataset ?? "")) return undefined;
   return `https://cdn.sanity.io/images/${config.projectId}/${config.dataset}/${match[1]}-${match[2]}.${match[3]}?w=480&fit=max`;
 }
 
+/**
+ * @param {string} label
+ * @param {string | undefined} value
+ * @param {string | undefined} automaticValue
+ * @param {boolean} manual
+ * @param {boolean} invalid
+ * @param {boolean} [title]
+ */
 function copyLine(label, value, automaticValue, manual, invalid, title = false) {
   return h("div", {style: {display: "grid", gap: 4}},
     h("strong", {style: smallStyle}, `${label} · ${manual ? "Manual / вручную" : "Automatic / автоматически"}`),
@@ -24,6 +47,7 @@ function copyLine(label, value, automaticValue, manual, invalid, title = false) 
   );
 }
 
+/** @param {import("sanity").ObjectInputProps} props */
 export function ProductSeoInput(props) {
   const [locale, setLocale] = useState("en");
   const title = useFormValue(["title"]);
@@ -32,10 +56,11 @@ export function ProductSeoInput(props) {
   const slug = useFormValue(["slug", "current"]);
   const active = useFormValue(["active"]);
   const config = useClient({apiVersion: "2025-02-19"}).config();
-  const seo = props.value ?? {};
-  const rawTitle = seo.title?.[locale];
-  const rawDescription = seo.description?.[locale];
-  const copy = resolveSeoCopy(rawTitle, rawDescription, title?.[locale], description?.[locale]);
+  const seo = asRecord(props.value) ?? {};
+  const rawTitle = asRecord(seo.title)?.[locale];
+  const rawDescription = asRecord(seo.description)?.[locale];
+  const copy = resolveSeoCopy(rawTitle, rawDescription, asRecord(title)?.[locale], asRecord(description)?.[locale]);
+  /** @param {unknown} value @param {boolean} manual */
   const invalid = (value, manual) => typeof value === "string" && value.trim().length > 0 && !manual;
   const manualImage = sourceImageUrl(seo.ogImage, config);
   const coverImage = sourceImageUrl(Array.isArray(images) ? images[0] : undefined, config);
@@ -46,7 +71,7 @@ export function ProductSeoInput(props) {
       h("strong", null, "SEO Preview / Предпросмотр SEO"),
       h("p", {style: smallStyle}, "Current form values, including unpublished edits. Clear any SEO field below to return to automatic generation. / Текущие значения формы, включая черновик. Очистите поле ниже, чтобы вернуть автоматическое значение."),
       h("label", {style: {display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap"}}, "Language / Язык",
-        h("select", {value: locale, onChange: event => setLocale(event.target.value), style: {font: "inherit", padding: 4}},
+        h("select", {value: locale, onChange: event => setLocale(/** @type {HTMLSelectElement} */ (event.currentTarget).value), style: {font: "inherit", padding: 4}},
           ...languages.map(lang => h("option", {key: lang, value: lang}, lang.toUpperCase())),
         ),
       ),

@@ -5,7 +5,7 @@ import { editorialLocalized as localized, editorialSection as section, editorial
 export const weddingsLegacyDefinition = {
   name: "weddingsPage",
   title: "Weddings & events / Свадьбы и события / Venčanja i događaji",
-  type: "document",
+  type: /** @type {const} */ ("document"),
   description:
     "Existing editorial content only. All EN/RU/SR text and shared photos are required; no website defaults. Actions and destinations remain code-owned.",
   groups: ["hero", "categories", "approach", "process", "inspiration", "cta", "labels"].map(

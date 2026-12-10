@@ -5,7 +5,7 @@ import { editorialLocalized as localized, editorialSection as section, editorial
 export const contactLegacyDefinition = {
   name: "contactPage",
   title: "Contact / Контакты / Kontakt",
-  type: "document",
+  type: /** @type {const} */ ("document"),
   description: "All EN/RU/SR text fields and six shared photos are required; no website defaults.",
   groups: [
     { name: "hero", title: "1 · Introduction", default: true },

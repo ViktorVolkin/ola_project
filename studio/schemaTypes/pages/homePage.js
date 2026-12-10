@@ -15,7 +15,7 @@ const groups = [
 export const homeLegacyDefinition = {
   name: "homePage",
   title: "Home page / Главная / Početna",
-  type: "document",
+  type: /** @type {const} */ ("document"),
   description:
     "Edit texts and photos through Home preview or section forms. Used text requires EN, RU and SR; used shared photos are required. No website defaults. The legacy mobile weddings photo is unused and optional.",
   groups,
