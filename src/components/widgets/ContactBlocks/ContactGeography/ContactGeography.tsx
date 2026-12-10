@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {Container} from "@/components/shared/Container/Container";
 import {EnquiryLink} from "@/components/widgets/EnquiryLink/EnquiryLink";
 import {requireCmsImage} from "@/content/sanity/image";

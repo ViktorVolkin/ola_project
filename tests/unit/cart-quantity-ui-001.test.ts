@@ -5,7 +5,10 @@ import { createRoot } from "react-dom/client";
 import { cartStore } from "@/components/shared/CartState/cartStore";
 
 vi.mock("@/components/shared/Popup", () => ({ Popup: ({children}: {children: ReactNode}) => createElement("div", null, children) }));
-vi.mock("next/image", () => ({ default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt}) }));
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
+  default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt}),
+}));
 vi.mock("motion/react", () => ({ motion: { button: ({children, ...props}: {children: ReactNode; [key: string]: unknown}) => createElement("button", {"aria-label": props["aria-label"]}, children) } }));
 import { CartIndicator } from "@/components/widgets/Cart/CartIndicator";
 
@@ -18,7 +21,14 @@ it.each(["production", "staging"])("restores a %s cart, changes quantity, caps a
   const host = document.createElement("div"); document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => root.render(createElement(CartIndicator, {countLabel:"Cart {count}", locale:"en", labels:{title:"Cart",close:"Close",empty:"Empty",quantity:"Quantity",increase:"Increase {item}",decrease:"Decrease {item}",quote:"Quote",order:"Order",unavailable:"Unavailable"}})));
-  expect(host.querySelector('img[src^="https://cdn.sanity.io"]')?.getAttribute("src")).toBe(`https://cdn.sanity.io/images/zhn2ddaj/staging/${"a".repeat(40)}-100x200.jpg?w=1920`);
+  const base = `https://cdn.sanity.io/images/zhn2ddaj/staging/${"a".repeat(40)}-100x200.jpg`;
+  const bounded = process.env.NEXT_PUBLIC_OLA_SANITY_DIRECT === "1" &&
+    process.env.NEXT_PUBLIC_OLA_BOUNDED_SRCSET === "1";
+  const renderedImage = host.querySelector('img[src^="https://cdn.sanity.io"]');
+  expect(renderedImage?.getAttribute("src")).toBe(bounded ? `${base}?w=100&fit=max&auto=format&q=85` : `${base}?w=1920`);
+  if (bounded) {
+    expect(renderedImage?.getAttribute("srcset")).toContain(`${base}?w=100&fit=max&auto=format&q=85 100w`);
+  }
   expect(cartStore.getState().items[0].image).toBe(savedImage);
   const plus = host.querySelector<HTMLButtonElement>('[aria-label="Increase Rose"]')!;
   await act(async () => plus.click());

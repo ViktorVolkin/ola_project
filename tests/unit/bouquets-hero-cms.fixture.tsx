@@ -1,7 +1,8 @@
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-vi.mock("next/image", () => ({
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
   default: (props: Record<string, unknown>) => createElement("img", props),
 }));
 vi.mock("@/i18n/navigation", () => ({

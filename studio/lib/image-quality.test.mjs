@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {imageQuality,imageTarget,resolutionWarning} from './image-quality.mjs';
+const image=(w,h,crop)=>({asset:{_ref:`image-${'a'.repeat(40)}-${w}x${h}-jpg`},...(crop?{crop}:{})});
+const gallery=imageTarget('product',['images',{_key:'x'}]);
+test('small image warns; large and exact images pass',()=>{assert.ok(imageQuality(image(655,873),gallery).message);assert.equal(imageQuality(image(1440,1728),gallery).message,null);assert.equal(imageQuality(image(3000,4000),gallery).message,null);});
+test('crop reduces usable pixels',()=>{const q=imageQuality(image(2000,2400,{left:.25,right:.25,top:0,bottom:0}),gallery);assert.equal(q.croppedWidth,1000);assert.ok(q.message);});
+test('thumbnail not subject to gallery target',()=>{assert.equal(imageQuality(image(300,300),imageTarget('balloonsPage',['categories','items',0,'value','photo'])).message,null);});
+test('legacy unused fields excluded; missing asset handled by existing validation',()=>{assert.equal(imageTarget('homePage',['services','weddingsMobile']),null);assert.equal(resolutionWarning(undefined,{document:{_type:'product'},path:['images',0]}),true);});
+test('SEO override independent of product gallery',()=>{assert.equal(imageTarget('product',['seo','ogImage']).width,1200);});

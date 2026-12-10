@@ -1,4 +1,5 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {productImageSource} from "@/components/shared/SanityResponsiveImage/productCrop";
 import { Link } from "@/i18n/navigation";
 import styles from "./CatalogCard.module.css";
 import { CatalogCardProps } from "./CatalogCard.types";
@@ -18,15 +19,10 @@ export function CatalogCard({
 }: CatalogCardProps) {
   const cardImage = (
     <Image
-      src={image}
+      src={productImageSource(image, imagePosition)}
       alt={imageAlt}
       fill
-      sizes="
-        (max-width: 600px) calc(100vw - 20px),
-        (max-width: 1199px) calc(50vw - 30px),
-        (max-width: 1600px) calc(25vw - 50px),
-        342px
-      "
+      sizes="(max-width: 600px) calc(100vw - 42px), (max-width: 1199px) calc(50vw - 46px), min(340px, calc(25vw - 60px))"
       style={{ objectPosition: imagePosition }}
     />
   );

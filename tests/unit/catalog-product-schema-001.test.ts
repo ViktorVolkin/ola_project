@@ -32,6 +32,7 @@ function validations(field: { validation?: (rule: any) => unknown }): {
       result.limits.push(["max", value]);
       return this;
     },
+    warning() { return this; },
     custom(fn: Validator) {
       result.custom.push(fn);
       return this;

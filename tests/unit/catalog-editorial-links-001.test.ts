@@ -8,7 +8,9 @@ import {bouquetCards} from "@/content/bouquets";
 import {allArrangementsId, collectionCategories, collectionUrlSlugs} from "@/content/catalogCollections";
 vi.mock("server-only", () => ({}));
 vi.mock("@/components/widgets/EnquiryLink/EnquiryLink", () => ({EnquiryLink: ({children}: {children: ReactNode}) => createElement("span", null, children)}));
-vi.mock("next/image", () => ({default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt})}));
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
+  default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt})}));
 vi.mock("@/i18n/navigation", () => ({Link: ({children, href, ...props}: {children: ReactNode; href: {pathname: string; query: Record<string,string>}}) => createElement("a", {href: `${href.pathname}?${new URLSearchParams(href.query)}`, ...props}, children)}));
 import {parsePreviewBalloons} from "@/content/sanity/balloons";
 import {balloonsEditing} from "@/components/widgets/BalloonsBlocks/balloonsEditing";

@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useState, useId } from 'react';
-import Image from 'next/image';
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import styles from './BouquetDetailPreferences.module.css';
 
 export type FullnessValue = 'standard' | 'medium' | 'large';

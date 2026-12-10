@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {requireCmsImage} from "@/content/sanity/image";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
@@ -52,7 +52,7 @@ export function ContactTopics({ content, images, editing }: ContactTopicsProps) 
                   src={topic.src}
                   alt=""
                   fill
-                  sizes="(min-width: 1100px) 410px, 500px"
+                  sizes="(min-width: 1100px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 50px) / 3 - 2px), (max-width: 559px) calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px), clamp(calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.33), calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.43824 - 1.409vw), calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.3875))"
                   className={styles.image}
                 />
               </div>

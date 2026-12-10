@@ -1,4 +1,5 @@
 import { defineType, defineField, defineArrayMember } from "sanity";
+import { resolutionWarning } from "../../lib/image-quality.mjs";
 import { localized } from "../shared/fields.js";
 import { PriceInput } from "../../components/PriceInput.js";
 
@@ -112,7 +113,7 @@ export const product = defineType({
             localized("alt", "Alternative text", false, true),
           ],
           validation: (Rule) =>
-            Rule.required().custom((value) =>
+            [Rule.required().custom((value) =>
               value &&
               typeof value === "object" &&
               value.asset &&
@@ -120,7 +121,7 @@ export const product = defineType({
               value.asset._ref.length > 0
                 ? true
                 : "Add an image asset to this gallery item.",
-            ),
+            ), Rule.custom(resolutionWarning).warning()],
         }),
         defineArrayMember({
           name: "video",
@@ -129,7 +130,7 @@ export const product = defineType({
           options: { accept: "video/mp4,video/webm" },
           fields: [
             localized("description", "Accessible video description", false, true),
-            defineField({ name: "poster", title: "Poster", type: "image", options: { hotspot: true, accept: "image/jpeg,image/png,image/webp" } }),
+            defineField({ name: "poster", title: "Poster", type: "image", validation: Rule => Rule.custom(resolutionWarning).warning(), options: { hotspot: true, accept: "image/jpeg,image/png,image/webp" } }),
           ],
           validation: (Rule) => Rule.required().custom(async (value, context) => {
             const ref = value && typeof value === "object" ? value.asset?._ref : undefined;

@@ -1,5 +1,5 @@
 import {Container} from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import type {AboutContent} from "../types";
 import type {AboutEditing} from "../aboutEditing";
 import styles from "./AboutPrinciplesBlock.module.css";

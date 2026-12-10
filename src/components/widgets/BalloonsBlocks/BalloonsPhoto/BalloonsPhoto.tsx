@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import Image from "next/image";
+import {SanityResponsiveImage} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import type {BalloonsImages} from "@/content/sanity/balloons";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { CmsImage } from "@/content/sanity/image";
@@ -28,7 +28,7 @@ export function BalloonsPhoto({
   return (
     <div className={clsx(styles.frame, className)} data-balloon-photo={kind} data-sanity={annotation}>
       <div className={styles.imageFrame}>
-        <Image
+        <SanityResponsiveImage
           src={requireCmsImage(image).src}
           alt={alt}
           fill

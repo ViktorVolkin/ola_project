@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { WeddingsImages } from "@/content/sanity/weddings";
 
@@ -37,7 +37,7 @@ export function WeddingsInspirationBlock({
                   src={requireCmsImage(images[item.id]).src}
                   alt={item.imageAlt}
                   fill
-                  sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 72px) / 4), (min-width: 640px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 24px) / 2), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
                   className={styles.cover}
                 />
               </div>

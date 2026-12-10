@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityMobileHeroImage} from "@/components/shared/SanityResponsiveImage/SanityMobileHeroImage";
 import { Link } from "@/i18n/navigation";
 import { Hero } from "@/components/shared/Hero";
 import { actionClassName } from "@/components/shared/ActionLink";
@@ -61,14 +61,14 @@ export function BouquetsHero({ content, inspirationHref, image, editing }: Bouqu
         </a>
       }
       image={
-        <Image
+        <SanityMobileHeroImage
           src={image.src}
           width={image.width}
           height={image.height}
           alt={image.alt}
           data-sanity={editing?.image}
           style={image.position ? { objectPosition: image.position } : undefined}
-          sizes="(min-width: 1920px) 1920px, 100vw"
+          sizes="(min-width: 1200px) min(1920px, 100vw), calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))"
           loading="eager"
           fetchPriority="high"
         />

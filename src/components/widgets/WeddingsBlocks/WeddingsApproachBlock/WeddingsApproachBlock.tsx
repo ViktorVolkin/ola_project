@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { CmsImage } from "@/content/sanity/image";
 
@@ -36,7 +36,7 @@ export function WeddingsApproachBlock({ content, processLabel, image, editing }:
             src={requireCmsImage(image).src}
             alt={content.imageAlt}
             fill
-            sizes="(min-width: 1100px) 60vw, 100vw"
+            sizes="(min-width: 1072px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(20px, calc(1.111111vw + 16px), 32px)) * 1.6 / 2.6), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
             className={styles.cover}
           />
         </div>

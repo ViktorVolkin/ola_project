@@ -1,12 +1,11 @@
 import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
 import type { CmsImage } from "@/content/sanity/image";
 import { AboutEditable, type AboutEditing } from "../aboutEditing";
-import { wideSizes } from "../imageSizes";
 import styles from "./AboutCtaBlock.module.css";
 
 type AboutCtaBlockProps = {
@@ -26,7 +25,7 @@ export function AboutCtaBlock({ content, messageLabel, image, editing }: AboutCt
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes={wideSizes}
+          sizes="min(1920px, 100vw)"
           className={styles.cover}
         />
         <div className={styles.ctaFade} aria-hidden="true" />

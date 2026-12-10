@@ -1,5 +1,6 @@
+import {SanityMobileHeroImage} from "@/components/shared/SanityResponsiveImage/SanityMobileHeroImage";
 import { Hero } from "@/components/shared/Hero";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { ActionLink } from "@/components/shared/ActionLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
@@ -34,7 +35,7 @@ export function AboutHeroBlock({ content, storyLabel, image, editing }: AboutHer
         </ActionLink>
       }
       image={
-        <Image
+        <SanityMobileHeroImage
           data-sanity={editing("hero.photo", true)}
           style={image ? { objectPosition: image.position } : undefined}
           src={requireCmsImage(image).src}

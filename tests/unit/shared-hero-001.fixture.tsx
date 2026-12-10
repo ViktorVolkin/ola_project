@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/shared/Hero";
 vi.mock("server-only", () => ({}));
-vi.mock("next/image", () => ({
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
   default: ({ alt }: { alt: string }) => createElement("img", { alt }),
 }));
 vi.mock("@/i18n/navigation", () => ({

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { Container } from "@/components/shared/Container/Container";
 import { ActionLink } from "@/components/shared/ActionLink";
 import {requireCmsImage} from "@/content/sanity/image";

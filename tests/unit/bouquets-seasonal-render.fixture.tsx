@@ -7,7 +7,9 @@ import {mergeDocument} from "./cms-document.fixture";
 const state = vi.hoisted(() => ({locale: "en", images: {} as Record<string, unknown>}));
 vi.mock("server-only", () => ({}));
 vi.mock("@/content/sanity/client", () => import("./cms-client.fixture"));
-vi.mock("next/image", () => ({default: (props: Record<string, unknown>) => createElement("img", props)}));
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
+  default: (props: Record<string, unknown>) => createElement("img", props)}));
 vi.mock("next-sanity", () => ({defineQuery: (query: string) => query, createDataAttribute: ({path}: {path: string}) => ({toString: () => path})}));
 vi.mock("next-intl/server", () => ({getLocale: async () => state.locale, getMessages: async () => ({Bouquets: {}}), getTranslations: async () => () => "Browse"}));
 vi.mock("@/content/sanity/bouquets", async importOriginal => ({...await importOriginal<typeof import("@/content/sanity/bouquets")>(), resolveBouquetsContent: async () => ({source: "preview", preview: null, sourcePaths: {}, images: state.images, content: Object.fromEntries(bouquetTextKeys.map(k => [k, `${state.locale}-${k}`]))})}));

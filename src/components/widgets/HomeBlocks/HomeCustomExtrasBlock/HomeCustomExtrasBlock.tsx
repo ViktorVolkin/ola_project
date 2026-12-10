@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeCustomExtrasBlockProps } from "./HomeCustomExtrasBlock.types";
@@ -57,7 +57,7 @@ export async function HomeCustomExtrasBlock({
             {...cmsImageProps(images?.custom)}
             alt={content.alt}
             fill
-            sizes="(min-width: 1200px) 340px, (min-width: 600px) calc((100vw - 64px) / 2), calc(100vw - 40px)"
+            sizes="(min-width: 1104px) calc(max(600px, calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 736 / 1248)) / 2 - clamp(0px, calc(4.166667vw - 32px), 28px)), (min-width: 600px) calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) / 2 - clamp(0px, calc(4.166667vw - 32px), 28px)), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
             className={common.cover}
           />
         </div>
@@ -77,7 +77,7 @@ export async function HomeCustomExtrasBlock({
                   {...cmsImageProps(extra.cms)}
                   alt={extra.alt}
                   fill
-                  sizes="(min-width: 1200px) 146px, 152px"
+                  sizes="min(clamp(146px, calc(-1.470588vw + 157.294118px), 152px), calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(16px, calc(1.960784vw + 8.941176px), 24px)) / 2))"
                   className={common.cover}
                 />
               </div>

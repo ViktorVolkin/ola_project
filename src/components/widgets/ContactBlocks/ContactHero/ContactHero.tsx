@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityMobileHeroImage} from "@/components/shared/SanityResponsiveImage/SanityMobileHeroImage";
 import {Link} from "@/i18n/navigation";
 import { Hero } from "@/components/shared/Hero";
 import {EnquiryLink} from "@/components/widgets/EnquiryLink/EnquiryLink";
@@ -20,7 +20,7 @@ export function ContactHero({content, image, editing}: ContactHeroProps) {
       annotations={{title: editing("heroTitle"), description: editing("heroBody"), handwritten: editing("heroScript")}}
       breadcrumb={<nav className={styles.breadcrumb} aria-label={content.page}><ContactEditable attribute={editing("home")}><Link href="/">{content.home}</Link></ContactEditable><span aria-hidden="true"> / </span><ContactEditable attribute={editing("page")}><span aria-current="page">{content.page}</span></ContactEditable></nav>}
       actions={<ContactEditable attribute={editing("heroAction")}><EnquiryLink>{content.heroAction}</EnquiryLink></ContactEditable>}
-      image={<Image data-sanity={editing("hero.photo", true)} style={image ? {objectPosition: image.position} : undefined} src={requireCmsImage(image).src} alt="" fill priority sizes="(min-width: 1100px) 60vw, 100vw" />}
+      image={<SanityMobileHeroImage data-sanity={editing("hero.photo", true)} style={image ? {objectPosition: image.position} : undefined} src={requireCmsImage(image).src} alt="" fill priority sizes="(min-width: 1200px) 100vw, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))" />}
     />
   );
 }

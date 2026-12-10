@@ -1,4 +1,5 @@
 import { defineField } from "sanity";
+import { resolutionWarning } from "../../lib/image-quality.mjs";
 
 const locales = [
   { name: "en", title: "English" },
@@ -98,6 +99,7 @@ export const photo = (name, title) =>
     name,
     title,
     type: "image",
+    validation: (Rule) => Rule.custom(resolutionWarning).warning(),
     options: {
       hotspot: true,
       accept: "image/jpeg,image/png,image/webp",
@@ -137,7 +139,7 @@ const imageObject = (value) =>
 /** @param {string} name @param {string} title */
 export const editorialPhoto = (name, title) => defineField({
   ...photo(name, title),
-  validation: (Rule) => Rule.required().custom(async (value, context) => {
+  validation: (Rule) => [Rule.required().custom(async (value, context) => {
     const input = imageObject(value), asset = imageObject(input?.asset);
     const ref = asset?._ref;
     const match = typeof ref === "string" && /^image-([a-f0-9]{40})-([1-9]\d{0,4})x([1-9]\d{0,4})-(jpg|png|webp)$/.exec(ref);
@@ -163,7 +165,7 @@ export const editorialPhoto = (name, title) => defineField({
     return stored?._id === ref && stored._type === "sanity.imageAsset" &&
       stored.extension === match[4] && stored.mimeType === `image/${match[4] === "jpg" ? "jpeg" : match[4]}`
       ? true : "The image asset must exist and match its JPEG, PNG or WebP type.";
-  }),
+  }), Rule.custom(resolutionWarning).warning()],
 });
 
 /** @param {boolean} [handwritten] @param {boolean} [alt] */

@@ -1,4 +1,5 @@
-import Image, { getImageProps } from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {getResponsiveImageProps as getImageProps} from "@/components/shared/SanityResponsiveImage/getResponsiveImageProps";
 import { BouquetDetailHero } from "@/components/widgets/BouquetDetail/BouquetDetailHero/BouquetDetailHero";
 import {
   BouquetDetailRelated,

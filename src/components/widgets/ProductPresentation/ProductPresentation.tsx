@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {productImageSource} from "@/components/shared/SanityResponsiveImage/productCrop";
 import { Link } from "@/i18n/navigation";
 import { Slider } from "@/components/shared/Slider/Slider";
 import { QuantityStepper } from "@/components/shared/QuantityStepper/QuantityStepper";
@@ -81,10 +82,10 @@ export function ProductPresentation({
       data-sanity={product.editing?.images[index]}
     >
       <Image
-        src={media.image.src}
+        src={popup ? media.image.src : productImageSource(media.image.src, media.image.position)}
         alt={media.alt}
         fill
-        sizes="(max-width: 600px) 90vw, (max-width: 1000px) 50vw, 600px"
+        sizes={popup ? "(max-width: 600px) 90vw, (max-width: 1000px) 50vw, 600px" : "(max-width: 600px) min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))), calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(24px, 4vw, 64px)) / 2)"}
         style={{ objectPosition: media.image.position }}
       />
     </div>

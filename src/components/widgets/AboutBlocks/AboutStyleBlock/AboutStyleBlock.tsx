@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { ActionLink } from "@/components/shared/ActionLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { AboutContent } from "../types";
@@ -50,8 +50,8 @@ export function AboutStyleBlock({ content, exploreLabel, images, editing }: Abou
               fill
               sizes={
                 index === 2
-                  ? "(min-width: 1440px) 249px, (min-width: 1200px) calc((100vw - 680px) / 3), (min-width: 1120px) calc((100vw - 128px) / 3), (min-width: 640px) 100vw, calc(100vw - 40px)"
-                  : "(min-width: 1440px) 249px, (min-width: 1200px) calc((100vw - 680px) / 3), (min-width: 1120px) calc((100vw - 128px) / 3), (min-width: 640px) calc((100vw - 128px) / 3), calc((100vw - 52px) / 2)"
+                  ? "(min-width: 1120px) calc((min(763px, calc((calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw)))) - calc(24px - clamp(0px, calc(3.571429vw - 27.428571px), 24px))) * 780 / 1440)) - 2 * calc(clamp(12px, calc(0.980392vw + 8.470588px), 16px) - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) / 3), (min-width: 640px) calc((min(763px, calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw))))) - 2 * calc(clamp(12px, calc(0.980392vw + 8.470588px), 16px) - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) / 3), calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw))))"
+                  : "(min-width: 1120px) calc((min(763px, calc((calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw)))) - calc(24px - clamp(0px, calc(3.571429vw - 27.428571px), 24px))) * 780 / 1440)) - 2 * calc(clamp(12px, calc(0.980392vw + 8.470588px), 16px) - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) / 3), (min-width: 640px) calc((min(763px, calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw))))) - 2 * calc(clamp(12px, calc(0.980392vw + 8.470588px), 16px) - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) / 3), calc((calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw)))) - calc(clamp(12px, calc(0.980392vw + 8.470588px), 16px) - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) / 2)"
               }
               className={styles.cover}
             />

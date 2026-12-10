@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { CmsImage } from "@/content/sanity/image";
 
@@ -31,7 +31,7 @@ export function WeddingsCtaBlock({ content, contactLabel, eventSubject, image, e
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes="(min-width: 640px) 55vw, 100vw"
+          sizes="(min-width: 640px) calc(min(1920px, 100vw) / 2 + clamp(0px, calc(8.928571vw - 68.571429px), 60px)), 100vw"
           className={styles.cover}
         />
       </div>

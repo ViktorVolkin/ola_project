@@ -1,1 +1,1 @@
-export const wideSizes = "(min-width: 1440px) 1440px, (min-width: 1200px) 100vw, (min-width: 600px) calc(100vw - 64px), 100vw";
+export const wideSizes = "(min-width: 1200px) min(1920px, 100vw), calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))";

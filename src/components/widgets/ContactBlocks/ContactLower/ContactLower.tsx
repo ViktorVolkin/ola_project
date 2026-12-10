@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { Container } from "@/components/shared/Container/Container";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { ContactContent } from "@/content/sanity/contact";
@@ -112,7 +112,7 @@ export function ContactLower({ content, image, editing }: ContactLowerProps) {
               src={requireCmsImage(image).src}
               alt=""
               fill
-              sizes="(max-width: 639px) 100vw, (max-width: 1199px) 60vw, 40vw"
+              sizes="(min-width: 1200px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 64px) * 352 / 1216), (min-width: 640px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 24px) * 280 / 680), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
             />
           </div>
           <figcaption className={styles.caption} data-sanity={editing("caption")}>

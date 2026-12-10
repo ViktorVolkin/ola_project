@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components/shared/Icon";
 import type { HomeServicesBlockProps } from "./HomeServicesBlock.types";
@@ -14,7 +14,7 @@ import { homeEditing } from "../HomeCommon/homeEditing";
 export async function HomeServicesBlock({ content, label, images, sourcePaths }: HomeServicesBlockProps) {
   const field = await homeEditing(sourcePaths);
   const serviceImageSizes =
-    "(min-width: 1440px) 411px, (min-width: 1200px) calc((100vw - 208px) / 3), (min-width: 600px) calc((100vw - 88px) / 2), calc(100vw - 40px)";
+    "(min-width: 1200px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2 * clamp(16px, calc(1.960784vw + 8.941176px), 24px)) / 3), (min-width: 600px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(16px, calc(1.960784vw + 8.941176px), 24px)) / 2), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))";
   return (
     <Container as="section" className={styles.services} aria-label={label}>
       {homeServices.map((service) => {
@@ -35,7 +35,7 @@ export async function HomeServicesBlock({ content, label, images, sourcePaths }:
                 fill
                 sizes={
                   service.id === "weddings"
-                    ? "(min-width: 1200px) 33vw, (min-width: 600px) calc(100vw - 64px), calc(100vw - 40px)"
+                    ? "(min-width: 1200px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2 * clamp(16px, calc(1.960784vw + 8.941176px), 24px)) / 3), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
                     : serviceImageSizes
                 }
                 className={common.cover}

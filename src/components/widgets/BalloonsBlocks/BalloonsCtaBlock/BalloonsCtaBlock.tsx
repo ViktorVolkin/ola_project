@@ -34,7 +34,7 @@ export function BalloonsCtaBlock({
         kind="cta"
         image={images.cta} annotation={editing("cta.photo", true)}
         alt={content.imageAlt}
-        sizes="100vw"
+        sizes="(min-width: 1280px) min(1920px, 100vw), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
         className={styles.photo}
       />
       <div className={styles.fade} aria-hidden="true" />

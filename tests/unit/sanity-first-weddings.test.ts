@@ -6,7 +6,9 @@ import {mergeDocument} from "./cms-document.fixture";
 import {WeddingsCategoriesBlock} from "@/components/widgets/WeddingsBlocks/WeddingsCategoriesBlock";
 
 vi.mock("server-only", () => ({}));
-vi.mock("next/image", () => ({default: ({alt}: {alt: string}) => createElement("img", {alt})}));
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
+  default: ({alt}: {alt: string}) => createElement("img", {alt})}));
 vi.mock("@/components/widgets/EnquiryLink/EnquiryLink", () => ({EnquiryLink: ({children}: {children: ReactNode}) => createElement("button", {disabled: true}, children)}));
 
 const ids = ["weddings", "private", "corporate", "rentals"] as const;

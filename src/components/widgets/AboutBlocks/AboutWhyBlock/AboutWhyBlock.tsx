@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import {Container} from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {requireCmsImage} from "@/content/sanity/image";
 import type {AboutContent} from "../types";
 import type { CmsImage } from "@/content/sanity/image";
@@ -24,7 +24,7 @@ export function AboutWhyBlock({content, image, editing}: AboutWhyBlockProps) {
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes="(min-width: 1200px) 42vw, (min-width: 600px) calc(100vw - 64px), calc(100vw - 40px)"
+          sizes="(min-width: 1120px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - (24px - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) * 604 / 1264), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
           className={styles.cover}
         />
         <div className={styles.whyFade} aria-hidden="true" />

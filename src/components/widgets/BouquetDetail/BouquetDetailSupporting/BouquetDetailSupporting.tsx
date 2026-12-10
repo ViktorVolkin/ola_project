@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { EditorialCard } from "@/components/shared/EditorialCard/EditorialCard";
 import styles from "./BouquetDetailSupporting.module.css";
 

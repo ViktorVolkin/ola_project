@@ -1,10 +1,10 @@
-
-import type {NextConfig} from "next";
+import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   experimental: {
     serverComponentsHmrCache: false,
+    turbopackFileSystemCacheForDev: false,
   },
 
   images: {
@@ -22,9 +22,7 @@ const nextConfig: NextConfig = {
   async headers() {
     const ancestors =
       "'self' https://www.sanity.io https://ola-studio-zhn2ddaj.sanity.studio" +
-      (process.env.NODE_ENV === "development"
-        ? " http://localhost:3333"
-        : "");
+      (process.env.NODE_ENV === "development" ? " http://localhost:3333" : "");
 
     const previewHeaders = [
       {
@@ -43,8 +41,7 @@ const nextConfig: NextConfig = {
         headers: previewHeaders,
       },
       {
-        source:
-          "/:locale(en|ru|sr)/:page(about|balloons|bouquets|contact|weddings-events)",
+        source: "/:locale(en|ru|sr)/:page(about|balloons|bouquets|contact|weddings-events)",
         headers: previewHeaders,
       },
       {
@@ -82,6 +79,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default createNextIntlPlugin("./src/i18n/request.ts")(
-  nextConfig,
-);
+export default createNextIntlPlugin("./src/i18n/request.ts")(nextConfig);

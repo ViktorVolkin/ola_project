@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { mergeDocument } from "./cms-document.fixture";
 import { parsePreviewBalloons } from "@/content/sanity/balloons";
 vi.mock("server-only", () => ({}));
-vi.mock("next/image", () => ({
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
   default: ({ src, alt, ...props }: { src: string; alt: string; [key: string]: unknown }) =>
     createElement("img", {
       src,

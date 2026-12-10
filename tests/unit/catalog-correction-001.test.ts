@@ -5,7 +5,9 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {describe, expect, it, vi} from "vitest";
 import {completeDocument, set} from "./cms-document.fixture";
 vi.mock("server-only", () => ({}));
-vi.mock("next/image", () => ({default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt})}));
+vi.mock("next/image", async (importOriginal) => ({
+  ...await importOriginal<typeof import("next/image")>(),
+  default: ({src, alt}: {src: string; alt: string}) => createElement("img", {src, alt})}));
 vi.mock("@/i18n/navigation", () => ({Link: ({children}: {children: ReactNode}) => createElement("a", {href: "/catalog"}, children)}));
 import {parseBouquets, parsePreviewBouquets, type BouquetCopy} from "@/content/sanity/bouquets";
 import {CategoryCard} from "@/components/shared/CategoryCard/CategoryCard";

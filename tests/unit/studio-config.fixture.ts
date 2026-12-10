@@ -54,7 +54,8 @@ export function loadStudioConfig(): StudioConfig {
     if (file.endsWith(".json")) return {default: JSON.parse(source)};
 
     const { outputText } = ts.transpileModule(source, {
-      fileName: file,
+      // The fixture executes transpiled modules in a CommonJS VM, including .mjs sources.
+      fileName: file.endsWith(".mjs") ? `${file.slice(0, -4)}.js` : file,
       compilerOptions: {
         allowJs: true,
         module: ts.ModuleKind.CommonJS,

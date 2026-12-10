@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { useRef } from "react";
 import { Popup } from "@/components/shared/Popup";
 import { QuantityStepper } from "@/components/shared/QuantityStepper/QuantityStepper";

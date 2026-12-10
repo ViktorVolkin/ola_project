@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { ActionLink } from "@/components/shared/ActionLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeMeetBlockProps } from "./HomeMeetBlock.types";
@@ -42,7 +42,7 @@ export async function HomeMeetBlock({ content, aboutLabel, images }: HomeMeetBlo
             {...cmsImageProps(images?.meet)}
             alt={content.alt}
             fill
-            sizes="(min-width: 1440px) 1280px, (min-width: 1200px) calc(100vw - 160px), (min-width: 600px) calc(100vw - 64px), calc(100vw - 40px)"
+            sizes="min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
             className={common.cover}
           />
           <div className={styles.meetFade} aria-hidden="true" />

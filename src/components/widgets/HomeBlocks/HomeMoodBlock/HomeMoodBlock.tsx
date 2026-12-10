@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { getTranslations } from "next-intl/server";
 import { Slider } from "@/components/shared/Slider";
 import { Container } from "@/components/shared/Container/Container";
-import Image from "next/image";
+import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { ActionLink } from "@/components/shared/ActionLink";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components/shared/Icon";
@@ -74,7 +74,7 @@ export async function HomeMoodBlock({ content, moods, labels, images, sourcePath
                 {...cmsImageProps(images?.[mood.id])}
                 alt={moods[mood.id].alt}
                 fill
-                sizes="(min-width: 1440px) 302px, (min-width: 1200px) calc((100vw - 232px) / 4), (min-width: 600px) calc((100vw - 112px) / 3), calc((100vw - 51.2px) / 1.2)"
+                sizes="(min-width: 1200px) calc((min(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 954 / 1256), calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 312px)) - 48px) / 3), (min-width: 1118px) calc((min(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 954 / 1256), calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 312px)) - 32px) / 3), (min-width: 600px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 40px) / 3), calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 11.2px) / 1.2)"
                 className={common.cover}
               />
             }

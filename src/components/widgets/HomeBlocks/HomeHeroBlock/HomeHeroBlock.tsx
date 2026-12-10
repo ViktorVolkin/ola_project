@@ -1,3 +1,4 @@
+import {SanityMobileHeroImage} from "@/components/shared/SanityResponsiveImage/SanityMobileHeroImage";
 import Image from "next/image";
 import { Hero } from "@/components/shared/Hero/Hero";
 import { ActionLink } from "@/components/shared/ActionLink";
@@ -34,7 +35,7 @@ export async function HomeHeroBlock({
         handwritten: field("hero.handwritten"),
       }}
       image={
-        <Image
+        <SanityMobileHeroImage
           data-sanity={field("hero.photo", true)}
           src={requireCmsImage(images?.hero).src}
           {...cmsImageProps(images?.hero)}

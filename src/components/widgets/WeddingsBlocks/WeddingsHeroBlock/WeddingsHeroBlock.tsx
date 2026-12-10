@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {SanityMobileHeroImage} from "@/components/shared/SanityResponsiveImage/SanityMobileHeroImage";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { CmsImage } from "@/content/sanity/image";
 import type { Locale } from "next-intl";
@@ -60,13 +60,13 @@ export function WeddingsHeroBlock({
           </EnquiryLink>
         }
         image={
-          <Image
+          <SanityMobileHeroImage
             data-sanity={editing("hero.photo", true)}
             style={image ? { objectPosition: image.position } : undefined}
             src={requireCmsImage(image).src}
             alt={content.imageAlt}
             fill
-            sizes="100vw"
+            sizes="(min-width: 1200px) min(1920px, 100vw), calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))"
             priority
           />
         }
