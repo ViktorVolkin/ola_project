@@ -76,3 +76,7 @@ Thumbs.db
 **/coverage/
 core.*
 !/scripts/content-diff/core.mjs
+
+# Generated build and TypeScript artifacts
+/next-env.d.ts
+/studio/dist/
