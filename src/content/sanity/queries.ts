@@ -1,0 +1,125 @@
+import { defineQuery } from "next-sanity";
+import type {
+  HomeQueryResult,
+  AboutQueryResult,
+  WeddingsQueryResult,
+  BalloonsQueryResult,
+  BouquetsQueryResult,
+  ContactQueryResult,
+  CatalogItemsQueryResult,
+  CatalogCountQueryResult,
+  CatalogItemQueryResult,
+} from "./query-results";
+// Canonical identity and named projections. Whole sections retain localized
+// fields and raw image asset/crop/hotspot for the unchanged runtime decoders.
+export const HOME_QUERY = defineQuery(
+  '*[_id == "homePage" && _type == "homePage"][0]{_id, _type, hero, services, mood, moods, custom, extras, meet, events, labels}',
+);
+export const ABOUT_QUERY = defineQuery(
+  '*[_id == "aboutPage" && _type == "aboutPage"][0]{_id, _type, hero, story, principles, style, why, cta, labels}',
+);
+export const WEDDINGS_QUERY = defineQuery(
+  '*[_id == "weddingsPage" && _type == "weddingsPage"][0]{_id, _type, hero, categories, approach, process, inspiration, cta, labels}',
+);
+export const BALLOONS_QUERY = defineQuery(
+  '*[_id == "balloonsPage" && _type == "balloonsPage"][0]{_id, _type, pageTitle, hero, categories, favourites, personalisation, cta, labels}',
+);
+export const BOUQUETS_QUERY = defineQuery(
+  // Preserve actual field presence: named absent old leaves project as null,
+  // making an absent field indistinguishable from invalid mixed old+new data.
+  // Server-only decoder still exposes only its finite view contract.
+  '*[_id == "bouquetsPage" && _type == "bouquetsPage"][0]{...}',
+);
+export const CONTACT_QUERY = defineQuery(
+  // Contact also moves root-level fields; preserve true field absence.
+  '*[_id == "contactPage" && _type == "contactPage"][0]{...}',
+);
+
+export const CATALOG_ITEMS_QUERY = defineQuery(`
+  *[
+    _type == "product" &&
+    (active == true || $includeInactive == true) &&
+    ($category == null || category == $category) &&
+    ($collection == null || count(coalesce(collections, [])[@ in string::split($collection, ",")]) > 0) &&
+    ($minPrice == null || priceCents >= $minPrice) &&
+    ($maxPrice == null || priceCents <= $maxPrice)
+  ]
+  | order(
+    select($sort == "price-asc" => priceCents) asc,
+    select($sort == "price-desc" => priceCents) desc,
+    select($sort == "newest" => _createdAt) desc,
+    select($sort == "name-asc" => title[$locale]) asc,
+    _id asc
+  )
+  [$start...$end] {
+    _id,
+    _type,
+    title,
+    description,
+    images[]{..., _type == "video" => {"fileAsset": asset->{url, mimeType}}},
+    category,
+    priceCents,
+    "slug": slug.current,
+    "image": images[0]
+  }
+`);
+
+export const CATALOG_COUNT_QUERY = defineQuery(`
+  count(*[
+    _type == "product" &&
+    (active == true || $includeInactive == true) &&
+    ($category == null || category == $category) &&
+    ($collection == null || count(coalesce(collections, [])[@ in string::split($collection, ",")]) > 0) &&
+    ($minPrice == null || priceCents >= $minPrice) &&
+    ($maxPrice == null || priceCents <= $maxPrice)
+  ])
+`);
+// Published active product domain, independent of the current selection.
+export const CATALOG_PRICE_DOMAIN_QUERY = defineQuery(`{
+  "min": math::min(*[_type == "product" && active == true && priceCents >= 0].priceCents),
+  "max": math::max(*[_type == "product" && active == true && priceCents >= 0].priceCents)
+}`);
+export const PRODUCT_QUERY = defineQuery(`
+  *[_type == "product" && slug.current == $slug && (active == true || $includeInactive == true)][0]{
+    _id, _type, title, description, images[]{..., _type == "video" => {"fileAsset": asset->{url, mimeType}}}, category, priceCents,
+    "slug": slug.current, "image": images[0]
+  }
+`);
+
+export interface PageQueryResults {
+  [HOME_QUERY]: HomeQueryResult;
+  [ABOUT_QUERY]: AboutQueryResult;
+  [WEDDINGS_QUERY]: WeddingsQueryResult;
+  [BALLOONS_QUERY]: BalloonsQueryResult;
+  [BOUQUETS_QUERY]: BouquetsQueryResult;
+  [CONTACT_QUERY]: ContactQueryResult;
+}
+export type PageQuery = keyof PageQueryResults;
+export type PageQueryResult<Q extends PageQuery> = PageQueryResults[Q];
+
+export interface PublishedQueryResults extends PageQueryResults {
+  [CATALOG_PRICE_DOMAIN_QUERY]: {min: number | null; max: number | null};
+  [PRODUCT_QUERY]: CatalogItemQueryResult | null;
+  [CATALOG_ITEMS_QUERY]: CatalogItemsQueryResult;
+  [CATALOG_COUNT_QUERY]: CatalogCountQueryResult;
+}
+
+export type PublishedQuery = keyof PublishedQueryResults;
+
+export type PublishedQueryResult<Q extends PublishedQuery> = PublishedQueryResults[Q];
+
+// Official installed SDK query registry: direct and wrapped fetch share types.
+declare module "@sanity/client" {
+  interface SanityQueries {
+    [CATALOG_PRICE_DOMAIN_QUERY]: {min: number | null; max: number | null};
+    [PRODUCT_QUERY]: CatalogItemQueryResult | null;
+    [HOME_QUERY]: PageQueryResult<typeof HOME_QUERY>;
+    [ABOUT_QUERY]: PageQueryResult<typeof ABOUT_QUERY>;
+    [WEDDINGS_QUERY]: PageQueryResult<typeof WEDDINGS_QUERY>;
+    [BALLOONS_QUERY]: PageQueryResult<typeof BALLOONS_QUERY>;
+    [BOUQUETS_QUERY]: PageQueryResult<typeof BOUQUETS_QUERY>;
+    [CONTACT_QUERY]: PageQueryResult<typeof CONTACT_QUERY>;
+    [CATALOG_ITEMS_QUERY]: CatalogItemsQueryResult;
+    [CATALOG_COUNT_QUERY]: CatalogCountQueryResult;
+  }
+}

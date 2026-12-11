@@ -1,0 +1,86 @@
+{
+  "shopBouquets": "Izaberite buket",
+  "letOlaChoose": "Pogledajte balone",
+  "viewAllBouquets": "Svi buketi",
+  "viewBouquet": "Poručite u ovom stilu",
+  "viewMoodBouquet": "Pogledajte buket: {mood}",
+  "letOlaCreate": "Prepustite kreiranje OLA studiju",
+  "aboutOla": "O OLA studiju",
+  "exploreEvents": "Razgovarajmo o dekoraciji",
+  "servicesLabel": "Cveće, baloni i događaji",
+  "moodRailLabel": "Buketi prema raspoloženju",
+  "content": {
+    "hero": {
+      "eyebrow": "CVEĆE I BALONI",
+      "title": "Cveće i baloni za posebne trenutke",
+      "description": "Autorski buketi, baloni i praznična dekoracija. Kreiramo u Budvi i dostavljamo duž crnogorskog primorja.",
+      "handwritten": "Više od samog cveća",
+      "alt": "Cvećarka sa ružičastim buketom pored balona u boji ružičastog zlata, uz obalu Crne Gore."
+    },
+    "services": {
+      "flowers": {
+        "title": "Cveće",
+        "description": "Autorski buketi za poklone i posebne prilike",
+        "alt": "Ružičasti božuri, ruže i sitno sezonsko cveće."
+      },
+      "balloons": {
+        "title": "Baloni i pokloni",
+        "description": "Helijumski baloni, personalizovani aranžmani i iznenađenja",
+        "alt": "Ružičasti baloni i baloni u boji ružičastog zlata, uz providni balon sa konfetama."
+      },
+      "weddings": {
+        "title": "Venčanja i događaji",
+        "description": "Cvetna dekoracija i uređenje proslava u Crnoj Gori",
+        "alt": "Svadbena dekoracija sa cvećem i pogledom na more i planine."
+      }
+    },
+    "mood": {
+      "eyebrow": "POPULARNO OVE SEZONE",
+      "title": "Cveće prema raspoloženju.",
+      "description": "Izaberite stil koji vam se dopada. Odabraćemo cveće, nijanse i pakovanje prema povodu i vašem budžetu.\n"
+    },
+    "moods": {
+      "romantic": {
+        "title": "Nežno i romantično",
+        "alt": "Nežan ružičasti buket božura i ruža."
+      },
+      "bright": {
+        "title": "Vedro i radosno",
+        "alt": "Šaren buket sa ružičastim, breskvastim i krem cvetovima."
+      },
+      "natural": {
+        "title": "Prirodno i prozračno",
+        "alt": "Prozračan buket belih rada i krem ruža sa zelenilom."
+      }
+    },
+    "custom": {
+      "eyebrow": "PREPUSTITE KREIRANJE OLA STUDIJU",
+      "title": "Niste sigurni šta da izaberete?",
+      "description": "Recite nam kome je buket namenjen, koji je povod i koliki je vaš budžet. Pomoći ćemo vam da izaberete cveće i pakovanje.",
+      "alt": "Ružičasti i breskvasti buket pored upakovanog poklona."
+    },
+    "extras": {
+      "title": "Dodajte lični pečat",
+      "description": "Dodajte buketu balone, čestitku sa svojom porukom ili slatki poklon.",
+      "balloons": "Baloni",
+      "card": "Čestitka",
+      "chocolates": "Čokoladne praline",
+      "balloonAlt": "Baloni u boji ružičastog zlata uz poklon.",
+      "cardAlt": "Čestitka i koverta sa ružičastom trakom.",
+      "chocolateAlt": "Otvorena kutija različitih čokoladnih pralina."
+    },
+    "meet": {
+      "eyebrow": "UPOZNAJTE OLA",
+      "title": "Cvetni studio u Crnoj Gori.",
+      "description": "Cvetni aranžmani i dekoracija proslava u Crnoj Gori.\n\nPažljivo biramo cveće, nijanse i detalje kako bi svaka porudžbina odgovarala vašim željama.\n\n",
+      "handwritten": "Cveće stvoreno s ljubavlju",
+      "alt": "Cvećarka aranžira cveće u osunčanom studiju."
+    },
+    "events": {
+      "eyebrow": "VENČANJA I DOGAĐAJI",
+      "title": "Cvetna dekoracija za venčanja i događaje",
+      "description": "Kreiramo cvetne aranžmane za svadbene ceremonije, svečane stolove i posebne događaje u Crnoj Gori.\n\nDekoraciju osmišljavamo prema prostoru, odabranom stilu i vašim željama.",
+      "alt": "Svečani sto sa cvećem i svećama sa pogledom na obalu Crne Gore."
+    }
+  }
+}

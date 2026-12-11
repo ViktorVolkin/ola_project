@@ -1,0 +1,20 @@
+{
+  "projectId": "zhn2ddaj",
+  "dataset": "staging",
+  "maxViewport": 1920,
+  "maxDpr": 2,
+  "minCoverage": 0.9,
+  "maxScale": 4,
+  "engine": {
+    "binary": "/opt/Upscayl/resources/bin/upscayl-bin",
+    "models": "/opt/Upscayl/resources/models",
+    "model": "upscayl-standard-4x",
+    "gpu": 1,
+    "tile": 128,
+    "concurrency": 1
+  },
+  "output": {
+    "format": "webp",
+    "quality": 95
+  }
+}

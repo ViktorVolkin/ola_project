@@ -1,0 +1,183 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d9ccc4;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Image */
+
+.media {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.media img {
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.imageButton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .imageButton:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img {
+    transition: none;
+  }
+
+  .imageButton:hover img {
+    transform: none;
+  }
+}
+
+/* Product information */
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 16px 14px;
+}
+.caption h2 {
+  font:
+    500 24px/29px var(--font-cormorant),
+    serif;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.caption p {
+  font:
+    600 18px/24px var(--font-manrope),
+    sans-serif;
+  color: #641323;
+  margin: 0;
+}
+
+.textButton,
+button.details {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.textButton {
+  color: inherit;
+  font: inherit;
+}
+
+/* Product actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.details,
+button.details {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #641323;
+  font:
+    500 13px/20px var(--font-manrope),
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.action {
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.action button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #641323;
+  border-radius: 24px;
+  background: #641323;
+  color: #fff;
+  font:
+    500 13px/20px var(--font-manrope),
+    sans-serif;
+  white-space: normal;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.action button:not(:disabled):hover {
+  background: #48101c;
+  border-color: #48101c;
+}
+
+.action button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+
+.imageButton:focus-visible {
+  outline: 2px solid #641323;
+  outline-offset: -3px;
+}
+
+.textButton:focus-visible,
+.details:focus-visible,
+.action button:focus-visible {
+  outline: 2px solid #641323;
+  outline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .caption {
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  .caption h2 {
+    font-size: 23px;
+    line-height: 28px;
+  }
+
+  .caption p {
+    font-size: 17px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}

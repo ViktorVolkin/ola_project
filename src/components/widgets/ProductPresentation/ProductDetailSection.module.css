@@ -1,0 +1,18 @@
+.section {
+  padding-block: 40px 80px;
+  color: #241e1b;
+}
+
+.navigation {
+  margin-bottom: 24px;
+}
+
+.preview {
+  margin-block: 16px;
+}
+
+.notice {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 20px;
+}

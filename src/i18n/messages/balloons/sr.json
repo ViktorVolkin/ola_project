@@ -1,0 +1,91 @@
+{
+  "home": "Početna",
+  "exploreSets": "Izaberite aranžman",
+  "categoriesLabel": "Kategorije balona i poklona",
+  "enquire": "Raspitajte se",
+  "askSets": "Raspitajte se o setovima balona",
+  "createGift": "Izaberite poklon",
+  "content": {
+    "pageTitle": "Baloni i pokloni",
+    "hero": {
+      "title": "Baloni i pokloni za posebne trenutke.",
+      "titleTablet": "Baloni i pokloni za posebne trenutke.",
+      "titleDesktop": "Baloni i pokloni sa dostavom širom Crne Gore",
+      "body": "Helijumski i BOBO baloni, kao i aranžmani za rođendane, iznenađenja i posebne prilike.\n",
+      "imageAlt": "Cvećarka sa cvećem pored balona, sa obalom u pozadini."
+    },
+    "categories": [
+      {
+        "title": "Helijumski i personalizovani baloni",
+        "description": "Baloni sa imenima i čestitkama, buketi od balona i aranžmani",
+        "imageAlt": "Dekorativna kompozicija od balona."
+      },
+      {
+        "title": "Kutije iznenađenja sa balonima",
+        "description": "Otvorite kutiju i baloni polete uvis. Efektno iznenađenje za drage osobe.",
+        "imageAlt": "Ružičasti baloni i baloni boje ružičastog zlata."
+      },
+      {
+        "title": "Otkrivanje pola bebe",
+        "description": "Baloni iznenađenja i dekoracija za nezaboravno otkrivanje pola bebe.",
+        "imageAlt": "Mali pokloni prikazani zajedno."
+      },
+      {
+        "title": "Foto-kutci i dekoracija",
+        "description": "Dekoracija za rođendane, žurke i druge proslave",
+        "imageAlt": "Balon sa ukrasnim natpisom."
+      }
+    ],
+    "favourites": {
+      "eyebrow": "POPULARNI SETOVI BALONA",
+      "title": "Popularni aranžmani od balona",
+      "items": [
+        {
+          "title": "Buket balona sa personalizovanim balonom",
+          "imageAlt": "Svečani aranžman sa ružičastim balonima."
+        },
+        {
+          "title": "Rođendanski baloni sa brojem",
+          "imageAlt": "Baloni za rođendansku proslavu."
+        },
+        {
+          "title": "Personalizovani BOBO balon",
+          "imageAlt": "Aranžman sa raznobojnim balonima."
+        },
+        {
+          "title": "Romantična srca",
+          "imageAlt": "Aranžman sa balonima neutralnih boja."
+        }
+      ]
+    },
+    "personalisation": {
+      "eyebrow": "DODAJTE NEŠTO POSEBNO",
+      "title": "Učinite iznenađenje još lepšim",
+      "body": "Dodajte balonima čokoladu, plišanog medu ili čestitku sa svojom porukom. Personalizovani natpis učiniće poklon još posebnijim.",
+      "imageAlt": "Baloni i pokloni sa plišanim medvedićem.",
+      "extras": [
+        {
+          "title": "Čokolada",
+          "imageAlt": "Poklon-kutija čokoladnih pralina."
+        },
+        {
+          "title": "Plišani medvedići",
+          "imageAlt": "Plišani medvedić među poklonima."
+        },
+        {
+          "title": "Čestitke",
+          "imageAlt": "Čestitka sa ukrasnim detaljima."
+        },
+        {
+          "title": "Natpisi na balonima",
+          "imageAlt": "Ukrasni natpis na balonu."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ne znate šta da poklonite? Pomoći ćemo vam da izaberete",
+      "body": "Ne znate šta da poklonite? Recite nam koji je povod, šta želite i koliki je vaš budžet. Pomoći ćemo vam da izaberete balone, cveće i lepe dodatke za posebno iznenađenje.",
+      "imageAlt": "Baloni i cveće aranžirani za proslavu."
+    }
+  }
+}

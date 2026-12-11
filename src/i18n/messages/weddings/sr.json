@@ -1,0 +1,96 @@
+{
+  "home": "Početna",
+  "planEvent": "Razgovarajmo o dekoraciji",
+  "ourProcess": "Naš postupak",
+  "discussEvent": "Razgovarajte o vašem događaju",
+  "contactWhatsapp": "Razgovarajmo o dekoraciji",
+  "categoriesLabel": "Usluge za događaje",
+  "content": {
+    "hero": {
+      "title": "Venčanja i dekoracija proslava u Crnoj Gori",
+      "lead": "Svadbena floristika, dekoracija ceremonija, svečanih stolova i foto-kutaka. Kreiramo dekoraciju prema prostoru, stilu i vašim željama.",
+      "body": "OLA FLORAL STUDIO · MONTENEGRO",
+      "handwritten": "Nezaboravni\ntrenuci",
+      "imageAlt": "Sto za proslavu sa cvećem i čašama."
+    },
+    "categories": [
+      {
+        "title": "Svadbena floristika",
+        "description": "Bidermajeri, dekoracija ceremonija, svadbenih lukova i svečanih stolova",
+        "imageAlt": "Mlada sa cvetnim buketom."
+      },
+      {
+        "title": "Privatne proslave",
+        "description": "Cveće i dekoracija za rođendane, godišnjice, veridbe i porodične proslave.",
+        "imageAlt": "Cveće i detalji stola za privatnu proslavu."
+      },
+      {
+        "title": "Korporativni događaji",
+        "description": "Cvetna dekoracija za poslovne sastanke, prezentacije i korporativne proslave.",
+        "imageAlt": "Cvetni detalji u okruženju događaja."
+      },
+      {
+        "title": "Foto-kutci i dekorativne konstrukcije",
+        "description": "Lukovi, cvetni aranžmani i dekoracija prostora za fotografisanje.",
+        "imageAlt": "Ukrasni detalji u prostoru za događaj."
+      }
+    ],
+    "approach": {
+      "eyebrow": "NAŠ PRISTUP",
+      "title": "Svaki događaj je\njedinstvena priča.",
+      "body": "Biramo cvetne aranžmane, nijanse i detalje dekoracije prema prostoru, atmosferi proslave i vašem budžetu. Svi elementi treba skladno da se uklapaju.",
+      "imageAlt": "Cvetni aranžman na stolu za proslavu."
+    },
+    "process": {
+      "eyebrow": "NAŠ PROCES",
+      "title": "Od ideje do gotove dekoracije",
+      "steps": [
+        {
+          "title": "Razgovaramo o vašem događaju",
+          "description": "Recite nam datum, mesto održavanja, broj gostiju, svoje želje i okvirni budžet."
+        },
+        {
+          "title": "Predlažemo koncept",
+          "description": "Biramo stil, paletu cveća i opcije dekoracije, a zatim dogovaramo obim i cenu."
+        },
+        {
+          "title": "Pripremamo dekoraciju",
+          "description": "Naručujemo potrebne materijale, izrađujemo cvetne aranžmane i dogovaramo detalje postavljanja."
+        },
+        {
+          "title": "Uređujemo prostor",
+          "description": "Dostavljamo aranžmane i postavljamo dogovorenu dekoraciju pre početka događaja."
+        }
+      ]
+    },
+    "inspiration": {
+      "eyebrow": "IDEJE ZA INSPIRACIJU",
+      "title": "Trenuci za maštanje.",
+      "items": [
+        {
+          "caption": "Svadbena ceremonija",
+          "imageAlt": "Mesto svadbene ceremonije ukrašeno cvećem."
+        },
+        {
+          "caption": "Privatna večera",
+          "imageAlt": "Sto za večeru sa cvećem i ukrasnim detaljima."
+        },
+        {
+          "caption": "Veridba",
+          "imageAlt": "Cveće za intimnu proslavu."
+        },
+        {
+          "caption": "Poslovno okupljanje",
+          "imageAlt": "Cvetni dekor u prostoru za okupljanje."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "PLANIRAJMO ZAJEDNO",
+      "title": "Hajde da razgovaramo o dekoraciji vašeg događaja",
+      "body": "Recite nam datum, mesto održavanja, broj gostiju i svoje želje. Razgovaraćemo o mogućnostima dekoracije i okvirnom budžetu.",
+      "handwritten": "Više od samog\ncveća",
+      "imageAlt": "Mlada sa cvetnim buketom."
+    }
+  }
+}

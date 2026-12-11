@@ -1,0 +1,96 @@
+{
+  "home": "Home",
+  "planEvent": "Discuss event decor",
+  "ourProcess": "Our process",
+  "discussEvent": "Discuss your event",
+  "contactWhatsapp": "Discuss event decor",
+  "categoriesLabel": "Event services",
+  "content": {
+    "hero": {
+      "title": "Weddings and event decor in Montenegro",
+      "lead": "Wedding flowers, ceremony decorations, festive tables and photo backdrops. We create decor tailored to your venue, style and wishes.",
+      "body": "OLA FLORAL STUDIO · MONTENEGRO",
+      "handwritten": "Unforgettable\nMoments",
+      "imageAlt": "A celebration table with flowers and glassware."
+    },
+    "categories": [
+      {
+        "title": "Wedding florals",
+        "description": "Bridal bouquets, ceremony flowers, wedding arches and festive table arrangements",
+        "imageAlt": "A bride holding a floral bouquet."
+      },
+      {
+        "title": "Private celebrations",
+        "description": "Flowers and decor for birthdays, anniversaries, engagements and family celebrations.",
+        "imageAlt": "Flowers and table details for a private celebration."
+      },
+      {
+        "title": "Corporate events",
+        "description": "Floral decor for business meetings, presentations and corporate celebrations.",
+        "imageAlt": "Floral details in an event setting."
+      },
+      {
+        "title": "Photo backdrops and decorative structures",
+        "description": "Arches, floral arrangements and decorated spaces for photos.",
+        "imageAlt": "Decorative details for an event setting."
+      }
+    ],
+    "approach": {
+      "eyebrow": "OUR APPROACH",
+      "title": "Every event\nis a unique story.",
+      "body": "We select flowers, colours and decorative details to suit your venue, the atmosphere of the celebration and your budget. Every element should work together harmoniously.",
+      "imageAlt": "A floral centerpiece arranged for a celebration table."
+    },
+    "process": {
+      "eyebrow": "OUR PROCESS",
+      "title": "From idea to finished decor",
+      "steps": [
+        {
+          "title": "Let’s discuss your event",
+          "description": "Tell us the date, venue, number of guests, your wishes and your approximate budget."
+        },
+        {
+          "title": "We propose a concept",
+          "description": "We select a style, floral palette and decor options, then agree on the scope and price."
+        },
+        {
+          "title": "We prepare the decor",
+          "description": "We order the necessary materials, create floral arrangements and coordinate installation details."
+        },
+        {
+          "title": "We decorate the venue",
+          "description": "We deliver the arrangements and complete the agreed installation before the event begins."
+        }
+      ]
+    },
+    "inspiration": {
+      "eyebrow": "EVENT INSPIRATION",
+      "title": "Moments to imagine.",
+      "items": [
+        {
+          "caption": "Wedding ceremony",
+          "imageAlt": "A flower-decorated wedding ceremony setting."
+        },
+        {
+          "caption": "Private dinner",
+          "imageAlt": "A dinner table with flowers and decorative details."
+        },
+        {
+          "caption": "Engagement",
+          "imageAlt": "Flowers arranged for an intimate celebration."
+        },
+        {
+          "caption": "Corporate gathering",
+          "imageAlt": "Floral decor in a gathering space."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "LET’S PLAN TOGETHER",
+      "title": "Let’s discuss your event decor",
+      "body": "Tell us the date, venue, number of guests and your wishes. We’ll discuss decor options and an estimated budget.",
+      "handwritten": "More than just\nflowers",
+      "imageAlt": "A bride with a floral bouquet."
+    }
+  }
+}
