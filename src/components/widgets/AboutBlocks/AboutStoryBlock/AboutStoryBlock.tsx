@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import clsx from "clsx";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {aboutBotanical} from "@/content/editorial-layout";
@@ -23,7 +24,10 @@ export function AboutStoryBlock({ content, image, editing }: AboutStoryBlockProp
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes="(min-width: 722px) calc((calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw)))) - calc(24px - clamp(0px, calc(3.571429vw - 27.428571px), 24px)) - clamp(0px, calc(7.142857vw - 54.857143px), 48px) - clamp(0px, calc(5.952381vw - 45.714286px), 40px)) / 2), calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw))))"
+          sizes={coverImageSizes(requireCmsImage(image).src, [
+            {media: "(min-width: 722px)", width: "calc((calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw)))) - calc(24px - clamp(0px, calc(3.571429vw - 27.428571px), 24px)) - clamp(0px, calc(7.142857vw - 54.857143px), 48px) - clamp(0px, calc(5.952381vw - 45.714286px), 40px)) / 2)", height: "calc(320px + clamp(0px, calc(16.6666666667vw - 128px), 112px))"},
+            {width: "calc(min(1920px, 100vw) - 2 * max(0px, min(clamp(20px, calc(7.142857vw - 22.857143px), 80px), calc(68.571429px - 4.761905vw))))", height: "calc(320px + clamp(0px, calc(16.6666666667vw - 128px), 112px))"},
+          ])}
           className={styles.cover}
         />
       </div>
@@ -59,6 +63,7 @@ export function AboutStoryBlock({ content, image, editing }: AboutStoryBlockProp
             alt={content.botanicalAlt}
             width={108}
             height={264}
+            sizes="calc(108px + clamp(0px, calc(13.6904761905vw - 105.1428571429px), 92px))"
             className={styles.botanical}
           />
         </div>

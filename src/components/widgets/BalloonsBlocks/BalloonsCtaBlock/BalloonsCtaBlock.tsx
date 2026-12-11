@@ -1,3 +1,5 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+import {requireCmsImage} from "@/content/sanity/image";
 import type { BalloonsContent } from "@/content/types/balloons";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
@@ -34,7 +36,11 @@ export function BalloonsCtaBlock({
         kind="cta"
         image={images.cta} annotation={editing("cta.photo", true)}
         alt={content.imageAlt}
-        sizes="(min-width: 1280px) min(1920px, 100vw), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
+        sizes={coverImageSizes(requireCmsImage(images.cta).src, [
+          {media: "(min-width: 1280px)", width: "min(1920px, 100vw)", height: "480px"},
+          {media: "(min-width: 640px)", width: "min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))", height: "calc(calc(clamp(220px, calc(3.676471vw + 206.764706px), 235px) + clamp(0px, calc(36.458333vw - 280px), 245px)) * 1.94893617)"},
+          {width: "min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))", height: "calc(clamp(220px, calc(3.676471vw + 206.764706px), 235px) + clamp(0px, calc(36.458333vw - 280px), 245px))"},
+        ])}
         className={styles.photo}
       />
       <div className={styles.fade} aria-hidden="true" />

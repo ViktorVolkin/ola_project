@@ -1,5 +1,7 @@
 "use client";
 
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+
 import { useEffect, useRef, useState } from "react";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {productImageSource} from "@/components/shared/SanityResponsiveImage/productCrop";
@@ -85,7 +87,15 @@ export function ProductPresentation({
         src={popup ? media.image.src : productImageSource(media.image.src, media.image.position)}
         alt={media.alt}
         fill
-        sizes={popup ? "(max-width: 600px) 90vw, (max-width: 1000px) 50vw, 600px" : "(max-width: 600px) min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))), calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(24px, 4vw, 64px)) / 2)"}
+        sizes={popup
+          ? coverImageSizes(media.image.src, [
+              {media: "(max-width: 900px)", width: "calc(100vw - 32px)", height: "calc(calc(100vw - 32px) * 6 / 5)"},
+              {width: "calc(min(calc(100vw - 32px), clamp(1280px, calc(33.333333vw + 800px), 1440px)) / 2 - 16px)", height: "calc(calc(min(calc(100vw - 32px), clamp(1280px, calc(33.333333vw + 800px), 1440px)) / 2 - 16px) * 6 / 5)"},
+            ])
+          : coverImageSizes(productImageSource(media.image.src, media.image.position), [
+              {media: "(max-width: 600px)", width: "min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))", height: "calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) * 6 / 5)"},
+              {width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(24px, 4vw, 64px)) / 2)", height: "calc(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - clamp(24px, 4vw, 64px)) / 2) * 6 / 5)"},
+            ])}
         style={{ objectPosition: media.image.position }}
       />
     </div>

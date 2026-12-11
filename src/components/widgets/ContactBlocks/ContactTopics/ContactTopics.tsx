@@ -1,4 +1,5 @@
-import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+import {SanityResponsiveImage} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {requireCmsImage} from "@/content/sanity/image";
 import { Container } from "@/components/shared/Container/Container";
 import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
@@ -46,13 +47,17 @@ export function ContactTopics({ content, images, editing }: ContactTopicsProps) 
           {items.map((topic) => (
             <li className={styles.card} key={topic.titlePath}>
               <div className={styles.photo}>
-                <Image
+                <SanityResponsiveImage
                   data-sanity={editing(topic.path, true)}
                   style={topic.position ? { objectPosition: topic.position } : undefined}
                   src={topic.src}
                   alt=""
                   fill
-                  sizes="(min-width: 1100px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 50px) / 3 - 2px), (max-width: 559px) calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px), clamp(calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.33), calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.43824 - 1.409vw), calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.3875))"
+                  sizes={coverImageSizes(topic.src, [
+            {media: "(min-width: 1100px)", width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 50px) / 3 - 2px)", height: "220px"},
+            {media: "(max-width: 559px)", width: "calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px)", height: "calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 10 / 16)"},
+            {width: "clamp(calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.33), calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.43824 - 1.409vw), calc(calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 2px) * 0.3875))", height: "218px"},
+          ])}
                   className={styles.image}
                 />
               </div>

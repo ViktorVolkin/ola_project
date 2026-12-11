@@ -1,10 +1,11 @@
 import clsx from "clsx";
-import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {SanityAdaptiveImage} from "@/components/shared/SanityResponsiveImage/SanityAdaptiveImage";
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+import {homeEventsGeometry, eventsHeight, homeContentWidth} from "../adaptiveGeometry";
 import { Container } from "@/components/shared/Container/Container";
 import { ActionLink } from "@/components/shared/ActionLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeEventsBlockProps } from "./HomeEventsBlock.types";
-import { fullImageSizes } from "../imageSizes";
 import styles from "./HomeEvents.module.css";
 import common from "../HomeCommon/HomeCommon.module.css";
 import {cmsImageProps} from "../HomeCommon/cmsImageProps";
@@ -28,13 +29,18 @@ export async function HomeEventsBlock({ content, exploreLabel, images }: HomeEve
         </div>
       </Container>
       <div className={styles.eventsPhoto}>
-        <Image
+        <SanityAdaptiveImage
           data-sanity={field("events.photo", true)}
           src={requireCmsImage(images?.events).src}
+          geometry={homeEventsGeometry}
+          focus={images?.events?.position}
           {...cmsImageProps(images?.events)}
           alt={content.alt}
           fill
-          sizes={fullImageSizes}
+          sizes={coverImageSizes(requireCmsImage(images?.events).src, [
+            {media: "(min-width: 1200px)", width: "100vw", height: "480px"},
+            {width: homeContentWidth, height: eventsHeight},
+          ])}
           className={common.cover}
         />
         <div className={styles.eventsFade} aria-hidden="true" />

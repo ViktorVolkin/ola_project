@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { Container } from "@/components/shared/Container/Container";
 import {requireCmsImage} from "@/content/sanity/image";
@@ -6,6 +7,27 @@ import type { CmsImage } from "@/content/sanity/image";
 import { ContactFaq } from "../ContactFaq/ContactFaq";
 import type { ContactEditing } from "../contactEditing";
 import styles from "./ContactLower.module.css";
+
+
+const contactContentWidth =
+  "min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))";
+
+const contactEditorialGeometry = [
+  {
+    media: "(min-width: 1200px)",
+    width: `calc((${contactContentWidth} - 64px) * 352 / 1216)`,
+    height: "clamp(400px, 33.333333vw, 480px)",
+  },
+  {
+    media: "(min-width: 640px)",
+    width: `calc((${contactContentWidth} - 24px) * 280 / 680)`,
+    height: "clamp(400px, 41.67vw, 480px)",
+  },
+  {
+    width: contactContentWidth,
+    height: `calc(${contactContentWidth} * 5 / 4)`,
+  },
+];
 
 type ContactLowerProps = {
   content: Pick<
@@ -112,7 +134,7 @@ export function ContactLower({ content, image, editing }: ContactLowerProps) {
               src={requireCmsImage(image).src}
               alt=""
               fill
-              sizes="(min-width: 1200px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 64px) * 352 / 1216), (min-width: 640px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 24px) * 280 / 680), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
+              sizes={coverImageSizes(requireCmsImage(image).src, contactEditorialGeometry)}
             />
           </div>
           <figcaption className={styles.caption} data-sanity={editing("caption")}>

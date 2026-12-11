@@ -1,10 +1,15 @@
-import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+import {SanityResponsiveImage} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {Link} from "@/i18n/navigation";
 import styles from "./CategoryCard.module.css";
 import { CategoryCardProps } from "./CategoryCard.types";
 
 export function CategoryCard({ image, title, description, action, href, linkLabel, fullCard }: CategoryCardProps) {
-  const photo = <Image src={image.src} alt={image.alt} fill sizes="136px" className={styles.image} style={{objectPosition: image.position ?? "center"}} data-sanity={image.annotation} />;
+  const photo = <SanityResponsiveImage src={image.src} alt={image.alt} fill sizes={typeof image.src === "string"
+    ? coverImageSizes(image.src, [
+        {width: "136px", height: "320px"},
+      ])
+    : "136px"} className={styles.image} style={{objectPosition: image.position ?? "center"}} data-sanity={image.annotation} />;
   if (fullCard && href) return (
     <li className={styles.card}>
       <Link href={href} aria-label={linkLabel} className={styles.fullCard}>

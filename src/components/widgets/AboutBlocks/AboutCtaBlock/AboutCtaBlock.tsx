@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
@@ -25,7 +26,10 @@ export function AboutCtaBlock({ content, messageLabel, image, editing }: AboutCt
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes="min(1920px, 100vw)"
+          sizes={coverImageSizes(requireCmsImage(image).src, [
+            {media: "(max-width: 639px)", width: "100vw", height: "100vw"},
+            {width: "100vw", height: "420px"},
+          ])}
           className={styles.cover}
         />
         <div className={styles.ctaFade} aria-hidden="true" />

@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import {productImageSource} from "@/components/shared/SanityResponsiveImage/productCrop";
 import { Link } from "@/i18n/navigation";
@@ -22,13 +23,17 @@ export function CatalogCard({
       src={productImageSource(image, imagePosition)}
       alt={imageAlt}
       fill
-      sizes="(max-width: 600px) calc(100vw - 42px), (max-width: 1199px) calc(50vw - 46px), min(340px, calc(25vw - 60px))"
+      sizes={coverImageSizes(productImageSource(image, imagePosition), [
+            {media: "(max-width: 600px)", width: "calc(100vw - 42px)", height: "calc(calc(100vw - 42px) * 6 / 5)"},
+            {media: "(max-width: 1199px)", width: "calc(50vw - 46px)", height: "calc(calc(50vw - 46px) * 6 / 5)"},
+            {width: "min(340px, calc(25vw - 60px))", height: "calc(min(340px, calc(25vw - 60px)) * 6 / 5)"},
+          ])}
       style={{ objectPosition: imagePosition }}
     />
   );
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-testid="catalog-card">
       <div className={styles.media} data-sanity={editing?.image}>
         {onPreview ? (
           <button
@@ -64,7 +69,7 @@ export function CatalogCard({
 
         <div className={styles.actions}>
           {detailsHref ? (
-            <Link className={styles.details} href={detailsHref}>
+            <Link className={styles.details} href={detailsHref} data-testid="catalog-product-link">
               {detailsLabel}
             </Link>
           ) : onPreview ? (

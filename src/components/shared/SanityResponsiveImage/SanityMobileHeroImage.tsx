@@ -1,3 +1,4 @@
+import {coverImageSizes} from "./coverImageSizes";
 import type {ImageProps} from "next/image";
 import {SanityResponsiveImage} from "./SanityResponsiveImage";
 import {mobileHeroSources} from "./mobileHeroSources";
@@ -14,12 +15,16 @@ export function SanityMobileHeroImage(props: ImageProps) {
             ? props.style.objectPosition
             : undefined
         ) : [];
-  if (!sources.length) return <SanityResponsiveImage {...props} alt={props.alt} />;
+  const sizes = typeof props.src === "string" ? coverImageSizes(props.src, [
+    {media: "(min-width: 1200px)", width: "100vw", height: "600px"},
+    {width: "calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))", height: "clamp(300px, 42vw, 430px)"},
+  ]) : props.sizes;
+  if (!sources.length) return <SanityResponsiveImage {...props} sizes={sizes} alt={props.alt} />;
   return (
     <picture>
       {sources.map(source => <source key={source.media} {...source} />)}
       {/* Do not preload the desktop fallback on mobile. Native picture selects first. */}
-      <SanityResponsiveImage {...props} alt={props.alt} priority={false} preload={false} loading="eager" fetchPriority="high" />
+      <SanityResponsiveImage {...props} sizes={sizes} alt={props.alt} priority={false} preload={false} loading="eager" fetchPriority="high" />
     </picture>
   );
 }

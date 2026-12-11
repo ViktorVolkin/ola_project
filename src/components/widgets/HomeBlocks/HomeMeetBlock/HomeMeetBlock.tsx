@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import { Container } from "@/components/shared/Container/Container";
-import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
+import {SanityAdaptiveImage} from "@/components/shared/SanityResponsiveImage/SanityAdaptiveImage";
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+import {homeMeetGeometry, meetHeight, homeContentWidth} from "../adaptiveGeometry";
 import { ActionLink } from "@/components/shared/ActionLink";
 import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeMeetBlockProps } from "./HomeMeetBlock.types";
@@ -36,13 +38,18 @@ export async function HomeMeetBlock({ content, aboutLabel, images }: HomeMeetBlo
           </ActionLink>
         </div>
         <div className={styles.meetPhoto}>
-          <Image
+          <SanityAdaptiveImage
             data-sanity={field("meet.photo", true)}
             src={requireCmsImage(images?.meet).src}
+          geometry={homeMeetGeometry}
+          focus={images?.meet?.position}
             {...cmsImageProps(images?.meet)}
             alt={content.alt}
             fill
-            sizes="min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
+            sizes={coverImageSizes(requireCmsImage(images?.meet).src, [
+            {media: "(min-width: 1200px)", width: "min(1280px, 100vw)", height: "448px"},
+            {width: homeContentWidth, height: meetHeight},
+          ])}
             className={common.cover}
           />
           <div className={styles.meetFade} aria-hidden="true" />

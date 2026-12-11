@@ -1,4 +1,6 @@
-import {SanityMobileHeroImage} from "@/components/shared/SanityResponsiveImage/SanityMobileHeroImage";
+import {SanityAdaptiveImage} from "@/components/shared/SanityResponsiveImage/SanityAdaptiveImage";
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
+import {homeHeroGeometry, heroHeight, homeContentWidth} from "../adaptiveGeometry";
 import Image from "next/image";
 import { Hero } from "@/components/shared/Hero/Hero";
 import { ActionLink } from "@/components/shared/ActionLink";
@@ -6,7 +8,6 @@ import { EnquiryLink } from "@/components/widgets/EnquiryLink/EnquiryLink";
 
 import {requireCmsImage} from "@/content/sanity/image";
 import type { HomeHeroBlockProps } from "./HomeHeroBlock.types";
-import { fullImageSizes } from "../imageSizes";
 import { cmsImageProps } from "../HomeCommon/cmsImageProps";
 import { homeHeadingIds } from "../HomeCommon/headingIds";
 import { homeEditing, HomeEditable } from "../HomeCommon/homeEditing";
@@ -35,13 +36,19 @@ export async function HomeHeroBlock({
         handwritten: field("hero.handwritten"),
       }}
       image={
-        <SanityMobileHeroImage
+        <SanityAdaptiveImage
           data-sanity={field("hero.photo", true)}
           src={requireCmsImage(images?.hero).src}
+          geometry={homeHeroGeometry}
+          focus={images?.hero?.position}
           {...cmsImageProps(images?.hero)}
+          style={{...cmsImageProps(images?.hero).style, objectPosition: images?.hero?.position}}
           alt={content.alt}
           fill
-          sizes={fullImageSizes}
+          sizes={coverImageSizes(requireCmsImage(images?.hero).src, [
+            {media: "(min-width: 1200px)", width: "100vw", height: "720px"},
+            {width: homeContentWidth, height: heroHeight},
+          ])}
           priority
         />
       }

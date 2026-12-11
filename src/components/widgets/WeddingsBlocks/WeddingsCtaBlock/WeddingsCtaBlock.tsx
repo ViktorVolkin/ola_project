@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { CmsImage } from "@/content/sanity/image";
@@ -31,7 +32,10 @@ export function WeddingsCtaBlock({ content, contactLabel, eventSubject, image, e
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes="(min-width: 640px) calc(min(1920px, 100vw) / 2 + clamp(0px, calc(8.928571vw - 68.571429px), 60px)), 100vw"
+          sizes={coverImageSizes(requireCmsImage(image).src, [
+            {media: "(min-width: 640px)", width: "calc(min(1920px, 100vw) / 2 + clamp(0px, calc(8.928571vw - 68.571429px), 60px))", height: "calc(560px + clamp(0px, calc(11.9047619048vw - 91.4285714286px), 80px))"},
+            {width: "100vw", height: "calc(100vw * 460 / 360)"},
+          ])}
           className={styles.cover}
         />
       </div>

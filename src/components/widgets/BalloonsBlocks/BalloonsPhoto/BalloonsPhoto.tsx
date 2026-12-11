@@ -25,6 +25,7 @@ export function BalloonsPhoto({
   image,
   annotation,
 }: BalloonsPhotoProps) {
+
   return (
     <div className={clsx(styles.frame, className)} data-balloon-photo={kind} data-sanity={annotation}>
       <div className={styles.imageFrame}>

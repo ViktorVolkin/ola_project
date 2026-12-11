@@ -12,7 +12,11 @@ import type { CmsImage } from "@/content/sanity/image";
 export function cmsImageProps(
   image?: CmsImage,
   mobile?: CmsImage,
-) {
+): {
+  "data-cms-image"?: boolean;
+  "data-cms-mobile-image"?: boolean;
+  style?: CSSProperties;
+} {
   if (!image && !mobile) return {};
 
   return {

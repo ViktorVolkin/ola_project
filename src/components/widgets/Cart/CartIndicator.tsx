@@ -1,4 +1,6 @@
 "use client";
+
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { useRef } from "react";
 import { Popup } from "@/components/shared/Popup";
@@ -46,13 +48,14 @@ export function CartIndicator({
         <motion.button
           type="button"
           className={styles.indicator}
+          data-testid="cart-trigger"
           aria-label={countLabel.replace("{count}", String(visibleCount))}
           initial={{ backgroundColor: "rgba(0, 0, 0, 0)" }}
           whileHover={{ backgroundColor: "var(--color-blush)" }}
           transition={{ duration: 0.2 }}
         >
           <Image src="/assets/icons/cart.svg" alt="" width={24} height={24} />
-          <span aria-hidden="true">{visibleCount}</span>
+          <span aria-hidden="true" data-testid="cart-count">{visibleCount}</span>
         </motion.button>
       }
     >
@@ -64,10 +67,12 @@ export function CartIndicator({
             {items.map((item) => {
               const imageSrc = cartImageSrc(item.image);
               return (
-                <li className={styles.row} key={JSON.stringify([item.productId, item.variantId])}>
+                <li className={styles.row} data-testid="cart-item" key={JSON.stringify([item.productId, item.variantId])}>
                   <div className={styles.image}>
                     {imageSrc !== null && (
-                        <Image src={imageSrc} alt="" width={64} height={64} sizes="64px" />
+                        <Image src={imageSrc} alt="" width={64} height={64} sizes={coverImageSizes(imageSrc, [
+            {width: "64px", height: "64px"},
+          ])} />
                       )}
                   </div>
                   <div className={styles.details}>

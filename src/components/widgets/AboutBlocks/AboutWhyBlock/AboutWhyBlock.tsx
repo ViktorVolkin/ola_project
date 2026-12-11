@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import clsx from "clsx";
 import {Container} from "@/components/shared/Container/Container";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
@@ -24,7 +25,10 @@ export function AboutWhyBlock({content, image, editing}: AboutWhyBlockProps) {
           src={requireCmsImage(image).src}
           alt={content.imageAlt}
           fill
-          sizes="(min-width: 1120px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - (24px - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) * 604 / 1264), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
+          sizes={coverImageSizes(requireCmsImage(image).src, [
+            {media: "(min-width: 1120px)", width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - (24px - clamp(0px, calc(1.190476vw - 9.142857px), 8px))) * 604 / 1264)", height: "calc(clamp(320px, calc(9.8039215686vw + 284.7058823529px), 360px) - clamp(0px, calc(5.9523809524vw - 45.7142857143px), 40px))"},
+            {width: "min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))", height: "calc(clamp(320px, calc(9.8039215686vw + 284.7058823529px), 360px) - clamp(0px, calc(5.9523809524vw - 45.7142857143px), 40px))"},
+          ])}
           className={styles.cover}
         />
         <div className={styles.whyFade} aria-hidden="true" />

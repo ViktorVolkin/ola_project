@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import {SanityResponsiveImage as Image} from "@/components/shared/SanityResponsiveImage/SanityResponsiveImage";
 import { WeddingsEditable, type WeddingsEditing } from "../WeddingsCommon/weddingsEditing";
 import type { WeddingsImages } from "@/content/sanity/weddings";
@@ -37,7 +38,11 @@ export function WeddingsInspirationBlock({
                   src={requireCmsImage(images[item.id]).src}
                   alt={item.imageAlt}
                   fill
-                  sizes="(min-width: 1280px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 72px) / 4), (min-width: 640px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 24px) / 2), min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))"
+                  sizes={coverImageSizes(requireCmsImage(images[item.id]).src, [
+            {media: "(min-width: 1280px)", width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 72px) / 4)", height: "clamp(210px, calc(231.4285714286px - 1.4880952381vw), 220px)"},
+            {media: "(min-width: 640px)", width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 24px) / 2)", height: "clamp(210px, calc(231.4285714286px - 1.4880952381vw), 220px)"},
+            {width: "min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px)))", height: "clamp(210px, calc(231.4285714286px - 1.4880952381vw), 220px)"},
+          ])}
                   className={styles.cover}
                 />
               </div>

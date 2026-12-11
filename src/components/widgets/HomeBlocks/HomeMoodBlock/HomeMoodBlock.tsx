@@ -1,3 +1,4 @@
+import {coverImageSizes} from "@/components/shared/SanityResponsiveImage/coverImageSizes";
 import clsx from "clsx";
 import { getTranslations } from "next-intl/server";
 import { Slider } from "@/components/shared/Slider";
@@ -15,6 +16,14 @@ import common from "../HomeCommon/HomeCommon.module.css";
 import { cmsImageProps } from "../HomeCommon/cmsImageProps";
 import { homeHeadingIds } from "../HomeCommon/headingIds";
 import { homeEditing, HomeEditable } from "../HomeCommon/homeEditing";
+
+
+const moodGeometry = [
+  {media: "(min-width: 1200px)", width: "calc((min(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 954 / 1256), calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 312px)) - 48px) / 3)", height: "calc(clamp(224px, calc(-3.9215686275vw + 254.1176470588px), 240px) + clamp(0px, calc(3.869047619vw - 29.7142857143px), 26px))"},
+  {media: "(min-width: 1118px)", width: "calc((min(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 954 / 1256), calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 312px)) - 32px) / 3)", height: "calc(clamp(224px, calc(-3.9215686275vw + 254.1176470588px), 240px) + clamp(0px, calc(3.869047619vw - 29.7142857143px), 26px))"},
+  {media: "(min-width: 600px)", width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 40px) / 3)", height: "calc(clamp(224px, calc(-3.9215686275vw + 254.1176470588px), 240px) + clamp(0px, calc(3.869047619vw - 29.7142857143px), 26px))"},
+  {width: "calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 11.2px) / 1.2)", height: "calc(clamp(224px, calc(-3.9215686275vw + 254.1176470588px), 240px) + clamp(0px, calc(3.869047619vw - 29.7142857143px), 26px))"},
+];
 
 export async function HomeMoodBlock({ content, moods, labels, images, sourcePaths }: HomeMoodBlockProps) {
   const [field, t] = await Promise.all([homeEditing(sourcePaths), getTranslations("HomeSliderUI")]);
@@ -74,7 +83,7 @@ export async function HomeMoodBlock({ content, moods, labels, images, sourcePath
                 {...cmsImageProps(images?.[mood.id])}
                 alt={moods[mood.id].alt}
                 fill
-                sizes="(min-width: 1200px) calc((min(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 954 / 1256), calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 312px)) - 48px) / 3), (min-width: 1118px) calc((min(calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 32px) * 954 / 1256), calc(min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 312px)) - 32px) / 3), (min-width: 600px) calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 40px) / 3), calc((min(1280px, calc(100vw - 2 * clamp(20px, calc(7.142857vw - 22.857143px), 80px))) - 11.2px) / 1.2)"
+                sizes={coverImageSizes(requireCmsImage(images?.[mood.id]).src, moodGeometry)}
                 className={common.cover}
               />
             }
