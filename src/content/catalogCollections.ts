@@ -1,5 +1,5 @@
 import type { ProductCategory } from "@/content/types/product";
-import {balloonsStorageView, bouquetsStorageView, pilotGroups} from "./sanity/pilot-arrays";
+import { balloonsStorageView, bouquetsStorageView, pilotGroups } from "./sanity/pilot-arrays";
 
 export const collectionCategories = {
   "bouquet-soft-romance": "bouquets",
@@ -12,7 +12,7 @@ export const collectionCategories = {
   "bouquet-natural-beauty": "bouquets",
   "balloons-category-sets": "balloons",
   "balloons-category-balloons": "balloons",
-  "balloons-category-gifts": "gifts",
+  "balloons-category-gifts": "balloons",
   "balloons-category-personalised": "balloons",
   "balloons-favourite-blush": "balloons",
   "balloons-favourite-birthday": "balloons",
@@ -23,19 +23,26 @@ export type CollectionId = keyof typeof collectionCategories;
 /** Semantic VIEW paths, not storage paths. Use collectionEditorialTitle for
  * native array storage; do not split selector strings or change business IDs. */
 export const collectionCardPaths: Record<CollectionId, string> = {
-  "bouquet-soft-romance": "cardSoft", "bouquet-natural-airy": "cardNatural",
-  "bouquet-peachy-mood": "cardPeachy", "bouquet-wild-beauty": "cardWild",
-  "bouquet-sunset": "cardSunset", "bouquet-lavender-haze": "cardLavender",
-  "bouquet-garden-style": "cardGarden", "bouquet-natural-beauty": "cardBeauty",
-  "balloons-category-sets": "categories.sets.title", "balloons-category-balloons": "categories.balloons.title",
-  "balloons-category-gifts": "categories.gifts.title", "balloons-category-personalised": "categories.personalised.title",
-  "balloons-favourite-blush": "favourites.blush.title", "balloons-favourite-birthday": "favourites.birthday.title",
-  "balloons-favourite-colourful": "favourites.colourful.title", "balloons-favourite-neutral": "favourites.neutral.title",
+  "bouquet-soft-romance": "cardSoft",
+  "bouquet-natural-airy": "cardNatural",
+  "bouquet-peachy-mood": "cardPeachy",
+  "bouquet-wild-beauty": "cardWild",
+  "bouquet-sunset": "cardSunset",
+  "bouquet-lavender-haze": "cardLavender",
+  "bouquet-garden-style": "cardGarden",
+  "bouquet-natural-beauty": "cardBeauty",
+  "balloons-category-sets": "categories.sets.title",
+  "balloons-category-balloons": "categories.balloons.title",
+  "balloons-category-gifts": "categories.gifts.title",
+  "balloons-category-personalised": "categories.personalised.title",
+  "balloons-favourite-blush": "favourites.blush.title",
+  "balloons-favourite-birthday": "favourites.birthday.title",
+  "balloons-favourite-colourful": "favourites.colourful.title",
+  "balloons-favourite-neutral": "favourites.neutral.title",
 };
 export function isCollectionId(value: unknown): value is CollectionId {
   return typeof value === "string" && Object.hasOwn(collectionCategories, value);
 }
-
 
 // Public URLs describe the editorial category; stored IDs remain stable in Sanity.
 export const allArrangementsId = "bouquet-soft-romance" as const;
@@ -61,13 +68,15 @@ export const collectionUrlSlugs = {
 export function collectionIdFromUrl(value: unknown): CollectionId | undefined {
   if (isCollectionId(value)) return value;
   if (typeof value !== "string") return undefined;
-  return (Object.keys(collectionUrlSlugs) as CollectionId[]).find(id => collectionUrlSlugs[id] === value);
+  return (Object.keys(collectionUrlSlugs) as CollectionId[]).find(
+    (id) => collectionUrlSlugs[id] === value,
+  );
 }
 
 export function editorialCollectionHref(id: CollectionId) {
-  const query: Record<string, string> = {category: collectionCategories[id]};
+  const query: Record<string, string> = { category: collectionCategories[id] };
   if (id !== allArrangementsId) query.collection = collectionUrlSlugs[id];
-  return {pathname: "/catalog" as const, query};
+  return { pathname: "/catalog" as const, query };
 }
 
 /** Bounded editorial title lookup through the same page storage adapters. */
@@ -81,9 +90,11 @@ export function collectionEditorialTitle(id: CollectionId, document: unknown): u
   if (!view) return undefined;
   for (const group of ["categories", "favourites"] as const) {
     const spec = pilotGroups[group];
-    const key = spec.keys.find(key => id === `balloons-${group === "categories" ? "category" : "favourite"}-${key}`);
+    const key = spec.keys.find(
+      (key) => id === `balloons-${group === "categories" ? "category" : "favourite"}-${key}`,
+    );
     if (!key) continue;
-    const section = view.value[group] as Record<string, {title?: unknown}>;
+    const section = view.value[group] as Record<string, { title?: unknown }>;
     return section[key]?.title;
   }
   return undefined;
