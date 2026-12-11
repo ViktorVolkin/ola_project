@@ -80,3 +80,7 @@ core.*
 # Generated build and TypeScript artifacts
 /next-env.d.ts
 /studio/dist/
+
+# Python generated files
+__pycache__/
+*.pyc
