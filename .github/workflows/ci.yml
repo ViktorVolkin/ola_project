@@ -11,6 +11,11 @@ permissions:
 jobs:
   foundation:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_OLA_SANITY_DIRECT: "1"
+      NEXT_PUBLIC_OLA_BOUNDED_SRCSET: "1"
+      NEXT_PUBLIC_OLA_HERO_CROP: "1"
+      NEXT_PUBLIC_OLA_PRODUCT_CROP: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

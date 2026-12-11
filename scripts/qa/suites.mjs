@@ -62,7 +62,7 @@ function execute(command, argv, cwd, extra={}) {
 }
 function appCopy(name) {
   const app=path.join(run,name); mkdirSync(app);
-  for (const p of ['src','public','package.json','package-lock.json','next.config.ts','tsconfig.json','next-env.d.ts']) cpSync(path.join(work,p),path.join(app,p),{recursive:true});
+  for (const p of ['src','public','studio','package.json','package-lock.json','next.config.ts','tsconfig.json']) cpSync(path.join(work,p),path.join(app,p),{recursive:true});
   symlinkSync(path.join(root,'node_modules'),path.join(app,'node_modules'),'dir');
   return app;
 }
@@ -91,7 +91,7 @@ const aggregate=runGroups(mode, selected, () => {
         const slotApp=appCopy(`current-slot${slot}`);
         const selectedInputs={};
         for (const [file,hash] of Object.entries(before)) {
-          if (!['src/','public/'].some(p=>file.startsWith(p)) && !['package.json','package-lock.json','next.config.ts','tsconfig.json','next-env.d.ts'].includes(file)) continue;
+          if (!['src/','public/','studio/'].some(p=>file.startsWith(p)) && !['package.json','package-lock.json','next.config.ts','tsconfig.json'].includes(file)) continue;
           const actual=createHash('sha256').update(readFileSync(path.join(slotApp,file))).digest('hex');
           if (actual!==hash || createHash('sha256').update(readFileSync(path.join(root,file))).digest('hex')!==hash) throw new Error(`Migration source mismatch: ${file}`);
           selectedInputs[file]=actual;

@@ -56,7 +56,7 @@ export function CatalogControls({labels, query, options, priceDomain}: {labels:L
       <button type="button" className={styles.button} ref={triggerRef} aria-expanded={open} aria-controls={panelId} disabled={!ready || pending} onClick={() => setOpen(!open)}>{labels.sort}: {sortLabels[query.sort]} ▾</button>
       {open && <fieldset className={styles.sortPanel} id={panelId}><legend>{labels.sort}</legend>{sorts.map(sort => <label key={sort}><input type="radio" name="catalog-sort" checked={sort === query.sort} onChange={() => {setOpen(false); navigate({...query, sort}); triggerRef.current?.focus();}} />{sortLabels[sort]}</label>)}</fieldset>}
     </div>
-    <Popup title={labels.filter} closeLabel={labels.closeFilter} open={modal} onOpenChange={openChange} className={styles.modal} overlayClassName={styles.overlay} trigger={<button type="button" className={styles.button} disabled={pending}>{labels.filter}</button>}>
+    <Popup title={labels.filter} closeLabel={labels.closeFilter} open={modal} onOpenChange={openChange} className={styles.modal} overlayClassName={styles.overlay} trigger={<button type="button" className={styles.button} disabled={pending} data-testid="catalog-filter">{labels.filter}</button>}>
       <div className={styles.body}>
         <div className={styles.collectionGroups}>
           {(["bouquets", "balloons", "gifts"] as const)
@@ -102,13 +102,13 @@ export function CatalogControls({labels, query, options, priceDomain}: {labels:L
               );
             })}
         </div>
-        <fieldset className={styles.price}><legend>{labels.priceLabel}</legend><label>{labels.priceFrom}<input type="text" inputMode="decimal" value={min} onChange={event => setMin(event.target.value)} aria-invalid={error} aria-describedby={error ? "catalog-price-error" : undefined}/></label><label>{labels.priceTo}<input type="text" inputMode="decimal" value={max} onChange={event => setMax(event.target.value)} aria-invalid={error} aria-describedby={error ? "catalog-price-error" : undefined}/></label></fieldset>
+        <fieldset className={styles.price}><legend>{labels.priceLabel}</legend><label>{labels.priceFrom}<input type="text" inputMode="decimal" data-testid="catalog-price-from" value={min} onChange={event => setMin(event.target.value)} aria-invalid={error} aria-describedby={error ? "catalog-price-error" : undefined}/></label><label>{labels.priceTo}<input type="text" inputMode="decimal" data-testid="catalog-price-to" value={max} onChange={event => setMax(event.target.value)} aria-invalid={error} aria-describedby={error ? "catalog-price-error" : undefined}/></label></fieldset>
         {showRanges && <div className={styles.ranges}>
           <input type="range" aria-label={`${labels.priceLabel} ${labels.priceFrom}`} min={priceDomain.min} max={priceDomain.max} step={1} value={low ?? priceDomain.min} aria-valuetext={`€${euro(low ?? priceDomain.min)}`} onChange={event => setMin(euro(Number(event.target.value)))} />
           <input type="range" aria-label={`${labels.priceLabel} ${labels.priceTo}`} min={priceDomain.min} max={priceDomain.max} step={1} value={high ?? priceDomain.max} aria-valuetext={`€${euro(high ?? priceDomain.max)}`} onChange={event => setMax(euro(Number(event.target.value)))} />
         </div>}
-        {error && <p id="catalog-price-error" role="alert">{labels.priceError}</p>}
-        <div className={styles.footer}><button type="button" onClick={() => {setSelected([]);setMin("");setMax("");setError(false);navigate({...query,filters:{category:query.filters.category}});setModal(false);}}>{labels.reset}</button><button type="button" onClick={apply}>{labels.apply}</button></div>
+        {error && <p id="catalog-price-error" role="alert" data-testid="catalog-price-error">{labels.priceError}</p>}
+        <div className={styles.footer}><button type="button" onClick={() => {setSelected([]);setMin("");setMax("");setError(false);navigate({...query,filters:{category:query.filters.category}});setModal(false);}}>{labels.reset}</button><button type="button" onClick={apply} data-testid="catalog-filter-apply">{labels.apply}</button></div>
       </div>
     </Popup>
     {pending && <span role="status">{labels.updating}</span>}

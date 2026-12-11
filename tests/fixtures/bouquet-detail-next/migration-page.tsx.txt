@@ -1,5 +1,5 @@
-import { BouquetDetailPreferences } from '@/components/widgets/BouquetDetailPreferences/BouquetDetailPreferences';
-import { BouquetDetailInformation, BouquetDetailRelated, BouquetDetailCustom, type InspirationCard, type InformationItem } from '@/components/widgets/BouquetDetailSupporting/BouquetDetailSupporting';
+import { BouquetDetailPreferences } from '@/components/widgets/BouquetDetail/BouquetDetailPreferences/BouquetDetailPreferences';
+import { BouquetDetailInformation, BouquetDetailRelated, BouquetDetailCustom, type InspirationCard, type InformationItem } from '@/components/widgets/BouquetDetail/BouquetDetailSupporting/BouquetDetailSupporting';
 import { labels, content } from './fixture-data';
 
 export default async function Fixture({params, searchParams}: {params: Promise<{locale: string}>, searchParams: Promise<{widget?: string}>}) {

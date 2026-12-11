@@ -28,6 +28,7 @@ export function AddToCartButton({
     <div>
       <button
         className={styles.add}
+        data-testid="cart-add"
         type="button"
         disabled={!hydrated || !available || atLimit}
         aria-label={`${!available ? labels.unavailable : atLimit ? labels.limit : labels.add}: ${item.title}`}

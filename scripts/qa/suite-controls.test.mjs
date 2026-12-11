@@ -56,7 +56,8 @@ test('inventory rejects unknown and missing specs in isolated synthetic tree',()
 });
 test('package commands explicitly distinguish product and full',()=>{
   const scripts=JSON.parse(readFileSync('package.json','utf8')).scripts;
-  assert.equal(scripts['test:e2e'],'node scripts/qa/suites.mjs product');
-  assert.equal(scripts['test:full'],'node scripts/qa/suites.mjs full');
-  assert.match(scripts.check,/npm run test:full/);
+  assert.equal(scripts['test:e2e'],'playwright test');
+  assert.equal(scripts['test:legacy'],'node scripts/qa/suites.mjs full');
+  assert.equal(scripts['test:full'],'npm run test:unit && npm run test:e2e');
+  assert.equal(scripts.check,'npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:e2e');
 });
